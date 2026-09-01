@@ -1,0 +1,2181 @@
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--tA:#ff5600;--tB:#0a85e0;--bg:#0e0e0e}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:flex;flex-direction:column;height:100vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.screen{display:none;flex-direction:column;height:100%;animation:fi 0.22s ease}
+.screen.active{display:flex}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* SETUP */
+#setup{padding:18px 20px 20px;gap:13px;overflow-y:auto}
+.logo{font-size:36px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
+.logo-t{color:var(--tA)}.logo-h{color:var(--tB)}
+.sec-label{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.12em;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:6px}
+.swatch-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .15s,border-color .15s;flex-shrink:0}
+.swatch:active{transform:scale(0.9)}.swatch.active{border-color:rgba(255,255,255,0.85);transform:scale(1.2)}
+.swatch-div{width:1px;height:14px;background:rgba(255,255,255,0.12)}
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode-card{border:1.5px solid rgba(255,255,255,0.08);border-radius:14px;padding:13px 11px;background:rgba(255,255,255,0.04);cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+.mode-card.sel-team{border-color:var(--tA);background:rgba(255,86,0,0.09)}
+.mode-card.sel-head{border-color:var(--tB);background:rgba(10,133,224,0.09)}
+.mode-icon{font-size:34px;margin-bottom:5px}.mode-name{font-size:22px;font-weight:700}.mode-desc{font-size:18px;color:rgba(255,255,255,0.42);margin-top:3px;line-height:1.45}
+.range-row{display:flex;align-items:center;gap:8px}
+.rinput{flex:1;padding:10px 10px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;color:#f0ede8;font-family:'DM Mono',monospace;font-size:22px;text-align:center;-webkit-appearance:none;appearance:none;outline:none}
+.rinput:focus{border-color:rgba(255,255,255,0.3)}
+.rsep{color:rgba(255,255,255,0.28);font-size:19px;flex-shrink:0}
+.team-name-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.name-group{display:flex;flex-direction:column;gap:5px}
+.team-label{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:0.1em}
+.tl-a{color:var(--tA)}.tl-b{color:var(--tB)}
+.name-input{padding:10px 13px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;color:#f0ede8;font-family:'Syne',sans-serif;font-size:22px;font-weight:700;outline:none;transition:border-color .15s;width:100%}
+.name-input:focus{border-color:rgba(255,255,255,0.3)}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.setting-box{display:flex;flex-direction:column;gap:5px}
+.start-btn{width:100%;padding:17px;border:none;border-radius:13px;background:var(--tA);color:#fff;font-family:'Bebas Neue',cursive;font-size:31px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s,transform .1s;margin-top:auto;flex-shrink:0}
+.start-btn.head-mode{background:var(--tB)}.start-btn:active{opacity:.85;transform:scale(0.98)}
+
+/* GAME */
+#game{flex-direction:column;height:100%}
+.game-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 15px 9px;border-bottom:1px solid rgba(255,255,255,0.07);flex-shrink:0}
+.gh-pill{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.09em;text-transform:uppercase;padding:5px 11px;border-radius:6px}
+
+
+.end-btn{background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.06em;text-transform:uppercase;padding:5px 9px;cursor:pointer}
+.timer-wrap{height:3px;background:rgba(255,255,255,0.06);flex-shrink:0}
+.timer-bar{height:100%;width:100%;transition:width 1s linear,background .5s}
+
+/* CARD AREA */
+.card-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:10px 18px 6px;overflow:hidden;gap:0;min-height:0}
+.target-word{font-family:'Bebas Neue',cursive;font-size:clamp(38px,11vw,64px);letter-spacing:0.03em;text-align:center;line-height:1;word-break:break-word;flex-shrink:0}
+.target-jp{font-size:27px;color:rgba(255,255,255,0.5);text-align:center;flex-shrink:0;margin-top:2px}
+
+/* LOADING state */
+
+
+/* TABOO BOX */
+.taboo-box{width:100%;max-width:420px;background:rgba(200,20,20,0.15);border:2px solid rgba(220,30,30,0.55);border-radius:16px;padding:20px 18px 24px;flex-shrink:0}
+.taboo-words-list{display:flex;flex-direction:column;gap:10px}
+.taboo-word{font-family:'Bebas Neue',cursive;font-size:42px;letter-spacing:0.06em;color:#ff4040;text-align:center;line-height:1.15}
+
+/* HEADBANDS hint */
+.head-hint{width:100%;max-width:420px;background:rgba(10,133,224,0.1);border:1.5px solid rgba(10,133,224,0.3);border-radius:16px;padding:20px 18px 24px;text-align:center;flex-shrink:0}
+.head-hint-label{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.12em;color:rgba(10,133,224,0.65);text-transform:uppercase;margin-bottom:12px}
+.head-taboo-words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.head-tw{font-family:'Bebas Neue',cursive;font-size:44px;letter-spacing:0.06em;color:var(--tB);background:rgba(10,133,224,0.12);padding:6px 18px;border-radius:10px}
+.timer-display{font-family:'Bebas Neue',cursive;font-size:38px;letter-spacing:0.04em;color:rgba(255,255,255,0.45);text-align:center;flex-shrink:0;transition:color .3s}
+.timer-display.urgent{color:#ff4040}
+
+/* ACTION ROWS */
+/* Team mode: 3 buttons — [A scored] [Skip] [B scored] */
+.action-row-team{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;width:100%;padding:0 12px 18px;flex-shrink:0;align-items:stretch}
+.score-btn{padding:14px 8px;border:none;border-radius:13px;font-family:'Bebas Neue',cursive;font-size:23px;letter-spacing:0.04em;cursor:pointer;transition:opacity .12s,transform .1s;color:#fff;line-height:1.2;text-align:center;word-break:break-word}
+.score-btn:active{opacity:.78;transform:scale(0.96)}
+.score-btn-a{background:var(--tA)}.score-btn-b{background:var(--tB)}
+.skip-btn{padding:12px 14px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:13px;font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.38);cursor:pointer;transition:opacity .12s;align-self:center;white-space:nowrap}
+.skip-btn:active{opacity:.6}
+/* Headbands: 2 buttons */
+.action-row-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;padding:0 15px 18px;flex-shrink:0}
+.abtn{padding:16px 8px;border:none;border-radius:13px;font-family:'Bebas Neue',cursive;font-size:27px;letter-spacing:0.05em;cursor:pointer;transition:opacity .12s,transform .1s}
+.abtn:active{opacity:.78;transform:scale(0.96)}
+.abtn-correct{background:var(--tB);color:#fff}.abtn-skip{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.42);border:1.5px solid rgba(255,255,255,0.1)}
+
+/* SCOREBOARD */
+#scoreboard{position:fixed;bottom:0;left:0;right:0;height:52px;z-index:200;display:none;align-items:stretch;pointer-events:none}
+#scoreboard.show{display:flex}
+#sb-bg{position:absolute;inset:0;background:rgba(6,6,10,0.82);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,0.1)}
+.score-bar{position:absolute;top:0;bottom:0;display:flex;align-items:center;overflow:hidden;width:0;transition:width .5s cubic-bezier(0.34,1.2,0.64,1)}
+.score-bar.bar-a{right:50%;justify-content:flex-end;padding-right:13px}
+.score-bar.bar-b{left:50%;justify-content:flex-start;padding-left:13px}
+.score-inner{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.score-name{font-family:'Bebas Neue',cursive;font-size:21px;letter-spacing:0.1em;color:rgba(255,255,255,0.9)}
+.score-num{font-family:'Bebas Neue',cursive;font-size:34px;line-height:1;color:#fff;transition:transform .25s cubic-bezier(0.34,1.56,0.64,1)}
+.score-mid{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;z-index:2}
+.score-mid-label{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;color:rgba(255,255,255,0.2);text-transform:uppercase}
+.score-target{font-family:'Bebas Neue',cursive;font-size:24px;color:rgba(255,255,255,0.32)}
+
+/* RESULTS */
+#results{justify-content:center;align-items:center;gap:16px;padding:26px 22px;text-align:center}
+.res-title{font-family:'Bebas Neue',cursive;font-size:38px;letter-spacing:0.04em}
+.res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:320px}
+.res-card{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.08);border-radius:13px;padding:15px 12px}
+.res-card.winner{border-width:2px}
+.res-card.rta.winner{border-color:var(--tA)}.res-card.rtb.winner{border-color:var(--tB)}
+.res-name{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.08em;color:rgba(255,255,255,0.32);text-transform:uppercase}
+.res-score{font-family:'Bebas Neue',cursive;font-size:48px;line-height:1}
+.rta .res-score{color:var(--tA)}.rtb .res-score{color:var(--tB)}
+.winner-badge{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:0.1em;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.38);text-transform:uppercase;margin-top:5px;display:inline-block}
+.solo-big{font-family:'Bebas Neue',cursive;font-size:80px;line-height:1}.solo-lbl{font-size:21px;color:rgba(255,255,255,0.38)}
+.res-action-row{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px}
+.res-btn{width:100%;padding:14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:12px;color:#f0ede8;font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:0.06em;cursor:pointer;transition:opacity .15s}
+.res-btn:active{opacity:.7}.res-btn.primary{background:var(--tA);border:none;color:#fff}.res-btn.primary.head{background:var(--tB)}
+.flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .07s;z-index:300}
+.flash.green{background:rgba(52,212,140,0.15)}.flash.red-a{background:rgba(255,86,0,0.15)}.flash.blue-b{background:rgba(10,133,224,0.15)}.flash.gray{background:rgba(80,80,100,0.18)}.flash.show{opacity:1}
+
+/* sb spacer so content isn't hidden under scoreboard */
+.sb-spacer{height:52px;flex-shrink:0}
+
+/* HEADBANDS PLAYER SETUP */
+.player-count-row{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 14px}
+.pc-label{font-family:'Bebas Neue',cursive;font-size:27px;letter-spacing:0.06em;color:var(--tB)}
+.pc-controls{display:flex;align-items:center;gap:12px}
+.pc-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);color:#f0ede8;font-size:27px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.pc-btn:active{background:rgba(255,255,255,0.18)}
+.pc-num{font-family:'Bebas Neue',cursive;font-size:32px;color:var(--tB);min-width:28px;text-align:center;line-height:1}
+.player-names-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.player-name-wrap{display:flex;flex-direction:column;gap:4px}
+.player-idx-label{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:0.1em;color:rgba(255,255,255,0.28);text-transform:uppercase}
+
+/* HEADBANDS READY SCREEN */
+#hb-ready{justify-content:center;align-items:center;gap:22px;padding:32px 24px;text-align:center}
+.hb-ready-turn{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.14em;color:rgba(255,255,255,0.35);text-transform:uppercase}
+.hb-ready-name{font-family:'Bebas Neue',cursive;font-size:56px;letter-spacing:0.04em;line-height:1;color:var(--tB)}
+.hb-ready-sub{font-size:21px;color:rgba(255,255,255,0.38);line-height:1.5;max-width:280px}
+.hb-go-btn{width:100%;max-width:320px;padding:18px;border:none;border-radius:14px;background:var(--tB);color:#fff;font-family:'Bebas Neue',cursive;font-size:29px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s,transform .1s}
+.hb-go-btn:active{opacity:.85;transform:scale(0.98)}
+
+/* HEADBANDS ROUND RESULT */
+#hb-round-result{justify-content:center;align-items:center;gap:20px;padding:32px 24px;text-align:center}
+.hb-rr-name{font-family:'Bebas Neue',cursive;font-size:40px;letter-spacing:0.04em;line-height:1;color:var(--tB)}
+.hb-rr-score{font-family:'Bebas Neue',cursive;font-size:90px;line-height:1;color:#fff}
+.hb-rr-label{font-size:21px;color:rgba(255,255,255,0.38)}
+.hb-next-btn{width:100%;max-width:320px;padding:16px;border:none;border-radius:13px;background:var(--tB);color:#fff;font-family:'Bebas Neue',cursive;font-size:27px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s}
+.hb-next-btn:active{opacity:.85}
+
+/* HEADBANDS LEADERBOARD */
+#hb-results{justify-content:center;align-items:center;gap:16px;padding:24px 22px;overflow-y:auto;text-align:center}
+.hb-lb-title{font-family:'Bebas Neue',cursive;font-size:36px;letter-spacing:0.04em}
+.hb-lb-list{display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px}
+.hb-lb-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px 16px}
+.hb-lb-row.first{border-color:var(--tB);background:rgba(10,133,224,0.1)}
+.hb-lb-rank{font-family:'Bebas Neue',cursive;font-size:30px;color:rgba(255,255,255,0.3);min-width:28px;text-align:center}
+.hb-lb-row.first .hb-lb-rank{color:var(--tB)}
+.hb-lb-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;flex:1;text-align:left}
+.hb-lb-pts{font-family:'Bebas Neue',cursive;font-size:34px;color:var(--tB)}
+.hb-lb-row.first .hb-lb-pts{color:#fff}
+.trophy{font-size:27px}
+
+/* HB VICTORY SCREEN */
+#hb-victory{justify-content:center;align-items:center;gap:18px;padding:32px 24px;text-align:center;overflow:hidden;position:relative}
+.victory-trophy{font-size:72px;animation:trophyBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) both}
+@keyframes trophyBounce{from{opacity:0;transform:scale(0.3) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
+.victory-label{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.18em;color:rgba(255,255,255,0.35);text-transform:uppercase;animation:fadeUp 0.4s 0.2s both}
+.victory-name{font-family:'Bebas Neue',cursive;font-size:clamp(40px,12vw,64px);letter-spacing:0.04em;line-height:1;animation:fadeUp 0.4s 0.3s both}
+.victory-score-row{display:flex;align-items:baseline;gap:6px;animation:fadeUp 0.4s 0.4s both}
+.victory-pts{font-family:'Bebas Neue',cursive;font-size:80px;line-height:1}
+.victory-pts-label{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.1em;color:rgba(255,255,255,0.4);text-transform:uppercase}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.victory-confetti{position:absolute;top:0;left:0;right:0;height:100%;pointer-events:none;overflow:hidden}
+.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall linear both}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+
+/* BILINGUAL LABELS */
+.sec-label-jp{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:0.06em;color:rgba(255,255,255,0.2);text-transform:none;display:block;margin-top:1px}
+.mode-name-jp{font-size:16px;color:rgba(255,255,255,0.35);margin-top:2px;font-family:'DM Mono',monospace}
+.mode-desc-jp{font-size:16px;color:rgba(255,255,255,0.3);margin-top:2px;line-height:1.4;font-family:'DM Mono',monospace}
+
+/* RULES MODAL */
+.rules-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:500;display:none;align-items:flex-end;justify-content:center}
+.rules-modal-bg.open{display:flex}
+.rules-modal{width:100%;max-width:500px;background:#13141a;border-radius:20px 20px 0 0;border:1px solid rgba(255,255,255,0.1);border-bottom:none;padding:24px 24px 40px;max-height:92vh;overflow-y:auto;animation:slideUp 0.28s cubic-bezier(0.34,1.1,0.64,1)}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.rules-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.rules-modal-title{font-family:'Bebas Neue',cursive;font-size:31px;letter-spacing:0.06em}
+.rules-close{background:rgba(255,255,255,0.08);border:none;border-radius:50%;width:32px;height:32px;color:rgba(255,255,255,0.6);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.rules-close:active{background:rgba(255,255,255,0.18)}
+.rules-tab-row{display:flex;gap:8px;margin-bottom:18px}
+.rules-tab{padding:7px 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.4);font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:0.06em;cursor:pointer;transition:all .15s}
+.rules-tab.active{border-color:var(--tB);background:rgba(10,133,224,0.12);color:var(--tB)}
+.rules-section{display:none}.rules-section.active{display:block}
+.rules-step{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
+.rules-step-num{font-family:'Bebas Neue',cursive;font-size:31px;color:var(--tB);min-width:28px;line-height:1.1}
+.rules-step-body{flex:1}
+.rules-step-en{font-size:21px;font-weight:700;line-height:1.55;color:#f0ede8}
+.rules-step-jp{font-size:19px;color:rgba(255,255,255,0.48);line-height:1.65;margin-top:4px}
+.rules-divider{height:1px;background:rgba(255,255,255,0.07);margin:16px 0}
+.rules-tip{background:rgba(255,255,255,0.04);border-radius:10px;padding:12px 14px;margin-top:4px}
+.rules-tip-en{font-size:20px;color:rgba(255,255,255,0.6);line-height:1.6}
+.rules-tip-jp{font-size:19px;color:rgba(255,255,255,0.35);line-height:1.6;margin-top:5px}
+
+/* RULES BUTTON in setup */
+.rules-open-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 14px;color:rgba(255,255,255,0.5);font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.08em;cursor:pointer;transition:background .15s;width:100%}
+.rules-open-btn:active{background:rgba(255,255,255,0.1)}
+.rules-open-btn span{flex:1;text-align:left}
+
+/* ══ SPLASH ══ */
+#splash{
+  position:fixed;inset:0;z-index:900;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;overflow:hidden;
+  background:#080810;
+}
+#splash.hide{animation:splashOut 0.5s cubic-bezier(0.4,0,1,1) forwards;pointer-events:none}
+@keyframes splashOut{to{opacity:0;transform:scale(1.06)}}
+
+/* floating bg letters */
+.sp-bg{position:absolute;font-family:'Bebas Neue',cursive;pointer-events:none;opacity:0.035;line-height:1;user-select:none}
+.sp-bg:nth-child(1){font-size:clamp(100px,28vw,220px);top:2%;left:-4%;color:#ff5600;animation:spDrift 11s ease-in-out infinite alternate}
+.sp-bg:nth-child(2){font-size:clamp(80px,22vw,180px);top:5%;right:-2%;color:#0a85e0;animation:spDrift 9s ease-in-out -3s infinite alternate}
+.sp-bg:nth-child(3){font-size:clamp(70px,18vw,150px);bottom:3%;left:2%;color:#0a85e0;animation:spDrift 13s ease-in-out -6s infinite alternate}
+.sp-bg:nth-child(4){font-size:clamp(90px,24vw,200px);bottom:0%;right:-3%;color:#ff5600;animation:spDrift 10s ease-in-out -2s infinite alternate}
+@keyframes spDrift{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-30px) rotate(5deg)}}
+
+/* gradient glow overlay */
+.sp-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 10%, rgba(255,86,0,0.18) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 85% 85%, rgba(10,133,224,0.18) 0%, transparent 65%);
+}
+
+/* content */
+.sp-content{
+  position:relative;z-index:1;text-align:center;
+  animation:spIn 0.85s cubic-bezier(0.34,1.56,0.64,1) both;
+  padding:0 28px;
+}
+@keyframes spIn{from{transform:scale(0.55);opacity:0}to{transform:scale(1);opacity:1}}
+
+.sp-emoji{
+  display:block;font-size:clamp(56px,15vw,100px);line-height:1;margin-bottom:12px;
+  animation:spPop 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.18s both;
+}
+@keyframes spPop{from{transform:scale(0) rotateY(90deg);opacity:0}to{transform:scale(1) rotateY(0);opacity:1}}
+
+.sp-title-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}
+.sp-title-t{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(32px,10vw,64px);
+  letter-spacing:0.06em;color:var(--tA);
+  text-shadow:0 0 40px rgba(255,86,0,0.7),0 0 80px rgba(255,86,0,0.3);
+  animation:spIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
+}
+.sp-title-div{font-family:'Syne',sans-serif;font-size:clamp(20px,6vw,40px);color:rgba(255,255,255,0.18);font-weight:300}
+.sp-title-h{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(32px,10vw,64px);
+  letter-spacing:0.06em;color:var(--tB);
+  text-shadow:0 0 40px rgba(10,133,224,0.7),0 0 80px rgba(10,133,224,0.3);
+  animation:spIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.18s both;
+}
+.sp-sub{
+  font-family:'DM Mono',monospace;font-size:clamp(14px,3.8vw,18px);
+  letter-spacing:0.22em;color:rgba(255,255,255,0.28);
+  text-transform:uppercase;margin-bottom:28px;
+  animation:spFadeUp 0.6s ease 0.4s both;
+}
+.sp-sub-jp{
+  display:block;font-size:clamp(14px,3.3vw,16px);
+  letter-spacing:0.1em;color:rgba(255,255,255,0.16);margin-top:3px;
+}
+@keyframes spFadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* divider line */
+.sp-line{
+  width:min(240px,65vw);height:1px;margin:0 auto 26px;
+  background:linear-gradient(90deg,transparent,rgba(255,86,0,0.6),rgba(10,133,224,0.6),transparent);
+  animation:spFadeUp 0.5s ease 0.5s both;
+}
+
+/* dot row */
+.sp-dots{
+  display:flex;gap:9px;justify-content:center;margin-bottom:26px;
+  animation:spFadeUp 0.5s ease 0.55s both;
+}
+.sp-dot{
+  width:10px;height:10px;border-radius:50%;
+}
+.sp-dot:nth-child(1){background:var(--tA);box-shadow:0 0 10px var(--tA)}
+.sp-dot:nth-child(2){background:rgba(255,255,255,0.25)}
+.sp-dot:nth-child(3){background:var(--tB);box-shadow:0 0 10px var(--tB)}
+.sp-dot:nth-child(4){background:rgba(255,255,255,0.25)}
+.sp-dot:nth-child(5){background:var(--tA);box-shadow:0 0 10px var(--tA)}
+
+/* tap prompt */
+.sp-tap{
+  font-family:'DM Mono',monospace;font-size:clamp(15px,3.8vw,20px);
+  letter-spacing:0.18em;color:rgba(255,255,255,0.3);text-transform:uppercase;
+  animation:spBlink 1.8s ease-in-out 1s infinite both;
+}
+.sp-tap-jp{display:block;font-size:clamp(14px,3.0vw,16px);letter-spacing:0.08em;color:rgba(255,255,255,0.15);margin-top:4px}
+@keyframes spBlink{0%{opacity:0}20%{opacity:0.8}80%{opacity:0.8}100%{opacity:0.2}}
+
+/* DIFFICULTY SELECTOR */
+.diff-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.diff-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:2px;padding:10px 4px;
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:11px;cursor:pointer;transition:all .15s;
+  color:#f0ede8;
+}
+.diff-btn:active{transform:scale(0.95)}
+.diff-btn.active{border-color:var(--tB);background:rgba(10,133,224,0.12)}
+.diff-icon{font-size:24px;line-height:1}
+.diff-name{font-family:'Bebas Neue',cursive;font-size:21px;letter-spacing:0.06em;line-height:1;margin-top:1px}
+.diff-name-jp{font-family:'DM Mono',monospace;font-size:15px;color:rgba(255,255,255,0.35);line-height:1}
+.diff-count{font-family:'DM Mono',monospace;font-size:14px;color:rgba(255,255,255,0.22);margin-top:2px;letter-spacing:0.04em}
+
+/* DIFFICULTY BADGE on card */
+.diff-badge{
+  position:absolute;top:12px;right:14px;
+  display:flex;align-items:center;gap:4px;
+  font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.08em;
+  text-transform:uppercase;opacity:0.55;
+  pointer-events:none;
+}
+.diff-badge-dot{
+  width:7px;height:7px;border-radius:50%;flex-shrink:0;
+}
+.diff-badge-1 .diff-badge-dot{background:#44dd88}
+.diff-badge-2 .diff-badge-dot{background:#ffcc00}
+.diff-badge-3 .diff-badge-dot{background:#ff4444}
+.diff-badge-1{color:#44dd88}
+.diff-badge-2{color:#ffcc00}
+.diff-badge-3{color:#ff4444}
+
+/* OPTION BUTTON ROWS (timer + points) */
+.option-row{display:grid;gap:7px;margin-top:0}
+.option-row-4{grid-template-columns:repeat(4,1fr)}
+.option-row-5{grid-template-columns:repeat(5,1fr)}
+.opt-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;padding:9px 4px;
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:11px;cursor:pointer;transition:all .15s;color:#f0ede8;
+  font-family:'Bebas Neue',cursive;letter-spacing:0.05em;
+}
+.opt-btn:active{transform:scale(0.95)}
+.opt-btn.active{border-color:var(--tB);background:rgba(10,133,224,0.12)}
+.opt-btn.active-a{border-color:var(--tA);background:rgba(255,86,0,0.12)}
+.opt-btn-main{font-size:24px;line-height:1}
+.opt-btn-sub{font-family:'DM Mono',monospace;font-size:14px;color:rgba(255,255,255,0.28);letter-spacing:0.06em}
+
+/* LAST WORD REVEAL on round result */
+.last-word-reveal{
+  width:100%;max-width:320px;
+  background:rgba(255,255,255,0.05);
+  border:1.5px solid rgba(255,255,255,0.1);
+  border-radius:14px;padding:14px 18px;text-align:center;
+}
+.last-word-label{
+  font-family:'DM Mono',monospace;font-size:15px;letter-spacing:0.08em;
+  color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:8px;
+}
+.last-word-label-jp{
+  font-size:12px;color:rgba(255,255,255,0.18);display:block;margin-top:2px;
+}
+.last-word-en{
+  font-family:'Bebas Neue',cursive;font-size:42px;letter-spacing:0.04em;
+  line-height:1;color:#f0ede8;
+}
+.last-word-jp{
+  font-size:18px;color:rgba(255,255,255,0.4);margin-top:4px;
+}
+</style>
+</head>
+<body>
+
+<div id="splash" onclick="dismissSplash()">
+  <div class="sp-bg">T</div>
+  <div class="sp-bg">H</div>
+  <div class="sp-bg">T</div>
+  <div class="sp-bg">H</div>
+  <div class="sp-glow"></div>
+  <div class="sp-content">
+    <span class="sp-emoji">🃏</span>
+    <div class="sp-title-row">
+      <span class="sp-title-t">TABOO</span>
+      <span class="sp-title-div">/</span>
+      <span class="sp-title-h">HEADBANDS</span>
+    </div>
+    <div class="sp-sub">
+      English Vocabulary Game
+      <span class="sp-sub-jp">英語ボキャブラリーゲーム</span>
+    </div>
+    <div class="sp-line"></div>
+    <div class="sp-dots">
+      <div class="sp-dot"></div>
+      <div class="sp-dot"></div>
+      <div class="sp-dot"></div>
+      <div class="sp-dot"></div>
+      <div class="sp-dot"></div>
+    </div>
+    <div class="sp-tap">
+      Tap anywhere to start
+      <span class="sp-tap-jp">タップしてスタート</span>
+    </div>
+  </div>
+</div>
+
+<div class="flash" id="flash"></div>
+
+<!-- SCOREBOARD -->
+<div id="scoreboard">
+  <div id="sb-bg"></div>
+  <div class="score-bar bar-a" id="bar-a" style="background:linear-gradient(90deg,rgba(255,86,0,0.3),var(--tA))">
+    <div class="score-inner">
+      <span class="score-name" id="sb-name-a">TEAM A</span>
+      <span class="score-num" id="sb-score-a">0</span>
+    </div>
+  </div>
+  <div class="score-bar bar-b" id="bar-b" style="background:linear-gradient(270deg,rgba(10,133,224,0.3),var(--tB))">
+    <div class="score-inner">
+      <span class="score-num" id="sb-score-b">0</span>
+      <span class="score-name" id="sb-name-b">TEAM B</span>
+    </div>
+  </div>
+  <div class="score-mid">
+    <span class="score-mid-label">Play to</span>
+    <span class="score-target" id="sb-target">10</span>
+  </div>
+</div>
+
+<!-- SETUP -->
+<div class="screen active" id="setup">
+  <div class="logo"><span class="logo-t">TABOO</span><span style="color:rgba(255,255,255,0.18);font-weight:400">/</span><span class="logo-h">HEADBANDS</span></div>
+  <div style="font-family:'DM Mono',monospace;font-size:15px;color:rgba(255,255,255,0.22);letter-spacing:0.06em;margin-top:-6px">ボキャブラリーゲーム</div>
+
+  <div>
+    <div class="sec-label">Theme <span class="sec-label-jp">テーマ</span></div>
+    <div class="swatch-row">
+      <div class="swatch active" id="sw0" style="background:linear-gradient(135deg,#ff5600 50%,#0a85e0 50%)" onclick="setTheme(0)"></div>
+      <div class="swatch" id="sw1" style="background:linear-gradient(135deg,#d43bff 50%,#55e000 50%)" onclick="setTheme(1)"></div>
+      <div class="swatch" id="sw2" style="background:linear-gradient(135deg,#ff3892 50%,#00c8a0 50%)" onclick="setTheme(2)"></div>
+      <div class="swatch" id="sw3" style="background:linear-gradient(135deg,#ffe000 50%,#7b00d4 50%)" onclick="setTheme(3)"></div>
+      <div class="swatch" id="sw4" style="background:linear-gradient(135deg,#00d476 50%,#ff4dab 50%)" onclick="setTheme(4)"></div>
+      <div class="swatch" id="sw5" style="background:linear-gradient(135deg,#ff7800 50%,#00aaff 50%)" onclick="setTheme(5)"></div>
+      <div class="swatch-div"></div>
+      <div class="swatch" id="sw6" style="background:linear-gradient(135deg,#cc2200 50%,#0055cc 50%)" onclick="setTheme(6)"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-label">Game Mode <span class="sec-label-jp">ゲームモード</span></div>
+    <div class="mode-grid">
+      <div class="mode-card sel-team" id="mc-team" onclick="sfxModeSelect();selectMode('team')">
+        <div class="mode-icon">🃏</div>
+        <div class="mode-name">Team Mode</div>
+        <div class="mode-name-jp">チームモード</div>
+        <div class="mode-desc">Hint givers sit together — either team can claim the point</div>
+        <div class="mode-desc-jp">ヒントを出す人が隣に座り、どちらのチームも正解できる</div>
+      </div>
+      <div class="mode-card" id="mc-head" onclick="sfxModeSelect();selectMode('headbands')">
+        <div class="mode-icon">🤔</div>
+        <div class="mode-name">Headbands</div>
+        <div class="mode-name-jp">ヘッドバンズ</div>
+        <div class="mode-desc">One student holds tablet — group gives hints</div>
+        <div class="mode-desc-jp">一人がタブレットを持ち、グループがヒントを出す</div>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-label">Difficulty <span class="sec-label-jp">難易度</span></div>
+    <div class="diff-row" style="grid-template-columns:repeat(5,1fr)">
+      <button class="diff-btn active" data-diff="1" onclick="setDiff(this,1)">
+        <span class="diff-icon">🟢</span>
+        <span class="diff-name">Easy</span>
+        <span class="diff-name-jp">かんたん</span>
+        <span class="diff-count">219語</span>
+      </button>
+      <button class="diff-btn" data-diff="2" onclick="setDiff(this,2)">
+        <span class="diff-icon">🟡</span>
+        <span class="diff-name">Medium</span>
+        <span class="diff-name-jp">ふつう</span>
+        <span class="diff-count">329語</span>
+      </button>
+      <button class="diff-btn" data-diff="4" onclick="setDiff(this,4)">
+        <span class="diff-icon">🟢🟡</span>
+        <span class="diff-name">E+M</span>
+        <span class="diff-name-jp">かんたん+ふつう</span>
+        <span class="diff-count">548語</span>
+      </button>
+      <button class="diff-btn" data-diff="3" onclick="setDiff(this,3)">
+        <span class="diff-icon">🔴</span>
+        <span class="diff-name">Hard</span>
+        <span class="diff-name-jp">むずかしい</span>
+        <span class="diff-count">134語</span>
+      </button>
+      <button class="diff-btn" data-diff="0" onclick="setDiff(this,0)">
+        <span class="diff-icon">🌈</span>
+        <span class="diff-name">All</span>
+        <span class="diff-name-jp">全部</span>
+        <span class="diff-count">682語</span>
+      </button>
+    </div>
+    <input type="hidden" id="diff-select" value="1">
+  </div>
+
+  <div id="team-section">
+    <div class="sec-label">Team Names <span class="sec-label-jp">チーム名</span></div>
+    <div class="team-name-row">
+      <div class="name-group">
+        <div class="team-label tl-a" id="lbl-a">TEAM A</div>
+        <input class="name-input" id="name-a" placeholder="Team A" maxlength="12" oninput="updateTeamLabels()">
+      </div>
+      <div class="name-group">
+        <div class="team-label tl-b" id="lbl-b">TEAM B</div>
+        <input class="name-input" id="name-b" placeholder="Team B" maxlength="12" oninput="updateTeamLabels()">
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sec-label">Taboo Words <span class="sec-label-jp">禁止ワード数</span></div>
+    <div class="option-row option-row-4">
+      <button class="opt-btn" onclick="setOpt(this,'taboo-count','0')" data-val="0">
+        <span class="opt-btn-main">0</span><span class="opt-btn-sub">禁止なし</span>
+      </button>
+      <button class="opt-btn" onclick="setOpt(this,'taboo-count','1')" data-val="1">
+        <span class="opt-btn-main">1</span><span class="opt-btn-sub">ワード</span>
+      </button>
+      <button class="opt-btn" onclick="setOpt(this,'taboo-count','2')" data-val="2">
+        <span class="opt-btn-main">2</span><span class="opt-btn-sub">ワード</span>
+      </button>
+      <button class="opt-btn active" onclick="setOpt(this,'taboo-count','3')" data-val="3">
+        <span class="opt-btn-main">3</span><span class="opt-btn-sub">ワード</span>
+      </button>
+    </div>
+    <input type="hidden" id="taboo-count" value="3">
+  </div>
+
+  <div>
+    <div class="sec-label">Settings <span class="sec-label-jp">設定</span></div>
+    <div class="settings-grid">
+      <div class="setting-box" id="playto-setting">
+        <div class="sec-label" style="margin-bottom:0">Play to <span class="sec-label-jp">勝利ポイント</span></div>
+        <div class="option-row option-row-4">
+          <button class="opt-btn" onclick="setOptA(this,'play-to','5')" data-val="5">
+            <span class="opt-btn-main">5</span><span class="opt-btn-sub">pts</span>
+          </button>
+          <button class="opt-btn active-a" onclick="setOptA(this,'play-to','10')" data-val="10">
+            <span class="opt-btn-main">10</span><span class="opt-btn-sub">pts</span>
+          </button>
+          <button class="opt-btn" onclick="setOptA(this,'play-to','15')" data-val="15">
+            <span class="opt-btn-main">15</span><span class="opt-btn-sub">pts</span>
+          </button>
+          <button class="opt-btn" onclick="setOptA(this,'play-to','20')" data-val="20">
+            <span class="opt-btn-main">20</span><span class="opt-btn-sub">pts</span>
+          </button>
+        </div>
+        <input type="hidden" id="play-to" value="10">
+      </div>
+      <div class="setting-box" id="timer-setting" style="display:none">
+        <div class="sec-label" style="margin-bottom:0">Timer <span class="sec-label-jp">タイマー</span></div>
+        <div class="option-row" style="grid-template-columns:repeat(6,1fr)">
+          <button class="opt-btn" onclick="setOpt(this,'timer-sec','30')" data-val="30">
+            <span class="opt-btn-main">30</span><span class="opt-btn-sub">sec</span>
+          </button>
+          <button class="opt-btn active" onclick="setOpt(this,'timer-sec','60')" data-val="60">
+            <span class="opt-btn-main">1</span><span class="opt-btn-sub">min</span>
+          </button>
+          <button class="opt-btn" onclick="setOpt(this,'timer-sec','120')" data-val="120">
+            <span class="opt-btn-main">2</span><span class="opt-btn-sub">min</span>
+          </button>
+          <button class="opt-btn" onclick="setOpt(this,'timer-sec','180')" data-val="180">
+            <span class="opt-btn-main">3</span><span class="opt-btn-sub">min</span>
+          </button>
+          <button class="opt-btn" onclick="setOpt(this,'timer-sec','240')" data-val="240">
+            <span class="opt-btn-main">4</span><span class="opt-btn-sub">min</span>
+          </button>
+          <button class="opt-btn" onclick="setOpt(this,'timer-sec','300')" data-val="300">
+            <span class="opt-btn-main">5</span><span class="opt-btn-sub">min</span>
+          </button>
+        </div>
+        <input type="hidden" id="timer-sec" value="60">
+      </div>
+    </div>
+  </div>
+      <div id="hb-player-section" style="display:none">
+        <div class="sec-label">Number of Players <span class="sec-label-jp">プレイヤー人数</span></div>
+        <div class="player-count-row">
+          <span class="pc-label">Players <span style="font-size:18px;font-family:'DM Mono',monospace;color:rgba(255,255,255,0.35)">人</span></span>
+          <div class="pc-controls">
+            <button class="pc-btn" onclick="changePlayerCount(-1)">−</button>
+            <span class="pc-num" id="pc-num">4</span>
+            <button class="pc-btn" onclick="changePlayerCount(1)">+</button>
+          </div>
+        </div>
+        <div style="margin-top:10px">
+          <div class="sec-label">Player Names <span class="sec-label-jp">プレイヤー名</span></div>
+          <div class="player-names-grid" id="player-names-grid"></div>
+        </div>
+      </div>
+
+  <button class="rules-open-btn" onclick="openRules()"><span>📖 How to Play</span><span style="font-size:15px;opacity:0.5">遊び方を見る</span></button>
+  <button class="start-btn" id="start-btn" onclick="sfxStartGame();startFlow()">Start Game → <span style="font-size:21px;font-family:'DM Mono',monospace;opacity:0.7">ゲームスタート</span></button>
+</div>
+
+<!-- GAME -->
+<div class="screen" id="game">
+  <div class="game-hdr">
+    <div class="gh-pill" id="gh-pill">Team Mode</div>
+    <button class="end-btn" id="back-setup-btn" onclick="backToSetup()" style="display:none">← Setup</button>
+    <button class="end-btn" onclick="endGame()">End <span style="font-size:12px;opacity:0.6">終了</span></button>
+  </div>
+  <div class="timer-wrap" id="timer-wrap" style="display:none">
+    <div class="timer-bar" id="timer-bar"></div>
+  </div>
+  <div class="card-area" id="card-area"></div>
+  <!-- action row injected by JS -->
+  <div id="action-container"></div>
+  <div class="sb-spacer" id="sb-spacer" style="display:none"></div>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="results">
+  <div class="res-title" id="res-title">Game Over!</div>
+  <div id="res-body"></div>
+  <div class="res-action-row" id="res-actions"></div>
+</div>
+
+<script>
+/* ─── VOCAB ─── */
+const vocab = [
+  {n:1,en:"age",taboo:["years", "old", "birthday"],diff:1,jp:"\u5e74\u9f62\u30fb\u5e74"},
+  {n:2,en:"airport",taboo:["plane", "fly", "travel"],diff:1,jp:"\u7a7a\u6e2f"},
+  {n:3,en:"animal",taboo:["pet", "nature", "zoo"],diff:1,jp:"\u52d5\u7269"},
+  {n:4,en:"apple",taboo:["fruit", "red", "food"],diff:1,jp:"\u308a\u3093\u3054"},
+  {n:5,en:"arm",taboo:["elbow", "shoulder", "sleeve"],diff:1,jp:"\u8155"},
+  {n:6,en:"ask",taboo:["question", "inquire", "hand"],diff:1,jp:"\u305f\u305a\u306d\u308b"},
+  {n:7,en:"baby",taboo:["small", "young", "child"],diff:1,jp:"\u8d64\u3061\u3083\u3093"},
+  {n:8,en:"bag",taboo:["carry", "store", "luggage"],diff:1,jp:"\u304b\u3070\u3093"},
+  {n:9,en:"ball",taboo:["sport", "throw", "play"],diff:1,jp:"\u30dc\u30fc\u30eb"},
+  {n:10,en:"beach",taboo:["water", "sea", "summer"],diff:1,jp:"\u30d3\u30fc\u30c1\u30fb\u7802\u6d5c"},
+  {n:11,en:"bear",taboo:["big", "forest", "brown"],diff:1,jp:"\u30af\u30de"},
+  {n:12,en:"bed",taboo:["sleep", "night", "pillow"],diff:1,jp:"\u30d9\u30c3\u30c9"},
+  {n:13,en:"bedroom",taboo:["sleep", "bed", "room"],diff:1,jp:"\u5bdd\u5ba4"},
+  {n:14,en:"bee",taboo:["sting", "honey", "wings"],diff:1,jp:"\u30cf\u30c1"},
+  {n:15,en:"bike",taboo:["ride", "wheels", "pedal"],diff:1,jp:"\u81ea\u8ee2\u8eca"},
+  {n:16,en:"bird",taboo:["animal", "fly", "wings"],diff:1,jp:"\u9ce5"},
+  {n:17,en:"birthday",taboo:["cake", "age", "celebrate"],diff:1,jp:"\u8a95\u751f\u65e5"},
+  {n:18,en:"black",taboo:["color", "dark", "night"],diff:1,jp:"\u9ed2"},
+  {n:19,en:"blanket",taboo:["warm", "sleep", "cover"],diff:1,jp:"\u6bdb\u5e03"},
+  {n:20,en:"blow",taboo:["wind", "mouth", "candle"],diff:2,jp:"\u5439\u304f"},
+  {n:21,en:"blue",taboo:["color", "sky", "ocean"],diff:1,jp:"\u9752"},
+  {n:22,en:"boat",taboo:["water", "ride", "ship"],diff:1,jp:"\u30dc\u30fc\u30c8"},
+  {n:23,en:"book",taboo:["read", "paper", "story"],diff:1,jp:"\u672c"},
+  {n:24,en:"boy",taboo:["child", "man", "young"],diff:1,jp:"\u7537\u306e\u5b50"},
+  {n:25,en:"bread",taboo:["food", "breakfast", "eat"],diff:1,jp:"\u30d1\u30f3"},
+  {n:26,en:"breakfast",taboo:["morning", "food", "eat"],diff:1,jp:"\u671d\u98df"},
+  {n:27,en:"bus",taboo:["ride", "stop", "transport"],diff:1,jp:"\u30d0\u30b9"},
+  {n:28,en:"butter",taboo:["bread", "yellow", "spread"],diff:1,jp:"\u30d0\u30bf\u30fc"},
+  {n:29,en:"buy",taboo:["purchase", "pay", "shop"],diff:1,jp:"\u8cb7\u3046"},
+  {n:30,en:"cake",taboo:["sweet", "birthday", "dessert"],diff:1,jp:"\u30b1\u30fc\u30ad"},
+  {n:31,en:"calendar",taboo:["date", "month", "year"],diff:1,jp:"\u30ab\u30ec\u30f3\u30c0\u30fc"},
+  {n:32,en:"camera",taboo:["photo", "take", "picture"],diff:1,jp:"\u30ab\u30e1\u30e9"},
+  {n:33,en:"candy",taboo:["sweet", "sugar", "wrapper"],diff:1,jp:"\u30ad\u30e3\u30f3\u30c7\u30a3\u30fb\u304a\u83d3\u5b50"},
+  {n:34,en:"car",taboo:["drive", "road", "bus"],diff:1,jp:"\u8eca"},
+  {n:35,en:"cat",taboo:["animal", "pet", "cute"],diff:1,jp:"\u30cd\u30b3"},
+  {n:36,en:"catch",taboo:["grab", "hold", "ball"],diff:2,jp:"\u3064\u304b\u307e\u3048\u308b"},
+  {n:37,en:"chair",taboo:["sit", "seat", "table"],diff:1,jp:"\u6905\u5b50"},
+  {n:38,en:"chicken",taboo:["bird", "eat", "farm"],diff:1,jp:"\u30c1\u30ad\u30f3\u30fb\u9d8f"},
+  {n:39,en:"circle",taboo:["round", "shape", "ring"],diff:1,jp:"\u5186\u30fb\u4e38"},
+  {n:40,en:"city",taboo:["big", "people", "buildings"],diff:1,jp:"\u90fd\u5e02\u30fb\u753a"},
+  {n:41,en:"classroom",taboo:["school", "room", "class"],diff:1,jp:"\u6559\u5ba4"},
+  {n:42,en:"clock",taboo:["time", "watch", "hour"],diff:1,jp:"\u6642\u8a08"},
+  {n:43,en:"close",taboo:["shut", "door", "near"],diff:2,jp:"\u9589\u3081\u308b\u30fb\u8fd1\u3044"},
+  {n:44,en:"cloud",taboo:["sky", "white", "rain"],diff:1,jp:"\u96f2"},
+  {n:45,en:"color",taboo:["paint", "rainbow", "see"],diff:1,jp:"\u8272"},
+  {n:46,en:"computer",taboo:["screen", "digital", "type"],diff:1,jp:"\u30b3\u30f3\u30d4\u30e5\u30fc\u30bf\u30fc"},
+  {n:47,en:"cook",taboo:["food", "kitchen", "heat"],diff:2,jp:"\u6599\u7406\u3059\u308b"},
+  {n:48,en:"cookie",taboo:["sweet", "bake", "round"],diff:1,jp:"\u30af\u30c3\u30ad\u30fc"},
+  {n:49,en:"cow",taboo:["milk", "farm", "moo"],diff:1,jp:"\u725b"},
+  {n:50,en:"cup",taboo:["drink", "glass", "hold"],diff:1,jp:"\u30ab\u30c3\u30d7\u30fb\u30b3\u30c3\u30d7"},
+  {n:51,en:"cut",taboo:["scissors", "knife", "slice"],diff:2,jp:"\u5207\u308b"},
+  {n:52,en:"dance",taboo:["music", "move", "rhythm"],diff:1,jp:"\u8e0a\u308b\u30fb\u30c0\u30f3\u30b9"},
+  {n:53,en:"desk",taboo:["chair", "school", "sit"],diff:1,jp:"\u673a"},
+  {n:54,en:"dinner",taboo:["food", "evening", "eat"],diff:1,jp:"\u5915\u98df"},
+  {n:55,en:"dirty",taboo:["messy", "mud", "unclean"],diff:2,jp:"\u6c5a\u3044"},
+  {n:56,en:"dog",taboo:["animal", "pet", "cat"],diff:1,jp:"\u72ac"},
+  {n:57,en:"door",taboo:["open", "close", "room"],diff:1,jp:"\u30c9\u30a2"},
+  {n:58,en:"draw",taboo:["sketch", "art", "pencil"],diff:1,jp:"\u63cf\u304f"},
+  {n:59,en:"dress",taboo:["wear", "skirt", "clothes"],diff:1,jp:"\u30c9\u30ec\u30b9\u30fb\u30ef\u30f3\u30d4\u30fc\u30b9"},
+  {n:60,en:"drink",taboo:["liquid", "thirsty", "glass"],diff:2,jp:"\u98f2\u3080\u30fb\u98f2\u307f\u7269"},
+  {n:61,en:"drive",taboo:["car", "steer", "road"],diff:2,jp:"\u904b\u8ee2\u3059\u308b"},
+  {n:62,en:"ear",taboo:["hear", "head", "music"],diff:1,jp:"\u8033"},
+  {n:63,en:"eat",taboo:["food", "meal", "hungry"],diff:2,jp:"\u98df\u3079\u308b"},
+  {n:64,en:"egg",taboo:["food", "chicken", "breakfast"],diff:1,jp:"\u5375"},
+  {n:65,en:"eye",taboo:["see", "face", "glasses"],diff:1,jp:"\u76ee"},
+  {n:66,en:"face",taboo:["eyes", "nose", "head"],diff:1,jp:"\u9854"},
+  {n:67,en:"family",taboo:["parents", "home", "people"],diff:1,jp:"\u5bb6\u65cf"},
+  {n:68,en:"fire",taboo:["flame", "burn", "hot"],diff:1,jp:"\u706b"},
+  {n:69,en:"fish",taboo:["animal", "water", "swim"],diff:1,jp:"\u9b5a"},
+  {n:70,en:"flower",taboo:["plant", "pretty", "nature"],diff:1,jp:"\u82b1"},
+  {n:71,en:"fly",taboo:["airplane", "bird", "sky"],diff:2,jp:"\u98db\u3076"},
+  {n:72,en:"foot",taboo:["walk", "shoe", "kick"],diff:1,jp:"\u8db3"},
+  {n:73,en:"friend",taboo:["person", "school", "people"],diff:1,jp:"\u53cb\u9054"},
+  {n:74,en:"game",taboo:["play", "fun", "win"],diff:1,jp:"\u30b2\u30fc\u30e0"},
+  {n:75,en:"gift",taboo:["present", "birthday", "wrap"],diff:1,jp:"\u30d7\u30ec\u30bc\u30f3\u30c8"},
+  {n:76,en:"girl",taboo:["child", "woman", "young"],diff:1,jp:"\u5973\u306e\u5b50"},
+  {n:77,en:"give",taboo:["offer", "hand", "donate"],diff:2,jp:"\u3042\u3052\u308b"},
+  {n:78,en:"green",taboo:["color", "nature", "plant"],diff:1,jp:"\u7dd1"},
+  {n:79,en:"hair",taboo:["head", "cut", "brush"],diff:1,jp:"\u9aea"},
+  {n:80,en:"hand",taboo:["fingers", "write", "touch"],diff:1,jp:"\u624b"},
+  {n:81,en:"hat",taboo:["head", "wear", "cap"],diff:1,jp:"\u5e3d\u5b50"},
+  {n:82,en:"heart",taboo:["love", "beat", "red"],diff:1,jp:"\u5fc3\u81d3\u30fb\u30cf\u30fc\u30c8"},
+  {n:83,en:"help",taboo:["assist", "support", "aid"],diff:1,jp:"\u52a9\u3051\u308b\u30fb\u624b\u4f1d\u3046"},
+  {n:84,en:"hit",taboo:["punch", "strike", "hurt"],diff:1,jp:"\u6253\u3064\u30fb\u305f\u305f\u304f"},
+  {n:85,en:"homework",taboo:["assignment", "study", "school"],diff:1,jp:"\u5bbf\u984c"},
+  {n:86,en:"hot",taboo:["burn", "temperature", "fire"],diff:2,jp:"\u71b1\u3044\u30fb\u6691\u3044"},
+  {n:87,en:"house",taboo:["home", "building", "live"],diff:1,jp:"\u5bb6"},
+  {n:88,en:"hug",taboo:["arms", "warm", "squeeze"],diff:1,jp:"\u62b1\u304d\u3057\u3081\u308b"},
+  {n:89,en:"hurry",taboo:["rush", "fast", "late"],diff:1,jp:"\u6025\u3050"},
+  {n:90,en:"ice",taboo:["cold", "water", "hard"],diff:1,jp:"\u6c37"},
+  {n:91,en:"jacket",taboo:["coat", "wear", "zipper"],diff:1,jp:"\u30b8\u30e3\u30b1\u30c3\u30c8\u30fb\u4e0a\u7740"},
+  {n:92,en:"juice",taboo:["drink", "fruit", "sweet"],diff:1,jp:"\u30b8\u30e5\u30fc\u30b9"},
+  {n:93,en:"jump",taboo:["leap", "hop", "bounce"],diff:2,jp:"\u8df3\u3076\u30fb\u30b8\u30e3\u30f3\u30d7"},
+  {n:94,en:"key",taboo:["door", "lock", "open"],diff:1,jp:"\u9375"},
+  {n:95,en:"kick",taboo:["foot", "ball", "strike"],diff:1,jp:"\u8e74\u308b"},
+  {n:96,en:"kitchen",taboo:["cook", "food", "room"],diff:1,jp:"\u53f0\u6240\u30fb\u30ad\u30c3\u30c1\u30f3"},
+  {n:97,en:"lamp",taboo:["light", "bright", "switch"],diff:1,jp:"\u30e9\u30f3\u30d7\u30fb\u96fb\u706f"},
+  {n:98,en:"laugh",taboo:["funny", "smile", "happy"],diff:1,jp:"\u7b11\u3046"},
+  {n:99,en:"leaf",taboo:["tree", "green", "autumn"],diff:1,jp:"\u8449\u3063\u3071"},
+  {n:100,en:"leg",taboo:["knee", "foot", "walk"],diff:1,jp:"\u811a"},
+  {n:101,en:"lesson",taboo:["class", "teacher", "learn"],diff:1,jp:"\u6388\u696d\u30fb\u30ec\u30c3\u30b9\u30f3"},
+  {n:102,en:"loud",taboo:["noise", "sound", "shout"],diff:2,jp:"\u3046\u308b\u3055\u3044\u30fb\u5927\u304d\u306a\u97f3"},
+  {n:103,en:"lunch",taboo:["noon", "food", "eat"],diff:1,jp:"\u663c\u98df"},
+  {n:104,en:"make",taboo:["create", "build", "produce"],diff:2,jp:"\u4f5c\u308b"},
+  {n:105,en:"message",taboo:["text", "send", "phone"],diff:1,jp:"\u30e1\u30c3\u30bb\u30fc\u30b8"},
+  {n:106,en:"milk",taboo:["drink", "white", "cow"],diff:1,jp:"\u725b\u4e73"},
+  {n:107,en:"mirror",taboo:["reflect", "glass", "face"],diff:1,jp:"\u93e1"},
+  {n:108,en:"money",taboo:["pay", "buy", "cash"],diff:1,jp:"\u304a\u91d1"},
+  {n:109,en:"moon",taboo:["night", "sky", "star"],diff:1,jp:"\u6708"},
+  {n:110,en:"morning",taboo:["early", "day", "breakfast"],diff:1,jp:"\u671d"},
+  {n:111,en:"mouth",taboo:["eat", "speak", "teeth"],diff:1,jp:"\u53e3"},
+  {n:112,en:"move",taboo:["walk", "shift", "go"],diff:2,jp:"\u52d5\u304f"},
+  {n:113,en:"movie",taboo:["film", "watch", "cinema"],diff:1,jp:"\u6620\u753b"},
+  {n:114,en:"music",taboo:["sound", "song", "sing"],diff:1,jp:"\u97f3\u697d"},
+  {n:115,en:"night",taboo:["dark", "sleep", "moon"],diff:1,jp:"\u591c"},
+  {n:116,en:"noise",taboo:["loud", "sound", "hear"],diff:1,jp:"\u97f3\u30fb\u9a12\u97f3"},
+  {n:117,en:"nose",taboo:["smell", "face", "sneeze"],diff:1,jp:"\u9f3b"},
+  {n:118,en:"number",taboo:["count", "math", "digit"],diff:1,jp:"\u6570\u30fb\u756a\u53f7"},
+  {n:119,en:"open",taboo:["unlock", "door", "wide"],diff:2,jp:"\u958b\u3051\u308b\u30fb\u958b\u304f"},
+  {n:120,en:"pants",taboo:["clothes", "wear", "legs"],diff:1,jp:"\u30ba\u30dc\u30f3"},
+  {n:121,en:"paper",taboo:["write", "white", "sheet"],diff:1,jp:"\u7d19"},
+  {n:122,en:"park",taboo:["trees", "green", "outside"],diff:1,jp:"\u516c\u5712"},
+  {n:123,en:"party",taboo:["celebrate", "friends", "food"],diff:1,jp:"\u30d1\u30fc\u30c6\u30a3\u30fc"},
+  {n:124,en:"pen",taboo:["write", "ink", "pencil"],diff:1,jp:"\u30da\u30f3"},
+  {n:125,en:"pencil",taboo:["write", "pen", "paper"],diff:1,jp:"\u925b\u7b46"},
+  {n:126,en:"phone",taboo:["call", "talk", "number"],diff:1,jp:"\u96fb\u8a71"},
+  {n:127,en:"picture",taboo:["photo", "image", "draw"],diff:1,jp:"\u7d75\u30fb\u5199\u771f"},
+  {n:128,en:"pig",taboo:["farm", "pink", "oink"],diff:1,jp:"\u30d6\u30bf"},
+  {n:129,en:"pillow",taboo:["sleep", "soft", "bed"],diff:1,jp:"\u6795"},
+  {n:130,en:"pizza",taboo:["cheese", "food", "eat"],diff:1,jp:"\u30d4\u30b6"},
+  {n:131,en:"plane",taboo:["fly", "sky", "airport"],diff:1,jp:"\u98db\u884c\u6a5f"},
+  {n:132,en:"plate",taboo:["food", "circle", "eat"],diff:1,jp:"\u76bf"},
+  {n:133,en:"play",taboo:["game", "fun", "sport"],diff:1,jp:"\u904a\u3076\u30fb\u3059\u308b"},
+  {n:134,en:"pull",taboo:["drag", "tug", "rope"],diff:2,jp:"\u5f15\u304f"},
+  {n:135,en:"push",taboo:["press", "shove", "force"],diff:2,jp:"\u62bc\u3059"},
+  {n:136,en:"rabbit",taboo:["ears", "hop", "cute"],diff:1,jp:"\u30a6\u30b5\u30ae"},
+  {n:137,en:"radio",taboo:["music", "listen", "sound"],diff:1,jp:"\u30e9\u30b8\u30aa"},
+  {n:138,en:"rain",taboo:["water", "weather", "umbrella"],diff:1,jp:"\u96e8"},
+  {n:139,en:"read",taboo:["book", "text", "words"],diff:1,jp:"\u8aad\u3080"},
+  {n:140,en:"red",taboo:["color", "blood", "fire"],diff:1,jp:"\u8d64"},
+  {n:141,en:"restaurant",taboo:["food", "eat", "menu"],diff:1,jp:"\u30ec\u30b9\u30c8\u30e9\u30f3"},
+  {n:142,en:"rice",taboo:["food", "white", "eat"],diff:1,jp:"\u3054\u98ef"},
+  {n:143,en:"ride",taboo:["vehicle", "horse", "bike"],diff:2,jp:"\u4e57\u308b"},
+  {n:144,en:"river",taboo:["water", "long", "wide"],diff:1,jp:"\u5ddd"},
+  {n:145,en:"road",taboo:["street", "cars", "drive"],diff:1,jp:"\u9053\u8def"},
+  {n:146,en:"rock",taboo:["hard", "stone", "ground"],diff:1,jp:"\u5ca9\u30fb\u77f3"},
+  {n:147,en:"room",taboo:["inside", "building", "sleep"],diff:1,jp:"\u90e8\u5c4b"},
+  {n:148,en:"run",taboo:["sprint", "jog", "race"],diff:2,jp:"\u8d70\u308b"},
+  {n:149,en:"salad",taboo:["vegetable", "green", "fresh"],diff:1,jp:"\u30b5\u30e9\u30c0"},
+  {n:150,en:"salt",taboo:["white", "taste", "ocean"],diff:1,jp:"\u5869"},
+  {n:151,en:"sand",taboo:["beach", "ground", "yellow"],diff:1,jp:"\u7802"},
+  {n:152,en:"school",taboo:["study", "teacher", "class"],diff:1,jp:"\u5b66\u6821"},
+  {n:153,en:"schoolbag",taboo:["books", "carry", "student"],diff:1,jp:"\u901a\u5b66\u304b\u3070\u3093\u30fb\u30ea\u30e5\u30c3\u30af"},
+  {n:154,en:"sea",taboo:["water", "blue", "beach"],diff:1,jp:"\u6d77"},
+  {n:155,en:"ship",taboo:["boat", "big", "sea"],diff:1,jp:"\u8239"},
+  {n:156,en:"shirt",taboo:["clothes", "wear", "sleeve"],diff:1,jp:"\u30b7\u30e3\u30c4"},
+  {n:157,en:"shoes",taboo:["feet", "wear", "walk"],diff:1,jp:"\u9774"},
+  {n:158,en:"sick",taboo:["doctor", "fever", "hospital"],diff:1,jp:"\u75c5\u6c17"},
+  {n:159,en:"sing",taboo:["song", "music", "voice"],diff:1,jp:"\u6b4c\u3046"},
+  {n:160,en:"sit",taboo:["chair", "seat", "rest"],diff:2,jp:"\u5ea7\u308b"},
+  {n:161,en:"sky",taboo:["blue", "cloud", "above"],diff:1,jp:"\u7a7a"},
+  {n:162,en:"sleep",taboo:["rest", "bed", "night"],diff:2,jp:"\u5bdd\u308b"},
+  {n:163,en:"smell",taboo:["nose", "scent", "flower"],diff:1,jp:"\u306b\u304a\u3044\u304c\u3059\u308b"},
+  {n:164,en:"snow",taboo:["cold", "white", "winter"],diff:1,jp:"\u96ea"},
+  {n:165,en:"socks",taboo:["feet", "shoes", "wear"],diff:1,jp:"\u9774\u4e0b"},
+  {n:166,en:"soft",taboo:["gentle", "smooth", "fluffy"],diff:2,jp:"\u3084\u308f\u3089\u304b\u3044"},
+  {n:167,en:"song",taboo:["music", "sing", "sound"],diff:1,jp:"\u6b4c"},
+  {n:168,en:"soup",taboo:["hot", "bowl", "liquid"],diff:1,jp:"\u30b9\u30fc\u30d7"},
+  {n:169,en:"sport",taboo:["game", "team", "compete"],diff:1,jp:"\u30b9\u30dd\u30fc\u30c4"},
+  {n:170,en:"square",taboo:["shape", "four", "box"],diff:1,jp:"\u6b63\u65b9\u5f62"},
+  {n:171,en:"stand",taboo:["upright", "tall", "rise"],diff:2,jp:"\u7acb\u3064"},
+  {n:172,en:"star",taboo:["sky", "night", "shine"],diff:1,jp:"\u661f"},
+  {n:173,en:"station",taboo:["train", "ride", "platform"],diff:1,jp:"\u99c5"},
+  {n:174,en:"stop",taboo:["halt", "wait", "end"],diff:2,jp:"\u6b62\u307e\u308b\u30fb\u3084\u3081\u308b"},
+  {n:175,en:"store",taboo:["shop", "buy", "sell"],diff:1,jp:"\u5e97"},
+  {n:176,en:"story",taboo:["book", "read", "fiction"],diff:1,jp:"\u8a71\u30fb\u7269\u8a9e"},
+  {n:177,en:"street",taboo:["road", "cars", "city"],diff:1,jp:"\u901a\u308a\u30fb\u9053"},
+  {n:178,en:"student",taboo:["school", "study", "class"],diff:1,jp:"\u751f\u5f92\u30fb\u5b66\u751f"},
+  {n:179,en:"sun",taboo:["hot", "sky", "light"],diff:1,jp:"\u592a\u967d"},
+  {n:180,en:"supermarket",taboo:["food", "shopping", "cart"],diff:1,jp:"\u30b9\u30fc\u30d1\u30fc\u30de\u30fc\u30b1\u30c3\u30c8"},
+  {n:181,en:"swim",taboo:["water", "pool", "dive"],diff:1,jp:"\u6cf3\u3050"},
+  {n:182,en:"table",taboo:["eat", "flat", "legs"],diff:1,jp:"\u30c6\u30fc\u30d6\u30eb"},
+  {n:183,en:"take",taboo:["grab", "bring", "carry"],diff:2,jp:"\u53d6\u308b\u30fb\u9023\u308c\u3066\u884c\u304f"},
+  {n:184,en:"teacher",taboo:["school", "teach", "class"],diff:1,jp:"\u5148\u751f"},
+  {n:185,en:"team",taboo:["group", "sport", "together"],diff:1,jp:"\u30c1\u30fc\u30e0"},
+  {n:186,en:"textbook",taboo:["read", "paper", "school"],diff:1,jp:"\u6559\u79d1\u66f8"},
+  {n:187,en:"throw",taboo:["toss", "pitch", "catch"],diff:1,jp:"\u6295\u3052\u308b"},
+  {n:188,en:"ticket",taboo:["enter", "ride", "pay"],diff:1,jp:"\u5207\u7b26\u30fb\u30c1\u30b1\u30c3\u30c8"},
+  {n:189,en:"tired",taboo:["sleep", "exhausted", "rest"],diff:1,jp:"\u75b2\u308c\u305f"},
+  {n:190,en:"towel",taboo:["dry", "bath", "cloth"],diff:1,jp:"\u30bf\u30aa\u30eb"},
+  {n:191,en:"toy",taboo:["play", "child", "fun"],diff:1,jp:"\u304a\u3082\u3061\u3083"},
+  {n:192,en:"train",taboo:["station", "ride", "travel"],diff:1,jp:"\u96fb\u8eca"},
+  {n:193,en:"tree",taboo:["plant", "green", "nature"],diff:1,jp:"\u6728"},
+  {n:194,en:"triangle",taboo:["shape", "three", "sides"],diff:2,jp:"\u4e09\u89d2\u5f62"},
+  {n:195,en:"umbrella",taboo:["rain", "wet", "open"],diff:1,jp:"\u5098"},
+  {n:196,en:"voice",taboo:["speak", "sing", "sound"],diff:1,jp:"\u58f0"},
+  {n:197,en:"wake",taboo:["morning", "alarm", "open"],diff:2,jp:"\u8d77\u304d\u308b"},
+  {n:198,en:"walk",taboo:["stroll", "feet", "pedestrian"],diff:2,jp:"\u6b69\u304f"},
+  {n:199,en:"wallet",taboo:["money", "purse", "pocket"],diff:1,jp:"\u8ca1\u5e03"},
+  {n:200,en:"wash",taboo:["clean", "water", "soap"],diff:2,jp:"\u6d17\u3046"},
+  {n:201,en:"watch",taboo:["time", "wrist", "clock"],diff:1,jp:"\u6642\u8a08\u30fb\u898b\u308b"},
+  {n:202,en:"water",taboo:["drink", "rain", "liquid"],diff:1,jp:"\u6c34"},
+  {n:203,en:"weather",taboo:["climate", "forecast", "sky"],diff:1,jp:"\u5929\u6c17"},
+  {n:204,en:"wet",taboo:["water", "rain", "damp"],diff:2,jp:"\u6fe1\u308c\u305f"},
+  {n:205,en:"white",taboo:["color", "snow", "milk"],diff:1,jp:"\u767d"},
+  {n:206,en:"win",taboo:["beat", "first", "trophy"],diff:1,jp:"\u52dd\u3064"},
+  {n:207,en:"window",taboo:["glass", "open", "wall"],diff:1,jp:"\u7a93"},
+  {n:208,en:"write",taboo:["pen", "paper", "compose"],diff:1,jp:"\u66f8\u304f"},
+  {n:209,en:"yellow",taboo:["color", "sun", "banana"],diff:1,jp:"\u9ec4\u8272"},
+  {n:210,en:"angry",taboo:["mad", "shout", "upset"],diff:2,jp:"\u6012\u3063\u3066\u3044\u308b"},
+  {n:211,en:"answer",taboo:["reply", "respond", "correct"],diff:2,jp:"\u7b54\u3048\u30fb\u8fd4\u4e8b"},
+  {n:212,en:"ant",taboo:["small", "colony", "ground"],diff:2,jp:"\u30a2\u30ea"},
+  {n:213,en:"art",taboo:["paint", "creative", "gallery"],diff:2,jp:"\u82b8\u8853"},
+  {n:214,en:"bake",taboo:["oven", "bread", "cook"],diff:2,jp:"\u713c\u304f"},
+  {n:215,en:"bathroom",taboo:["shower", "toilet", "wash"],diff:2,jp:"\u304a\u98a8\u5442\u30fb\u30c8\u30a4\u30ec"},
+  {n:216,en:"bill",taboo:["money", "pay", "restaurant"],diff:2,jp:"\u8acb\u6c42\u66f8\u30fb\u52d8\u5b9a"},
+  {n:217,en:"bone",taboo:["hard", "body", "skeleton"],diff:2,jp:"\u9aa8"},
+  {n:218,en:"branch",taboo:["tree", "arm", "wood"],diff:2,jp:"\u679d"},
+  {n:219,en:"break",taboo:["smash", "crack", "damage"],diff:2,jp:"\u58ca\u3059\u30fb\u5272\u308b"},
+  {n:220,en:"bridge",taboo:["river", "cross", "road"],diff:2,jp:"\u6a4b"},
+  {n:221,en:"build",taboo:["construct", "blocks", "hammer"],diff:2,jp:"\u5efa\u3066\u308b"},
+  {n:222,en:"burn",taboo:["fire", "flame", "hot"],diff:2,jp:"\u71c3\u3048\u308b\u30fb\u71c3\u3084\u3059"},
+  {n:223,en:"butterfly",taboo:["wings", "colorful", "fly"],diff:2,jp:"\u3061\u3087\u3046\u3061\u3087\u3046"},
+  {n:224,en:"carry",taboo:["hold", "lift", "bag"],diff:2,jp:"\u904b\u3076"},
+  {n:225,en:"castle",taboo:["fortress", "king", "stone"],diff:2,jp:"\u57ce"},
+  {n:226,en:"celebrate",taboo:["party", "special", "happy"],diff:2,jp:"\u795d\u3046"},
+  {n:227,en:"character",taboo:["personality", "trait", "person"],diff:2,jp:"\u6027\u683c\u30fb\u30ad\u30e3\u30e9\u30af\u30bf\u30fc"},
+  {n:228,en:"chocolate",taboo:["sweet", "brown", "cocoa"],diff:2,jp:"\u30c1\u30e7\u30b3\u30ec\u30fc\u30c8"},
+  {n:229,en:"climb",taboo:["mountain", "ladder", "up"],diff:2,jp:"\u767b\u308b"},
+  {n:230,en:"coast",taboo:["shore", "beach", "sea"],diff:2,jp:"\u6d77\u5cb8"},
+  {n:231,en:"collect",taboo:["gather", "hobby", "save"],diff:2,jp:"\u96c6\u3081\u308b"},
+  {n:232,en:"concert",taboo:["music", "performance", "band"],diff:2,jp:"\u30b3\u30f3\u30b5\u30fc\u30c8"},
+  {n:233,en:"country",taboo:["land", "place", "nation"],diff:2,jp:"\u56fd"},
+  {n:234,en:"crab",taboo:["ocean", "claws", "sideways"],diff:2,jp:"\u30ab\u30cb"},
+  {n:235,en:"deer",taboo:["forest", "antler", "gentle"],diff:2,jp:"\u30b7\u30ab"},
+  {n:236,en:"desert",taboo:["sand", "dry", "hot"],diff:2,jp:"\u7802\u6f20"},
+  {n:237,en:"dictionary",taboo:["words", "definition", "look-up"],diff:2,jp:"\u8f9e\u66f8"},
+  {n:238,en:"dig",taboo:["hole", "shovel", "ground"],diff:2,jp:"\u6398\u308b"},
+  {n:239,en:"discover",taboo:["find", "explore", "new"],diff:2,jp:"\u767a\u898b\u3059\u308b"},
+  {n:240,en:"doctor",taboo:["sick", "hospital", "medicine"],diff:2,jp:"\u533b\u8005"},
+  {n:241,en:"dragon",taboo:["fire", "fly", "myth"],diff:2,jp:"\u30c9\u30e9\u30b4\u30f3"},
+  {n:242,en:"dream",taboo:["sleep", "imagine", "wish"],diff:2,jp:"\u5922"},
+  {n:243,en:"drop",taboo:["fall", "release", "spill"],diff:2,jp:"\u843d\u3068\u3059"},
+  {n:244,en:"elephant",taboo:["big", "trunk", "Africa"],diff:2,jp:"\u30be\u30a6"},
+  {n:245,en:"enter",taboo:["inside", "door", "join"],diff:2,jp:"\u5165\u308b"},
+  {n:246,en:"exercise",taboo:["workout", "sport", "fitness"],diff:2,jp:"\u904b\u52d5\u3059\u308b"},
+  {n:247,en:"fall",taboo:["drop", "trip", "tumble"],diff:2,jp:"\u843d\u3061\u308b\u30fb\u8ee2\u3076"},
+  {n:248,en:"farm",taboo:["animals", "crop", "field"],diff:2,jp:"\u8fb2\u5834"},
+  {n:249,en:"festival",taboo:["celebrate", "holiday", "parade"],diff:2,jp:"\u796d\u308a"},
+  {n:250,en:"fight",taboo:["battle", "punch", "argue"],diff:2,jp:"\u6226\u3046\u30fb\u3051\u3093\u304b"},
+  {n:251,en:"find",taboo:["discover", "locate", "search"],diff:2,jp:"\u898b\u3064\u3051\u308b"},
+  {n:252,en:"finger",taboo:["hand", "ring", "point"],diff:2,jp:"\u6307"},
+  {n:253,en:"flag",taboo:["country", "wave", "symbol"],diff:2,jp:"\u65d7"},
+  {n:254,en:"forest",taboo:["trees", "nature", "wild"],diff:2,jp:"\u68ee"},
+  {n:255,en:"fox",taboo:["orange", "clever", "tail"],diff:2,jp:"\u30ad\u30c4\u30cd"},
+  {n:256,en:"frog",taboo:["jump", "green", "pond"],diff:2,jp:"\u30ab\u30a8\u30eb"},
+  {n:257,en:"garden",taboo:["plants", "outdoor", "grow"],diff:2,jp:"\u5ead"},
+  {n:258,en:"ghost",taboo:["scary", "dead", "white"],diff:2,jp:"\u304a\u5316\u3051\u30fb\u30b4\u30fc\u30b9\u30c8"},
+  {n:259,en:"glasses",taboo:["see", "eye", "lens"],diff:2,jp:"\u30e1\u30ac\u30cd"},
+  {n:260,en:"glove",taboo:["hand", "wear", "warm"],diff:2,jp:"\u624b\u888b"},
+  {n:261,en:"goal",taboo:["aim", "target", "achieve"],diff:2,jp:"\u76ee\u6a19\u30fb\u30b4\u30fc\u30eb"},
+  {n:262,en:"grow",taboo:["plant", "taller", "develop"],diff:2,jp:"\u80b2\u3064\u30fb\u6210\u9577\u3059\u308b"},
+  {n:263,en:"gym",taboo:["exercise", "weights", "fitness"],diff:2,jp:"\u30b8\u30e0\u30fb\u4f53\u80b2\u9928"},
+  {n:264,en:"health",taboo:["doctor", "fit", "body"],diff:2,jp:"\u5065\u5eb7"},
+  {n:265,en:"height",taboo:["tall", "measure", "building"],diff:2,jp:"\u8eab\u9577\u30fb\u9ad8\u3055"},
+  {n:266,en:"helmet",taboo:["head", "safety", "bike"],diff:2,jp:"\u30d8\u30eb\u30e1\u30c3\u30c8"},
+  {n:267,en:"hero",taboo:["brave", "save", "strong"],diff:2,jp:"\u30d2\u30fc\u30ed\u30fc"},
+  {n:268,en:"hide",taboo:["secret", "away", "disguise"],diff:2,jp:"\u96a0\u308c\u308b\u30fb\u96a0\u3059"},
+  {n:269,en:"hill",taboo:["climb", "slope", "green"],diff:2,jp:"\u4e18"},
+  {n:270,en:"history",taboo:["past", "events", "dates"],diff:2,jp:"\u6b74\u53f2"},
+  {n:271,en:"hobby",taboo:["interest", "activity", "fun"],diff:2,jp:"\u8da3\u5473"},
+  {n:272,en:"horse",taboo:["ride", "farm", "fast"],diff:2,jp:"\u99ac"},
+  {n:273,en:"hospital",taboo:["doctor", "sick", "medicine"],diff:2,jp:"\u75c5\u9662"},
+  {n:274,en:"hotel",taboo:["stay", "room", "travel"],diff:2,jp:"\u30db\u30c6\u30eb"},
+  {n:275,en:"idea",taboo:["think", "creative", "plan"],diff:2,jp:"\u30a2\u30a4\u30c7\u30a2\u30fb\u8003\u3048"},
+  {n:276,en:"imagine",taboo:["dream", "picture", "creative"],diff:2,jp:"\u60f3\u50cf\u3059\u308b"},
+  {n:277,en:"insect",taboo:["small", "wings", "nature"],diff:2,jp:"\u866b\u30fb\u6606\u866b"},
+  {n:278,en:"internet",taboo:["online", "web", "wifi"],diff:2,jp:"\u30a4\u30f3\u30bf\u30fc\u30cd\u30c3\u30c8"},
+  {n:279,en:"introduce",taboo:["meet", "name", "hello"],diff:2,jp:"\u7d39\u4ecb\u3059\u308b"},
+  {n:280,en:"island",taboo:["ocean", "surrounded", "tropical"],diff:2,jp:"\u5cf6"},
+  {n:281,en:"job",taboo:["work", "career", "earn"],diff:2,jp:"\u4ed5\u4e8b"},
+  {n:282,en:"joke",taboo:["funny", "laugh", "humor"],diff:2,jp:"\u5197\u8ac7"},
+  {n:283,en:"kiss",taboo:["lips", "love", "cheek"],diff:2,jp:"\u30ad\u30b9"},
+  {n:284,en:"knee",taboo:["leg", "bend", "joint"],diff:2,jp:"\u819d"},
+  {n:285,en:"lake",taboo:["water", "swim", "fish"],diff:2,jp:"\u6e56"},
+  {n:286,en:"language",taboo:["speak", "words", "foreign"],diff:2,jp:"\u8a00\u8a9e"},
+  {n:287,en:"learn",taboo:["study", "understand", "practice"],diff:2,jp:"\u5b66\u3076"},
+  {n:288,en:"letter",taboo:["write", "mail", "envelope"],diff:2,jp:"\u624b\u7d19"},
+  {n:289,en:"library",taboo:["books", "reading", "quiet"],diff:2,jp:"\u56f3\u66f8\u9928"},
+  {n:290,en:"lie",taboo:["dishonest", "fake", "story"],diff:2,jp:"\u5618\u3092\u3064\u304f"},
+  {n:291,en:"lift",taboo:["heavy", "raise", "muscle"],diff:2,jp:"\u6301\u3061\u4e0a\u3052\u308b"},
+  {n:292,en:"lion",taboo:["roar", "mane", "Africa"],diff:2,jp:"\u30e9\u30a4\u30aa\u30f3"},
+  {n:293,en:"lip",taboo:["mouth", "kiss", "smile"],diff:2,jp:"\u5507"},
+  {n:294,en:"living room",taboo:["sofa", "relax", "family"],diff:2,jp:"\u30ea\u30d3\u30f3\u30b0"},
+  {n:295,en:"lose",taboo:["defeat", "fail", "drop"],diff:2,jp:"\u8ca0\u3051\u308b\u30fb\u306a\u304f\u3059"},
+  {n:296,en:"magazine",taboo:["read", "pictures", "monthly"],diff:2,jp:"\u96d1\u8a8c"},
+  {n:297,en:"map",taboo:["place", "directions", "paper"],diff:2,jp:"\u5730\u56f3"},
+  {n:298,en:"market",taboo:["buy", "sell", "stalls"],diff:2,jp:"\u5e02\u5834"},
+  {n:299,en:"match",taboo:["game", "compete", "sport"],diff:2,jp:"\u8a66\u5408"},
+  {n:300,en:"meat",taboo:["animal", "cook", "protein"],diff:2,jp:"\u8089"},
+  {n:301,en:"memory",taboo:["remember", "past", "recall"],diff:2,jp:"\u8a18\u61b6\u30fb\u601d\u3044\u51fa"},
+  {n:302,en:"mistake",taboo:["wrong", "error", "sorry"],diff:2,jp:"\u9593\u9055\u3044"},
+  {n:303,en:"monkey",taboo:["climb", "banana", "zoo"],diff:2,jp:"\u30b5\u30eb"},
+  {n:304,en:"monster",taboo:["scary", "big", "teeth"],diff:2,jp:"\u30e2\u30f3\u30b9\u30bf\u30fc\u30fb\u602a\u7269"},
+  {n:305,en:"mountain",taboo:["high", "climb", "snow"],diff:2,jp:"\u5c71"},
+  {n:306,en:"museum",taboo:["history", "exhibit", "art"],diff:2,jp:"\u535a\u7269\u9928\u30fb\u7f8e\u8853\u9928"},
+  {n:307,en:"neck",taboo:["throat", "collar", "head"],diff:2,jp:"\u9996"},
+  {n:308,en:"news",taboo:["media", "report", "TV"],diff:2,jp:"\u30cb\u30e5\u30fc\u30b9"},
+  {n:309,en:"noodle",taboo:["pasta", "soup", "long"],diff:2,jp:"\u9eba"},
+  {n:310,en:"nurse",taboo:["doctor", "hospital", "care"],diff:2,jp:"\u770b\u8b77\u5e2b"},
+  {n:311,en:"office",taboo:["work", "desk", "building"],diff:2,jp:"\u30aa\u30d5\u30a3\u30b9\u30fb\u4e8b\u52d9\u6240"},
+  {n:312,en:"pain",taboo:["hurt", "ache", "doctor"],diff:2,jp:"\u75db\u307f"},
+  {n:313,en:"paint",taboo:["art", "color", "brush"],diff:2,jp:"\u7d75\u306e\u5177\u30fb\u5857\u308b"},
+  {n:314,en:"palace",taboo:["king", "royal", "big"],diff:2,jp:"\u5bae\u6bbf"},
+  {n:315,en:"pepper",taboo:["spicy", "black", "season"],diff:2,jp:"\u30b3\u30b7\u30e7\u30a6"},
+  {n:316,en:"plan",taboo:["organize", "prepare", "future"],diff:2,jp:"\u8a08\u753b"},
+  {n:317,en:"point",taboo:["finger", "direction", "aim"],diff:2,jp:"\u6307\u3055\u3059\u30fb\u8981\u70b9"},
+  {n:318,en:"police",taboo:["law", "officer", "crime"],diff:2,jp:"\u8b66\u5bdf"},
+  {n:319,en:"pour",taboo:["liquid", "cup", "fill"],diff:2,jp:"\u6ce8\u3050"},
+  {n:320,en:"practice",taboo:["train", "repeat", "improve"],diff:2,jp:"\u7df4\u7fd2\u3059\u308b"},
+  {n:321,en:"price",taboo:["cost", "money", "pay"],diff:2,jp:"\u5024\u6bb5"},
+  {n:322,en:"prize",taboo:["win", "award", "trophy"],diff:2,jp:"\u8cde"},
+  {n:323,en:"problem",taboo:["issue", "trouble", "solve"],diff:2,jp:"\u554f\u984c"},
+  {n:324,en:"return",taboo:["comeback", "home", "go-back"],diff:2,jp:"\u5e30\u308b\u30fb\u623b\u308b"},
+  {n:325,en:"ring",taboo:["finger", "jewelry", "circle"],diff:2,jp:"\u6307\u8f2a"},
+  {n:326,en:"rule",taboo:["law", "follow", "obey"],diff:2,jp:"\u30eb\u30fc\u30eb"},
+  {n:327,en:"sandwich",taboo:["bread", "lunch", "filling"],diff:2,jp:"\u30b5\u30f3\u30c9\u30a4\u30c3\u30c1"},
+  {n:328,en:"save",taboo:["store", "rescue", "keep"],diff:2,jp:"\u7bc0\u7d04\u3059\u308b\u30fb\u6551\u3046"},
+  {n:329,en:"scarf",taboo:["neck", "warm", "wrap"],diff:2,jp:"\u30de\u30d5\u30e9\u30fc\u30fb\u30b9\u30ab\u30fc\u30d5"},
+  {n:330,en:"score",taboo:["points", "win", "test"],diff:2,jp:"\u5f97\u70b9\u30fb\u30b9\u30b3\u30a2"},
+  {n:331,en:"secret",taboo:["hide", "private", "whisper"],diff:2,jp:"\u79d8\u5bc6"},
+  {n:332,en:"seed",taboo:["plant", "grow", "small"],diff:2,jp:"\u7a2e"},
+  {n:333,en:"sell",taboo:["trade", "market", "buy"],diff:2,jp:"\u58f2\u308b"},
+  {n:334,en:"sentence",taboo:["words", "grammar", "paragraph"],diff:2,jp:"\u6587"},
+  {n:335,en:"shadow",taboo:["dark", "sun", "ground"],diff:2,jp:"\u5f71"},
+  {n:336,en:"shake",taboo:["tremble", "vibrate", "earthquake"],diff:2,jp:"\u63fa\u308c\u308b\u30fb\u632f\u308b"},
+  {n:337,en:"shape",taboo:["circle", "square", "form"],diff:2,jp:"\u5f62"},
+  {n:338,en:"shark",taboo:["ocean", "teeth", "swim"],diff:2,jp:"\u30b5\u30e1"},
+  {n:339,en:"shoulder",taboo:["arm", "neck", "back"],diff:2,jp:"\u80a9"},
+  {n:340,en:"shout",taboo:["yell", "loud", "voice"],diff:2,jp:"\u53eb\u3076\u30fb\u6012\u9cf4\u308b"},
+  {n:341,en:"size",taboo:["big", "small", "measure"],diff:2,jp:"\u5927\u304d\u3055\u30fb\u30b5\u30a4\u30ba"},
+  {n:342,en:"skirt",taboo:["wear", "dress", "clothes"],diff:2,jp:"\u30b9\u30ab\u30fc\u30c8"},
+  {n:343,en:"smoke",taboo:["fire", "cigarette", "grey"],diff:2,jp:"\u7159"},
+  {n:344,en:"snake",taboo:["scales", "slither", "bite"],diff:2,jp:"\u30d8\u30d3"},
+  {n:345,en:"spider",taboo:["web", "legs", "scary"],diff:2,jp:"\u30af\u30e2"},
+  {n:346,en:"stadium",taboo:["sport", "crowd", "cheer"],diff:2,jp:"\u30b9\u30bf\u30b8\u30a2\u30e0"},
+  {n:347,en:"stamp",taboo:["letter", "mail", "post"],diff:2,jp:"\u5207\u624b"},
+  {n:348,en:"stomach",taboo:["eat", "body", "hungry"],diff:2,jp:"\u80c3\u30fb\u304a\u8179"},
+  {n:349,en:"study",taboo:["learn", "review", "homework"],diff:2,jp:"\u52c9\u5f37\u3059\u308b"},
+  {n:350,en:"subject",taboo:["class", "topic", "school"],diff:2,jp:"\u6559\u79d1\u30fb\u79d1\u76ee"},
+  {n:351,en:"sugar",taboo:["sweet", "white", "tea"],diff:2,jp:"\u7802\u7cd6"},
+  {n:352,en:"surprise",taboo:["unexpected", "shock", "gift"],diff:2,jp:"\u9a5a\u304d"},
+  {n:353,en:"taste",taboo:["food", "tongue", "sweet"],diff:2,jp:"\u5473\u30fb\u5473\u304c\u3059\u308b"},
+  {n:354,en:"teach",taboo:["explain", "lesson", "instructor"],diff:2,jp:"\u6559\u3048\u308b"},
+  {n:355,en:"test",taboo:["exam", "questions", "grade"],diff:2,jp:"\u30c6\u30b9\u30c8\u30fb\u8a66\u9a13"},
+  {n:356,en:"theater",taboo:["stage", "drama", "show"],diff:2,jp:"\u5287\u5834"},
+  {n:357,en:"thumb",taboo:["finger", "hand", "up"],diff:2,jp:"\u89aa\u6307"},
+  {n:358,en:"tiger",taboo:["stripes", "jungle", "scary"],diff:2,jp:"\u30c8\u30e9"},
+  {n:359,en:"tongue",taboo:["taste", "mouth", "speak"],diff:2,jp:"\u820c"},
+  {n:360,en:"travel",taboo:["trip", "journey", "visit"],diff:2,jp:"\u65c5\u884c\u3059\u308b"},
+  {n:361,en:"trophy",taboo:["win", "gold", "prize"],diff:2,jp:"\u30c8\u30ed\u30d5\u30a3\u30fc"},
+  {n:362,en:"truth",taboo:["honest", "fact", "real"],diff:2,jp:"\u771f\u5b9f"},
+  {n:363,en:"vacation",taboo:["holiday", "travel", "beach"],diff:2,jp:"\u4f11\u6687\u30fb\u4f11\u307f"},
+  {n:364,en:"village",taboo:["small", "rural", "town"],diff:2,jp:"\u6751"},
+  {n:365,en:"visit",taboo:["go", "meet", "trip"],diff:2,jp:"\u8a2a\u554f\u3059\u308b"},
+  {n:366,en:"weight",taboo:["heavy", "scale", "body"],diff:2,jp:"\u4f53\u91cd\u30fb\u91cd\u3055"},
+  {n:367,en:"whale",taboo:["ocean", "huge", "mammal"],diff:2,jp:"\u30af\u30b8\u30e9"},
+  {n:368,en:"wind",taboo:["blow", "air", "storm"],diff:2,jp:"\u98a8"},
+  {n:369,en:"wolf",taboo:["dog", "howl", "forest"],diff:2,jp:"\u30aa\u30aa\u30ab\u30df"},
+  {n:370,en:"word",taboo:["language", "speak", "meaning"],diff:2,jp:"\u5358\u8a9e"},
+  {n:371,en:"world",taboo:["earth", "planet", "global"],diff:2,jp:"\u4e16\u754c"},
+  {n:372,en:"zoo",taboo:["animals", "cage", "visit"],diff:2,jp:"\u52d5\u7269\u5712"},
+  {n:373,en:"smile",taboo:["happy", "grin", "face"],diff:2,jp:"\u307b\u307b\u3048\u3080\u30fb\u7b11\u9854"},
+  {n:374,en:"accident",taboo:["crash", "hospital", "unexpected"],diff:3,jp:"\u4e8b\u6545"},
+  {n:375,en:"advertisement",taboo:["buy", "TV", "poster"],diff:3,jp:"\u5e83\u544a"},
+  {n:376,en:"blood",taboo:["red", "body", "cut"],diff:3,jp:"\u8840"},
+  {n:377,en:"boot",taboo:["shoe", "foot", "tall"],diff:3,jp:"\u30d6\u30fc\u30c4"},
+  {n:378,en:"business",taboo:["work", "company", "office"],diff:3,jp:"\u4ed5\u4e8b\u30fb\u30d3\u30b8\u30cd\u30b9"},
+  {n:379,en:"chest",taboo:["heart", "breathe", "body"],diff:3,jp:"\u80f8"},
+  {n:380,en:"chin",taboo:["face", "jaw", "beard"],diff:3,jp:"\u3042\u3054"},
+  {n:381,en:"clean",taboo:["tidy", "wash", "neat"],diff:3,jp:"\u304d\u308c\u3044\u306a\u30fb\u6e05\u6f54\u306a"},
+  {n:382,en:"coat",taboo:["wear", "warm", "jacket"],diff:3,jp:"\u30b3\u30fc\u30c8"},
+  {n:383,en:"compare",taboo:["similar", "different", "versus"],diff:3,jp:"\u6bd4\u3079\u308b"},
+  {n:384,en:"count",taboo:["number", "total", "tally"],diff:3,jp:"\u6570\u3048\u308b"},
+  {n:385,en:"culture",taboo:["tradition", "customs", "people"],diff:3,jp:"\u6587\u5316"},
+  {n:386,en:"danger",taboo:["risk", "careful", "scary"],diff:3,jp:"\u5371\u967a"},
+  {n:387,en:"describe",taboo:["explain", "words", "detail"],diff:3,jp:"\u8aac\u660e\u3059\u308b"},
+  {n:388,en:"destroy",taboo:["ruin", "break", "damage"],diff:3,jp:"\u7834\u58ca\u3059\u308b"},
+  {n:389,en:"develop",taboo:["grow", "improve", "build"],diff:3,jp:"\u767a\u5c55\u3059\u308b\u30fb\u958b\u767a\u3059\u308b"},
+  {n:390,en:"diet",taboo:["food", "healthy", "thin"],diff:3,jp:"\u30c0\u30a4\u30a8\u30c3\u30c8\u30fb\u98df\u4e8b"},
+  {n:391,en:"discuss",taboo:["talk", "debate", "group"],diff:3,jp:"\u8a71\u3057\u5408\u3046"},
+  {n:392,en:"duck",taboo:["bird", "swim", "quack"],diff:3,jp:"\u30a2\u30d2\u30eb"},
+  {n:393,en:"earthquake",taboo:["disaster", "shake", "ground"],diff:3,jp:"\u5730\u9707"},
+  {n:394,en:"empty",taboo:["nothing", "hollow", "blank"],diff:3,jp:"\u7a7a\u306e\u30fb\u304b\u3089\u3063\u307d"},
+  {n:395,en:"explain",taboo:["teach", "describe", "words"],diff:3,jp:"\u8aac\u660e\u3059\u308b"},
+  {n:396,en:"factory",taboo:["work", "produce", "machine"],diff:3,jp:"\u5de5\u5834"},
+  {n:397,en:"graduate",taboo:["diploma", "school", "finish"],diff:3,jp:"\u5352\u696d\u3059\u308b"},
+  {n:398,en:"heavy",taboo:["weight", "lift", "dense"],diff:3,jp:"\u91cd\u3044"},
+  {n:399,en:"lost",taboo:["direction", "find", "confused"],diff:3,jp:"\u8ff7\u5b50\u30fb\u9053\u306b\u8ff7\u3046"},
+  {n:400,en:"medal",taboo:["gold", "win", "sport"],diff:3,jp:"\u30e1\u30c0\u30eb"},
+  {n:401,en:"medicine",taboo:["sick", "doctor", "pill"],diff:3,jp:"\u85ac"},
+  {n:402,en:"mud",taboo:["dirty", "wet", "ground"],diff:3,jp:"\u6ce5"},
+  {n:403,en:"peace",taboo:["calm", "quiet", "harmony"],diff:3,jp:"\u5e73\u548c"},
+  {n:404,en:"perform",taboo:["act", "show", "stage"],diff:3,jp:"\u6f14\u3058\u308b"},
+  {n:405,en:"poem",taboo:["rhyme", "verse", "beautiful"],diff:3,jp:"\u8a69"},
+  {n:406,en:"produce",taboo:["make", "create", "factory"],diff:3,jp:"\u751f\u7523\u3059\u308b"},
+  {n:407,en:"recycle",taboo:["reuse", "green", "bin"],diff:3,jp:"\u30ea\u30b5\u30a4\u30af\u30eb\u3059\u308b"},
+  {n:408,en:"salary",taboo:["work", "money", "earn"],diff:3,jp:"\u7d66\u6599"},
+  {n:409,en:"scary",taboo:["fear", "dark", "monster"],diff:3,jp:"\u6016\u3044"},
+  {n:410,en:"science",taboo:["experiment", "lab", "research"],diff:3,jp:"\u79d1\u5b66"},
+  {n:411,en:"sharp",taboo:["knife", "point", "cut"],diff:3,jp:"\u92ed\u3044"},
+  {n:412,en:"sofa",taboo:["sit", "relax", "couch"],diff:3,jp:"\u30bd\u30d5\u30a1"},
+  {n:413,en:"solve",taboo:["answer", "fix", "puzzle"],diff:3,jp:"\u89e3\u304f\u30fb\u89e3\u6c7a\u3059\u308b"},
+  {n:414,en:"survive",taboo:["live", "endure", "danger"],diff:3,jp:"\u751f\u304d\u6b8b\u308b"},
+  {n:415,en:"technology",taboo:["digital", "computer", "modern"],diff:3,jp:"\u6280\u8853\u30fb\u30c6\u30af\u30ce\u30ed\u30b8\u30fc"},
+  {n:416,en:"temperature",taboo:["hot", "cold", "degrees"],diff:3,jp:"\u6e29\u5ea6\u30fb\u6c17\u6e29"},
+  {n:417,en:"toe",taboo:["foot", "nail", "sock"],diff:3,jp:"\u8db3\u306e\u6307"},
+  {n:418,en:"tradition",taboo:["custom", "culture", "old"],diff:3,jp:"\u4f1d\u7d71"},
+  {n:419,en:"university",taboo:["campus", "degree", "adult"],diff:3,jp:"\u5927\u5b66"},
+  {n:420,en:"volcano",taboo:["fire", "hot", "erupt"],diff:3,jp:"\u706b\u5c71"},
+  {n:421,en:"war",taboo:["battle", "soldiers", "fight"],diff:3,jp:"\u6226\u4e89"},
+  {n:422,en:"worm",taboo:["soil", "long", "underground"],diff:3,jp:"\u30df\u30df\u30ba"},
+  {n:423,en:"line",taboo:["straight", "draw", "edge"],diff:2,jp:"\u7dda"},
+  {n:424,en:"look",taboo:["face", "expression", "see"],diff:2,jp:"\u898b\u305f\u76ee"},
+  {n:425,en:"back",taboo:["spine", "shoulder", "body"],diff:2,jp:"\u80cc\u4e2d"},
+  {n:426,en:"front",taboo:["face", "behind", "door"],diff:2,jp:"\u524d"},
+  {n:427,en:"side",taboo:["edge", "left", "right"],diff:2,jp:"\u5074\u9762"},
+  {n:428,en:"top",taboo:["highest", "peak", "above"],diff:2,jp:"\u9802\u4e0a"},
+  {n:429,en:"bottom",taboo:["lowest", "floor", "below"],diff:2,jp:"\u5e95"},
+  {n:430,en:"middle",taboo:["center", "between", "half"],diff:2,jp:"\u771f\u3093\u4e2d"},
+  {n:431,en:"inside",taboo:["interior", "within", "room"],diff:2,jp:"\u5185\u5074"},
+  {n:432,en:"corner",taboo:["angle", "street", "turn"],diff:2,jp:"\u304b\u3069"},
+  {n:433,en:"block",taboo:["cube", "solid", "wall"],diff:2,jp:"\u30d6\u30ed\u30c3\u30af"},
+  {n:434,en:"band",taboo:["strap", "tie", "music"],diff:2,jp:"\u3072\u3082\u30fb\u30d0\u30f3\u30c9"},
+  {n:435,en:"cloth",taboo:["fabric", "material", "sew"],diff:2,jp:"\u5e03"},
+  {n:436,en:"bell",taboo:["ring", "sound", "school"],diff:1,jp:"\u30d9\u30eb"},
+  {n:437,en:"sign",taboo:["symbol", "road", "notice"],diff:2,jp:"\u6a19\u8b58"},
+  {n:438,en:"case",taboo:["box", "situation", "cover"],diff:2,jp:"\u30b1\u30fc\u30b9"},
+  {n:439,en:"stage",taboo:["theater", "step", "perform"],diff:2,jp:"\u30b9\u30c6\u30fc\u30b8"},
+  {n:440,en:"judge",taboo:["court", "decide", "fair"],diff:3,jp:"\u5be9\u5224"},
+  {n:441,en:"snack",taboo:["food", "small", "hungry"],diff:1,jp:"\u30b9\u30ca\u30c3\u30af"},
+  {n:442,en:"experience",taboo:["learn", "past", "skill"],diff:3,jp:"\u7d4c\u9a13"},
+  {n:443,en:"success",taboo:["achieve", "win", "goal"],diff:3,jp:"\u6210\u529f"},
+  {n:444,en:"patient",taboo:["hospital", "doctor", "sick"],diff:3,jp:"\u60a3\u8005"},
+  {n:445,en:"sense",taboo:["feel", "touch", "aware"],diff:3,jp:"\u611f\u899a"},
+  {n:446,en:"interview",taboo:["question", "job", "talk"],diff:3,jp:"\u9762\u63a5"},
+  {n:447,en:"reason",taboo:["why", "explain", "because"],diff:3,jp:"\u7406\u7531"},
+  {n:448,en:"matter",taboo:["issue", "important", "concern"],diff:3,jp:"\u554f\u984c"},
+  {n:449,en:"address",taboo:["house", "location", "mail"],diff:2,jp:"\u4f4f\u6240"},
+  {n:450,en:"contest",taboo:["compete", "win", "event"],diff:2,jp:"\u30b3\u30f3\u30c6\u30b9\u30c8"},
+  {n:451,en:"guest",taboo:["visit", "hotel", "welcome"],diff:2,jp:"\u5ba2"},
+  {n:452,en:"role",taboo:["character", "part", "play"],diff:3,jp:"\u5f79\u5272"},
+  {n:453,en:"check",taboo:["verify", "mark", "confirm"],diff:2,jp:"\u30c1\u30a7\u30c3\u30af"},
+  {n:454,en:"grade",taboo:["score", "school", "test"],diff:2,jp:"\u6210\u7e3e"},
+  {n:455,en:"pollution",taboo:["environment", "dirty", "air"],diff:3,jp:"\u6c5a\u67d3"},
+  {n:456,en:"nationality",taboo:["country", "passport", "citizen"],diff:3,jp:"\u56fd\u7c4d"},
+  {n:457,en:"row",taboo:["line", "seats", "horizontal"],diff:2,jp:"\u5217"},
+  {n:458,en:"action",taboo:["do", "move", "behavior"],diff:3,jp:"\u884c\u52d5"},
+  {n:459,en:"vote",taboo:["election", "choose", "ballot"],diff:3,jp:"\u6295\u7968"},
+  {n:460,en:"field",taboo:["open", "grass", "farm"],diff:2,jp:"\u91ce\u539f"},
+  {n:461,en:"ground",taboo:["earth", "floor", "soil"],diff:1,jp:"\u5730\u9762"},
+  {n:462,en:"sum",taboo:["total", "add", "number"],diff:3,jp:"\u5408\u8a08"},
+  {n:463,en:"use",taboo:["apply", "purpose", "tool"],diff:2,jp:"\u4f7f\u3044\u65b9"},
+  {n:464,en:"note",taboo:["write", "remember", "paper"],diff:1,jp:"\u30e1\u30e2"},
+  {n:465,en:"hole",taboo:["gap", "empty", "dig"],diff:1,jp:"\u7a74"},
+  {n:466,en:"part",taboo:["piece", "section", "body"],diff:2,jp:"\u90e8\u5206"},
+  {n:467,en:"power",taboo:["strong", "energy", "control"],diff:2,jp:"\u529b"},
+  {n:468,en:"member",taboo:["group", "team", "join"],diff:2,jp:"\u30e1\u30f3\u30d0\u30fc"},
+  {n:469,en:"direction",taboo:["way", "north", "guide"],diff:2,jp:"\u65b9\u5411"},
+  {n:470,en:"effort",taboo:["try", "hard", "work"],diff:3,jp:"\u52aa\u529b"},
+  {n:471,en:"report",taboo:["write", "school", "present"],diff:2,jp:"\u30ec\u30dd\u30fc\u30c8"},
+  {n:472,en:"host",taboo:["welcome", "event", "manage"],diff:3,jp:"\u4e3b\u50ac\u8005"},
+  {n:473,en:"chance",taboo:["opportunity", "luck", "try"],diff:2,jp:"\u30c1\u30e3\u30f3\u30b9"},
+  {n:474,en:"value",taboo:["worth", "important", "price"],diff:3,jp:"\u4fa1\u5024"},
+  {n:475,en:"moment",taboo:["instant", "now", "second"],diff:2,jp:"\u77ac\u9593"},
+  {n:476,en:"period",taboo:["time", "duration", "phase"],diff:3,jp:"\u671f\u9593"},
+  {n:477,en:"topic",taboo:["subject", "discuss", "theme"],diff:2,jp:"\u8a71\u984c"},
+  {n:478,en:"step",taboo:["stair", "move", "stage"],diff:2,jp:"\u30b9\u30c6\u30c3\u30d7"},
+  {n:479,en:"root",taboo:["underground", "plant", "base"],diff:2,jp:"\u6839"},
+  {n:480,en:"bush",taboo:["plant", "wild", "shrub"],diff:3,jp:"\u8302\u307f"},
+  {n:481,en:"wave",taboo:["ocean", "water", "surf"],diff:1,jp:"\u6ce2"},
+  {n:482,en:"gas",taboo:["fuel", "air", "fumes"],diff:3,jp:"\u30ac\u30b9"},
+  {n:483,en:"planet",taboo:["space", "earth", "orbit"],diff:2,jp:"\u60d1\u661f"},
+  {n:484,en:"joy",taboo:["happy", "pleasure", "smile"],diff:3,jp:"\u559c\u3073"},
+  {n:485,en:"trouble",taboo:["problem", "worry", "difficult"],diff:2,jp:"\u60a9\u307f"},
+  {n:486,en:"friendship",taboo:["friend", "bond", "together"],diff:3,jp:"\u53cb\u60c5"},
+  {n:487,en:"couple",taboo:["two", "pair", "married"],diff:2,jp:"\u592b\u5a66"},
+  {n:488,en:"support",taboo:["help", "assist", "back"],diff:2,jp:"\u30b5\u30dd\u30fc\u30c8"},
+  {n:489,en:"situation",taboo:["condition", "place", "now"],diff:3,jp:"\u72b6\u6cc1"},
+  {n:490,en:"condition",taboo:["situation", "health", "state"],diff:3,jp:"\u72b6\u614b"},
+  {n:491,en:"cause",taboo:["reason", "why", "result"],diff:3,jp:"\u539f\u56e0"},
+  {n:492,en:"focus",taboo:["attention", "center", "direct"],diff:2,jp:"\u96c6\u4e2d"},
+  {n:493,en:"conversation",taboo:["talk", "speak", "chat"],diff:2,jp:"\u4f1a\u8a71"},
+  {n:494,en:"excuse",taboo:["sorry", "reason", "forgive"],diff:3,jp:"\u8a00\u3044\u8a33"},
+  {n:495,en:"sight",taboo:["see", "view", "eye"],diff:2,jp:"\u8996\u529b\u30fb\u666f\u8272"},
+  {n:496,en:"mobile",taboo:["phone", "call", "screen"],diff:1,jp:"\u30b9\u30de\u30db"},
+  {n:497,en:"video",taboo:["watch", "screen", "film"],diff:1,jp:"\u52d5\u753b"},
+  {n:498,en:"code",taboo:["rule", "symbol", "program"],diff:3,jp:"\u30b3\u30fc\u30c9"},
+  {n:499,en:"garbage",taboo:["trash", "dirty", "bin"],diff:1,jp:"\u30b4\u30df"},
+  {n:500,en:"fever",taboo:["sick", "hot", "doctor"],diff:2,jp:"\u71b1"},
+  {n:501,en:"headache",taboo:["pain", "head", "medicine"],diff:2,jp:"\u982d\u75db"},
+  {n:502,en:"section",taboo:["area", "part", "divide"],diff:3,jp:"\u5730\u533a"},
+  {n:503,en:"hometown",taboo:["born", "city", "origin"],diff:3,jp:"\u6545\u90f7"},
+  {n:504,en:"heat",taboo:["hot", "fire", "temperature"],diff:2,jp:"\u71b1"},
+  {n:505,en:"speed",taboo:["fast", "race", "measure"],diff:2,jp:"\u901f\u3055"},
+  {n:506,en:"silence",taboo:["quiet", "still", "noise"],diff:3,jp:"\u6c88\u9ed9"},
+  {n:507,en:"model",taboo:["example", "shape", "copy"],diff:3,jp:"\u6a21\u578b"},
+  {n:508,en:"shell",taboo:["ocean", "hard", "protect"],diff:2,jp:"\u8c9d\u304c\u3089"},
+  {n:509,en:"diary",taboo:["write", "daily", "personal"],diff:2,jp:"\u65e5\u8a18"},
+  {n:510,en:"image",taboo:["picture", "idea", "visual"],diff:2,jp:"\u30a4\u30e1\u30fc\u30b8"},
+  {n:511,en:"symbol",taboo:["represent", "sign", "icon"],diff:3,jp:"\u30b7\u30f3\u30dc\u30eb"},
+  {n:512,en:"crowd",taboo:["people", "many", "together"],diff:2,jp:"\u7fa4\u8846"},
+  {n:513,en:"title",taboo:["name", "book", "heading"],diff:2,jp:"\u30bf\u30a4\u30c8\u30eb"},
+  {n:514,en:"trick",taboo:["magic", "clever", "surprise"],diff:2,jp:"\u30c8\u30ea\u30c3\u30af"},
+  {n:515,en:"traffic",taboo:["car", "road", "busy"],diff:2,jp:"\u4ea4\u901a"},
+  {n:516,en:"land",taboo:["ground", "earth", "country"],diff:2,jp:"\u571f\u5730"},
+  {n:517,en:"sightseeing",taboo:["travel", "tourist", "visit"],diff:2,jp:"\u89b3\u5149"},
+  {n:518,en:"adventure",taboo:["explore", "exciting", "risk"],diff:2,jp:"\u5192\u967a"},
+  {n:519,en:"view",taboo:["scenery", "see", "window"],diff:2,jp:"\u306a\u304c\u3081"},
+  {n:520,en:"cheer",taboo:["encourage", "happy", "support"],diff:2,jp:"\u5fdc\u63f4"},
+  {n:521,en:"tear",taboo:["cry", "sad", "eye"],diff:2,jp:"\u6d99"},
+  {n:522,en:"generation",taboo:["age", "era", "people"],diff:3,jp:"\u4e16\u4ee3"},
+  {n:523,en:"fortune",taboo:["luck", "money", "future"],diff:3,jp:"\u5e78\u904b\u30fb\u8ca1\u7523"},
+  {n:524,en:"entertainment",taboo:["fun", "show", "enjoy"],diff:3,jp:"\u5a2f\u697d"},
+  {n:525,en:"exhibition",taboo:["display", "art", "show"],diff:3,jp:"\u5c55\u89a7\u4f1a"},
+  {n:526,en:"comic",taboo:["manga", "draw", "story"],diff:1,jp:"\u307e\u3093\u304c"},
+  {n:527,en:"novel",taboo:["book", "fiction", "story"],diff:2,jp:"\u5c0f\u8aac"},
+  {n:528,en:"effect",taboo:["result", "impact", "change"],diff:3,jp:"\u52b9\u679c"},
+  {n:529,en:"influence",taboo:["affect", "change", "power"],diff:3,jp:"\u5f71\u97ff"},
+  {n:530,en:"control",taboo:["manage", "power", "rule"],diff:3,jp:"\u652f\u914d"},
+  {n:531,en:"exchange",taboo:["swap", "trade", "give"],diff:2,jp:"\u4ea4\u63db"},
+  {n:532,en:"drugstore",taboo:["medicine", "shop", "buy"],diff:2,jp:"\u85ac\u5c40"},
+  {n:533,en:"cigarette",taboo:["smoke", "tobacco", "fire"],diff:3,jp:"\u30bf\u30d0\u30b3"},
+  {n:534,en:"oil",taboo:["fuel", "thick", "liquid"],diff:3,jp:"\u77f3\u6cb9"},
+  {n:535,en:"drug",taboo:["medicine", "illegal", "pill"],diff:3,jp:"\u85ac\u30fb\u9ebb\u85ac"},
+  {n:536,en:"attack",taboo:["hit", "fight", "sudden"],diff:3,jp:"\u653b\u6483"},
+  {n:537,en:"century",taboo:["hundred", "year", "era"],diff:3,jp:"\u4e16\u7d00"},
+  {n:538,en:"clerk",taboo:["office", "work", "desk"],diff:3,jp:"\u4e8b\u52d9\u54e1"},
+  {n:539,en:"mine",taboo:["dig", "underground", "gold"],diff:3,jp:"\u9271\u5c71"},
+  {n:540,en:"bonus",taboo:["extra", "money", "work"],diff:3,jp:"\u30dc\u30fc\u30ca\u30b9"},
+  {n:541,en:"wonder",taboo:["amazing", "question", "curious"],diff:2,jp:"\u4e0d\u601d\u8b70"},
+  {n:542,en:"opinion",taboo:["think", "view", "believe"],diff:3,jp:"\u610f\u898b"},
+  {n:543,en:"promise",taboo:["agree", "keep", "future"],diff:2,jp:"\u7d04\u675f"},
+  {n:544,en:"method",taboo:["way", "how", "plan"],diff:3,jp:"\u65b9\u6cd5"},
+  {n:545,en:"tip",taboo:["hint", "top", "point"],diff:2,jp:"\u30d2\u30f3\u30c8\u30fb\u5148\u7aef"},
+  {n:546,en:"campus",taboo:["university", "school", "building"],diff:3,jp:"\u30ad\u30e3\u30f3\u30d1\u30b9"},
+  {n:547,en:"chapter",taboo:["book", "section", "number"],diff:3,jp:"\u7ae0"},
+  {n:548,en:"summary",taboo:["short", "main", "review"],diff:3,jp:"\u307e\u3068\u3081"},
+  {n:549,en:"sample",taboo:["example", "try", "small"],diff:3,jp:"\u30b5\u30f3\u30d7\u30eb"},
+  {n:550,en:"structure",taboo:["build", "shape", "system"],diff:3,jp:"\u69cb\u9020"},
+  {n:551,en:"gender",taboo:["male", "female", "sex"],diff:3,jp:"\u6027\u5225"},
+  {n:552,en:"population",taboo:["people", "country", "number"],diff:3,jp:"\u4eba\u53e3"},
+  {n:553,en:"target",taboo:["goal", "aim", "hit"],diff:3,jp:"\u76ee\u6a19"},
+  {n:554,en:"storm",taboo:["rain", "wind", "thunder"],diff:2,jp:"\u5d50"},
+  {n:555,en:"fog",taboo:["cloud", "low", "grey"],diff:3,jp:"\u9727"},
+  {n:556,en:"photograph",taboo:["camera", "image", "print"],diff:1,jp:"\u5199\u771f"},
+  {n:557,en:"gallery",taboo:["art", "museum", "display"],diff:3,jp:"\u30ae\u30e3\u30e9\u30ea\u30fc"},
+  {n:558,en:"fiction",taboo:["story", "fake", "novel"],diff:3,jp:"\u30d5\u30a3\u30af\u30b7\u30e7\u30f3"},
+  {n:559,en:"creature",taboo:["animal", "alive", "nature"],diff:3,jp:"\u751f\u304d\u3082\u306e"},
+  {n:560,en:"dinosaur",taboo:["extinct", "ancient", "huge"],diff:2,jp:"\u6050\u7adc"},
+  {n:561,en:"feather",taboo:["bird", "light", "wing"],diff:2,jp:"\u7fbd"},
+  {n:562,en:"valley",taboo:["mountain", "low", "river"],diff:3,jp:"\u8c37"},
+  {n:563,en:"bay",taboo:["ocean", "coast", "water"],diff:3,jp:"\u6e7e"},
+  {n:564,en:"captain",taboo:["leader", "team", "ship"],diff:2,jp:"\u30ad\u30e3\u30d7\u30c6\u30f3"},
+  {n:565,en:"sweat",taboo:["hot", "exercise", "body"],diff:2,jp:"\u6c57"},
+  {n:566,en:"path",taboo:["walk", "narrow", "forest"],diff:2,jp:"\u5c0f\u9053"},
+  {n:567,en:"ray",taboo:["sun", "light", "beam"],diff:3,jp:"\u5149\u7dda"},
+  {n:568,en:"breeze",taboo:["wind", "cool", "gentle"],diff:3,jp:"\u305d\u3088\u98a8"},
+  {n:569,en:"labor",taboo:["work", "hard", "effort"],diff:3,jp:"\u52b4\u50cd"},
+  {n:570,en:"trade",taboo:["buy", "sell", "country"],diff:3,jp:"\u8cbf\u6613"},
+  {n:571,en:"wealth",taboo:["money", "rich", "lot"],diff:3,jp:"\u5bcc"},
+  {n:572,en:"cost",taboo:["price", "money", "pay"],diff:3,jp:"\u8cbb\u7528"},
+  {n:573,en:"liberty",taboo:["free", "right", "choice"],diff:3,jp:"\u81ea\u7531"},
+  {n:574,en:"amusement",taboo:["fun", "park", "enjoy"],diff:3,jp:"\u5a2f\u697d"},
+  {n:575,en:"strength",taboo:["strong", "power", "muscle"],diff:3,jp:"\u5f37\u3055"},
+  {n:576,en:"tooth",taboo:["brush", "mouth", "bite"],diff:1,jp:"\u6b6f"},
+  {n:577,en:"elbow",taboo:["arm", "bend", "joint"],diff:2,jp:"\u8098"},
+  {n:578,en:"cheek",taboo:["face", "red", "touch"],diff:2,jp:"\u982c"},
+  {n:579,en:"nail",taboo:["finger", "cut", "sharp"],diff:2,jp:"\u722a"},
+  {n:580,en:"rainbow",taboo:["color", "sky", "rain"],diff:1,jp:"\u8679"},
+  {n:581,en:"thunder",taboo:["loud", "storm", "sky"],diff:1,jp:"\u96f7"},
+  {n:582,en:"pond",taboo:["water", "fish", "park"],diff:1,jp:"\u6c60"},
+  {n:583,en:"mushroom",taboo:["food", "forest", "round"],diff:1,jp:"\u30ad\u30ce\u30b3"},
+  {n:584,en:"strawberry",taboo:["red", "sweet", "fruit"],diff:1,jp:"\u3044\u3061\u3054"},
+  {n:585,en:"cherry",taboo:["red", "fruit", "spring"],diff:1,jp:"\u3055\u304f\u3089\u3093\u307c"},
+  {n:586,en:"grape",taboo:["purple", "fruit", "bunch"],diff:1,jp:"\u3076\u3069\u3046"},
+  {n:587,en:"potato",taboo:["vegetable", "brown", "dig"],diff:1,jp:"\u3058\u3083\u304c\u3044\u3082"},
+  {n:588,en:"carrot",taboo:["orange", "vegetable", "long"],diff:1,jp:"\u306b\u3093\u3058\u3093"},
+  {n:589,en:"onion",taboo:["vegetable", "cry", "round"],diff:1,jp:"\u7389\u306d\u304e"},
+  {n:590,en:"tomato",taboo:["red", "vegetable", "sauce"],diff:1,jp:"\u30c8\u30de\u30c8"},
+  {n:591,en:"lemon",taboo:["yellow", "sour", "fruit"],diff:2,jp:"\u30ec\u30e2\u30f3"},
+  {n:592,en:"pineapple",taboo:["tropical", "sweet", "yellow"],diff:2,jp:"\u30d1\u30a4\u30ca\u30c3\u30d7\u30eb"},
+  {n:593,en:"soccer",taboo:["sport", "kick", "goal"],diff:1,jp:"\u30b5\u30c3\u30ab\u30fc"},
+  {n:594,en:"baseball",taboo:["sport", "bat", "pitch"],diff:1,jp:"\u91ce\u7403"},
+  {n:595,en:"tennis",taboo:["sport", "racket", "court"],diff:1,jp:"\u30c6\u30cb\u30b9"},
+  {n:596,en:"volleyball",taboo:["sport", "net", "jump"],diff:1,jp:"\u30d0\u30ec\u30fc\u30dc\u30fc\u30eb"},
+  {n:597,en:"basketball",taboo:["sport", "hoop", "dribble"],diff:1,jp:"\u30d0\u30b9\u30b1\u30c3\u30c8\u30dc\u30fc\u30eb"},
+  {n:598,en:"swimming",taboo:["water", "pool", "sport"],diff:2,jp:"\u6c34\u6cf3"},
+  {n:599,en:"marathon",taboo:["run", "long", "race"],diff:2,jp:"\u30de\u30e9\u30bd\u30f3"},
+  {n:600,en:"eraser",taboo:["write", "white", "school"],diff:1,jp:"\u6d88\u3057\u30b4\u30e0"},
+  {n:601,en:"ruler",taboo:["straight", "measure", "line"],diff:1,jp:"\u5b9a\u898f"},
+  {n:602,en:"notebook",taboo:["write", "school", "paper"],diff:1,jp:"\u30ce\u30fc\u30c8"},
+  {n:603,en:"scissors",taboo:["cut", "sharp", "two"],diff:1,jp:"\u306f\u3055\u307f"},
+  {n:604,en:"glue",taboo:["stick", "paper", "craft"],diff:2,jp:"\u306e\u308a"},
+  {n:605,en:"locker",taboo:["school", "store", "lock"],diff:2,jp:"\u30ed\u30c3\u30ab\u30fc"},
+  {n:606,en:"grandma",taboo:["old", "family", "grandmother"],diff:1,jp:"\u304a\u3070\u3042\u3055\u3093"},
+  {n:607,en:"grandpa",taboo:["old", "family", "grandfather"],diff:1,jp:"\u304a\u3058\u3044\u3055\u3093"},
+  {n:608,en:"pilot",taboo:["plane", "fly", "uniform"],diff:2,jp:"\u30d1\u30a4\u30ed\u30c3\u30c8"},
+  {n:609,en:"candle",taboo:["flame", "wax", "birthday"],diff:1,jp:"\u308d\u3046\u305d\u304f"},
+  {n:610,en:"balloon",taboo:["round", "air", "party"],diff:1,jp:"\u30d0\u30eb\u30fc\u30f3"},
+  {n:611,en:"ladder",taboo:["climb", "tall", "step"],diff:2,jp:"\u306f\u3057\u3054"},
+  {n:612,en:"rope",taboo:["tie", "pull", "long"],diff:2,jp:"\u30ed\u30fc\u30d7"},
+  {n:613,en:"bucket",taboo:["water", "carry", "round"],diff:2,jp:"\u30d0\u30b1\u30c4"},
+  {n:614,en:"broom",taboo:["sweep", "clean", "floor"],diff:2,jp:"\u307b\u3046\u304d"},
+  {n:615,en:"crown",taboo:["king", "gold", "head"],diff:3,jp:"\u738b\u51a0"},
+  {n:616,en:"cage",taboo:["animal", "locked", "metal"],diff:2,jp:"\u30b1\u30fc\u30b8"},
+  {n:617,en:"tent",taboo:["camp", "sleep", "outside"],diff:2,jp:"\u30c6\u30f3\u30c8"},
+  {n:618,en:"net",taboo:["catch", "mesh", "sport"],diff:2,jp:"\u30cd\u30c3\u30c8"},
+  {n:619,en:"waterfall",taboo:["water", "fall", "nature"],diff:2,jp:"\u6edd"},
+  {n:620,en:"ambulance",taboo:["emergency", "hospital", "siren"],diff:2,jp:"\u6551\u6025\u8eca"},
+  {n:621,en:"rocket",taboo:["space", "launch", "fast"],diff:2,jp:"\u30ed\u30b1\u30c3\u30c8"},
+  {n:622,en:"goldfish",taboo:["fish", "orange", "bowl"],diff:1,jp:"\u91d1\u9b5a"},
+  {n:623,en:"turtle",taboo:["slow", "shell", "water"],diff:1,jp:"\u4e80"},
+  {n:624,en:"dolphin",taboo:["ocean", "smart", "swim"],diff:1,jp:"\u30a4\u30eb\u30ab"},
+  {n:625,en:"penguin",taboo:["cold", "black", "bird"],diff:1,jp:"\u30da\u30f3\u30ae\u30f3"},
+  {n:626,en:"panda",taboo:["black", "white", "bamboo"],diff:1,jp:"\u30d1\u30f3\u30c0"},
+  {n:627,en:"chase",taboo:["run", "catch", "fast"],diff:2,jp:"\u8ffd\u3044\u304b\u3051\u308b"},
+  {n:628,en:"escape",taboo:["run", "free", "danger"],diff:2,jp:"\u9003\u3052\u308b"},
+  {n:629,en:"whisper",taboo:["quiet", "secret", "ear"],diff:2,jp:"\u3055\u3055\u3084\u304f"},
+  {n:630,en:"argue",taboo:["fight", "talk", "angry"],diff:2,jp:"\u8a00\u3044\u4e89\u3046"},
+  {n:631,en:"rescue",taboo:["save", "danger", "hero"],diff:2,jp:"\u6551\u3046"},
+  {n:632,en:"steal",taboo:["take", "secret", "police"],diff:2,jp:"\u76d7\u3080"},
+  {n:633,en:"freeze",taboo:["cold", "ice", "stop"],diff:2,jp:"\u51cd\u308b"},
+  {n:634,en:"melt",taboo:["hot", "ice", "liquid"],diff:2,jp:"\u6eb6\u3051\u308b"},
+  {n:635,en:"float",taboo:["water", "light", "air"],diff:2,jp:"\u6d6e\u304f"},
+  {n:636,en:"sink",taboo:["water", "heavy", "down"],diff:2,jp:"\u6c88\u3080"},
+  {n:637,en:"shoot",taboo:["gun", "aim", "fast"],diff:2,jp:"\u6483\u3064"},
+  {n:638,en:"march",taboo:["walk", "soldiers", "music"],diff:2,jp:"\u884c\u9032\u3059\u308b"},
+  {n:639,en:"bow",taboo:["respect", "Japan", "bend"],diff:2,jp:"\u304a\u8f9e\u5100\u3059\u308b"},
+  {n:640,en:"kneel",taboo:["down", "prayer", "floor"],diff:3,jp:"\u3072\u3056\u307e\u305a\u304f"},
+  {n:641,en:"clap",taboo:["hands", "applause", "loud"],diff:2,jp:"\u62cd\u624b\u3059\u308b"},
+  {n:642,en:"dive",taboo:["water", "deep", "fast"],diff:2,jp:"\u98db\u3073\u8fbc\u3080"},
+  {n:643,en:"slide",taboo:["smooth", "down", "ice"],diff:2,jp:"\u6ed1\u308b"},
+  {n:644,en:"spin",taboo:["round", "fast", "top"],diff:2,jp:"\u56de\u8ee2\u3059\u308b"},
+  {n:645,en:"leap",taboo:["jump", "high", "frog"],diff:2,jp:"\u8df3\u8e8d\u3059\u308b"},
+  {n:646,en:"stretch",taboo:["long", "arm", "exercise"],diff:2,jp:"\u4f38\u3070\u3059"},
+  {n:647,en:"squeeze",taboo:["tight", "hand", "juice"],diff:2,jp:"\u7d5e\u308b"},
+  {n:648,en:"scratch",taboo:["itch", "nails", "cat"],diff:2,jp:"\u5f15\u3063\u63bb\u304f"},
+  {n:649,en:"tickle",taboo:["laugh", "fingers", "funny"],diff:2,jp:"\u304f\u3059\u3050\u308b"},
+  {n:650,en:"wrap",taboo:["paper", "gift", "around"],diff:2,jp:"\u5305\u3080"},
+  {n:651,en:"tie",taboo:["knot", "rope", "together"],diff:2,jp:"\u7e1b\u308b"},
+  {n:652,en:"snap",taboo:["break", "fingers", "fast"],diff:2,jp:"\u6298\u308b\u30fb\u30d1\u30c1\u30f3"},
+  {n:653,en:"type",taboo:["keyboard", "computer", "write"],diff:2,jp:"\u30bf\u30a4\u30d7\u3059\u308b"},
+  {n:654,en:"text",taboo:["phone", "message", "send"],diff:2,jp:"\u30e1\u30c3\u30bb\u30fc\u30b8\u3092\u9001\u308b"},
+  {n:655,en:"search",taboo:["find", "internet", "look"],diff:2,jp:"\u691c\u7d22\u3059\u308b"},
+  {n:656,en:"upload",taboo:["internet", "file", "share"],diff:2,jp:"\u30a2\u30c3\u30d7\u30ed\u30fc\u30c9"},
+  {n:657,en:"download",taboo:["internet", "file", "save"],diff:2,jp:"\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9"},
+  {n:658,en:"charge",taboo:["battery", "phone", "power"],diff:2,jp:"\u5145\u96fb\u3059\u308b"},
+  {n:659,en:"order",taboo:["restaurant", "food", "ask"],diff:2,jp:"\u6ce8\u6587\u3059\u308b"},
+  {n:660,en:"borrow",taboo:["library", "return", "use"],diff:2,jp:"\u501f\u308a\u308b"},
+  {n:661,en:"lend",taboo:["give", "return", "money"],diff:2,jp:"\u8cb8\u3059"},
+  {n:662,en:"repair",taboo:["fix", "broken", "tools"],diff:2,jp:"\u4fee\u7406\u3059\u308b"},
+  {n:663,en:"plant",taboo:["seed", "garden", "grow"],diff:2,jp:"\u690d\u3048\u308b"},
+  {n:664,en:"sweep",taboo:["broom", "clean", "floor"],diff:2,jp:"\u6383\u304f"},
+  {n:665,en:"iron",taboo:["clothes", "hot", "flat"],diff:3,jp:"\u30a2\u30a4\u30ed\u30f3\u3092\u304b\u3051\u308b"},
+  {n:666,en:"decorate",taboo:["party", "pretty", "room"],diff:2,jp:"\u98fe\u308b"},
+  {n:667,en:"pack",taboo:["bag", "travel", "clothes"],diff:2,jp:"\u8377\u9020\u308a\u3059\u308b"},
+  {n:668,en:"unpack",taboo:["bag", "home", "clothes"],diff:2,jp:"\u8377\u89e3\u304d\u3059\u308b"},
+  {n:669,en:"crash",taboo:["car", "accident", "fast"],diff:2,jp:"\u885d\u7a81\u3059\u308b"},
+  {n:670,en:"launch",taboo:["rocket", "start", "new"],diff:3,jp:"\u6253\u3061\u4e0a\u3052\u308b"},
+  {n:671,en:"protect",taboo:["safe", "shield", "guard"],diff:2,jp:"\u5b88\u308b"},
+  {n:672,en:"warn",taboo:["danger", "tell", "careful"],diff:3,jp:"\u8b66\u544a\u3059\u308b"},
+  {n:673,en:"guess",taboo:["think", "unknown", "answer"],diff:2,jp:"\u63a8\u6e2c\u3059\u308b"},
+  {n:674,en:"pretend",taboo:["fake", "act", "imagine"],diff:3,jp:"\u3075\u308a\u3092\u3059\u308b"},
+  {n:675,en:"congratulate",taboo:["celebrate", "well-done", "happy"],diff:3,jp:"\u795d\u3046"},
+  {n:676,en:"apologize",taboo:["sorry", "mistake", "forgive"],diff:2,jp:"\u8b1d\u308b"},
+  {n:677,en:"refuse",taboo:["no", "reject", "deny"],diff:3,jp:"\u65ad\u308b"},
+  {n:678,en:"admit",taboo:["truth", "accept", "confess"],diff:3,jp:"\u8a8d\u3081\u308b"},
+  {n:679,en:"recommend",taboo:["suggest", "good", "advise"],diff:3,jp:"\u52e7\u3081\u308b"},
+  {n:680,en:"prefer",taboo:["like", "choose", "better"],diff:3,jp:"\u597d\u3080"},
+  {n:681,en:"complain",taboo:["unhappy", "say", "problem"],diff:3,jp:"\u4e0d\u6e80\u3092\u8a00\u3046"},
+  {n:682,en:"beg",taboo:["please", "ask", "desperate"],diff:3,jp:"\u61c7\u9858\u3059\u308b"},
+];
+
+function getTabooWords(card){ return card.taboo || []; }
+/* ─── THEMES ─── */
+const THEMES=[
+  {bg:'#0e0e0e',gA:'rgba(255,86,0,0.12)',gB:'rgba(10,133,224,0.12)',tA:'#ff5600',tB:'#0a85e0',dark:false},
+  {bg:'#090b0e',gA:'rgba(212,59,255,0.13)',gB:'rgba(85,224,0,0.11)',tA:'#d43bff',tB:'#55e000',dark:false},
+  {bg:'#090c0c',gA:'rgba(255,56,146,0.13)',gB:'rgba(0,200,160,0.11)',tA:'#ff3892',tB:'#00c8a0',dark:false},
+  {bg:'#0f0d08',gA:'rgba(255,224,0,0.13)',gB:'rgba(123,0,212,0.12)',tA:'#ffe000',tB:'#7b00d4',dark:false},
+  {bg:'#060d0f',gA:'rgba(0,212,118,0.13)',gB:'rgba(255,77,171,0.12)',tA:'#00d476',tB:'#ff4dab',dark:false},
+  {bg:'#0f0b06',gA:'rgba(255,120,0,0.14)',gB:'rgba(0,170,255,0.12)',tA:'#ff7800',tB:'#00aaff',dark:false},
+  {bg:'#f0ede8',gA:'rgba(0,0,0,0.04)',gB:'rgba(0,0,0,0.03)',tA:'#cc2200',tB:'#0055cc',dark:true}
+];
+let activeTheme=0;
+
+function setTheme(i){
+  activeTheme=i;
+  const t=THEMES[i];
+  document.documentElement.style.setProperty('--tA',t.tA);
+  document.documentElement.style.setProperty('--tB',t.tB);
+  document.documentElement.style.setProperty('--bg',t.bg);
+  document.body.style.background=t.bg;
+  document.body.style.backgroundImage=`radial-gradient(ellipse 70% 50% at 20% 0%,${t.gA} 0%,transparent 60%),radial-gradient(ellipse 60% 40% at 80% 100%,${t.gB} 0%,transparent 60%)`;
+  const tc=t.dark?'#1a1a1a':'#f0ede8';
+  const mc=t.dark?'rgba(0,0,0,0.35)':'rgba(255,255,255,0.32)';
+  document.body.style.color=tc;
+  document.querySelectorAll('.sec-label').forEach(e=>e.style.color=mc);
+  document.querySelectorAll('.swatch').forEach((s,j)=>s.classList.toggle('active',j===i));
+  document.getElementById('bar-a').style.background='linear-gradient(90deg,'+t.tA+'44,'+t.tA+')';
+  document.getElementById('bar-b').style.background='linear-gradient(270deg,'+t.tB+'44,'+t.tB+')';
+  applyThemeColors();
+}
+
+/* ─── STATE ─── */
+let mode='team';
+let pool=[],deck=[];
+let scores=[0,0];
+let currentTeam=0;
+let playTo=10,timerSec=60;
+let timerRemaining=0,timerInterval=null;
+let currentCard=null,currentTabooWords=[];
+let tabooLimit=3;
+
+
+
+function applyThemeColors(){}
+
+
+function setOpt(btn, inputId, val){
+  btn.closest('.option-row').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(inputId).value=val;
+}
+function setOptA(btn, inputId, val){
+  btn.closest('.option-row').querySelectorAll('.opt-btn').forEach(b=>b.classList.remove('active-a'));
+  btn.classList.add('active-a');
+  document.getElementById(inputId).value=val;
+}
+function setDiff(btn, val){
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('diff-select').value=val;
+}
+
+/* ─── HELPERS ─── */
+function getNames(){
+  return[
+    (document.getElementById('name-a').value||'Team A').toUpperCase(),
+    (document.getElementById('name-b').value||'Team B').toUpperCase()
+  ];
+}
+function updateTeamLabels(){
+  const[a,b]=getNames();
+  document.getElementById('lbl-a').textContent=a;
+  document.getElementById('lbl-b').textContent=b;
+}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function doFlash(cls){
+  const f=document.getElementById('flash');
+  f.className='flash '+cls+' show';
+  setTimeout(()=>f.classList.remove('show'),220);
+}
+
+
+
+
+
+/* ─── MODE SELECT ─── */
+function selectMode(m){
+  mode=m;
+  document.getElementById('mc-team').className='mode-card'+(m==='team'?' sel-team':'');
+  document.getElementById('mc-head').className='mode-card'+(m==='headbands'?' sel-head':'');
+  document.getElementById('team-section').style.display=m==='team'?'':'none';
+  document.getElementById('timer-setting').style.display=m==='headbands'?'':'none';
+  document.getElementById('playto-setting').style.display=m==='team'?'':'none';
+  document.getElementById('hb-player-section').style.display=m==='headbands'?'':'none';
+  const btn=document.getElementById('start-btn');
+  btn.className='start-btn'+(m==='headbands'?' head-mode':'');
+}
+
+/* ─── PLAYER COUNT ─── */
+let playerCount=4;
+
+function changePlayerCount(delta){
+  playerCount=Math.max(2,Math.min(10,playerCount+delta));
+  document.getElementById('pc-num').textContent=playerCount;
+  renderPlayerNameInputs();
+}
+
+function renderPlayerNameInputs(){
+  const grid=document.getElementById('player-names-grid');
+  grid.innerHTML='';
+  for(let i=0;i<playerCount;i++){
+    const existing=document.getElementById('pname-'+i);
+    const val=existing?existing.value:'';
+    const wrap=document.createElement('div');
+    wrap.className='player-name-wrap';
+    wrap.innerHTML=`<div class="player-idx-label">Player ${i+1}</div>
+      <input class="name-input" id="pname-${i}" placeholder="Player ${i+1}" maxlength="12" value="${val}">`;
+    grid.appendChild(wrap);
+  }
+}
+
+/* ─── SCOREBOARD ─── */
+function updateScoreboard(){
+  const[na,nb]=getNames();
+  document.getElementById('sb-name-a').textContent=na;
+  document.getElementById('sb-name-b').textContent=nb;
+  document.getElementById('sb-score-a').textContent=scores[0];
+  document.getElementById('sb-score-b').textContent=scores[1];
+  document.getElementById('sb-target').textContent=playTo;
+  const halfW=(window.innerWidth/2)-40;
+  document.getElementById('bar-a').style.width=(Math.min(scores[0]/playTo,1)*halfW)+'px';
+  document.getElementById('bar-b').style.width=(Math.min(scores[1]/playTo,1)*halfW)+'px';
+  // pulse
+  ['sb-score-a','sb-score-b'].forEach(id=>{
+    const el=document.getElementById(id);
+    el.style.transform='scale(1.35)';
+    setTimeout(()=>el.style.transform='scale(1)',260);
+  });
+
+}
+
+/* ─── START ─── */
+/* ─── HB PLAYER STATE ─── */
+let hbPlayers=[];      // [{name, score}]
+let hbCurrentIdx=0;
+
+function startFlow(){
+  const diff=parseInt(document.getElementById('diff-select').value)||0;
+  tabooLimit=parseInt(document.getElementById('taboo-count').value);
+  pool=vocab.filter(v=> diff===0 || (diff===4 ? v.diff<=2 : v.diff===diff));
+  if(!pool.length){alert('No words in that range!');return}
+  playTo=parseInt(document.getElementById('play-to').value)||10;
+  timerSec=parseInt(document.getElementById('timer-sec').value)||60;
+  scores=[0,0];
+  const sb=document.getElementById('scoreboard');
+
+  if(mode==='headbands'){
+    // Build player list
+    hbPlayers=[];
+    for(let i=0;i<playerCount;i++){
+      const inp=document.getElementById('pname-'+i);
+      const name=(inp&&inp.value.trim())||('Player '+(i+1));
+      hbPlayers.push({name:name.toUpperCase(),score:0});
+    }
+    hbCurrentIdx=0;
+    sb.classList.remove('show');
+    document.getElementById('sb-spacer').style.display='none';
+    showHbReady();
+  } else {
+    deck=shuffle(pool);
+    sb.classList.add('show');
+    document.getElementById('sb-spacer').style.display='';
+    updateScoreboard();
+    applyThemeColors();
+    startGame();
+  }
+}
+
+function showHbReady(){
+  const p=hbPlayers[hbCurrentIdx];
+  document.getElementById('hb-ready-turn').textContent=`Player ${hbCurrentIdx+1} of ${hbPlayers.length}`;
+  document.getElementById('hb-ready-name').textContent=p.name;
+  document.getElementById('hb-ready-name').style.color=THEMES[activeTheme].tB;
+  document.getElementById('hb-go-btn').style.background=THEMES[activeTheme].tB;
+  showScreen('hb-ready');
+}
+
+function startHbRound(){
+  scores=[0,0];
+  deck=shuffle(pool);
+  startGame();
+}
+
+function nextHbPlayer(){
+  hbCurrentIdx++;
+  if(hbCurrentIdx>=hbPlayers.length){
+    showHbLeaderboard();
+  } else {
+    showHbReady();
+  }
+}
+
+function showHbLeaderboard(){
+  const sorted=[...hbPlayers].sort((a,b)=>b.score-a.score);
+  const topScore=sorted[0].score;
+  const winners=sorted.filter(p=>p.score===topScore);
+  const isTie=winners.length>1;
+  const list=document.getElementById('hb-lb-list');
+  const t=THEMES[activeTheme];
+  list.innerHTML='';
+  sorted.forEach((p,i)=>{
+    const isWinner=p.score===topScore;
+    const row=document.createElement('div');
+    row.className='hb-lb-row'+(isWinner?' first':'');
+    const medals=['🥇','🥈','🥉'];
+    // assign medals — tied players share the top medal
+    let rankStr;
+    if(isWinner) rankStr='🥇';
+    else {
+      const rank=sorted.findIndex((x,j)=>j===i&&x.score<topScore);
+      rankStr=medals[rank]||('#'+(i+1));
+    }
+    row.innerHTML=`<span class="hb-lb-rank">${rankStr}</span>
+      <span class="hb-lb-name">${p.name}</span>
+      <span class="hb-lb-pts">${p.score}</span>`;
+    if(isWinner){
+      row.style.borderColor=t.tB;
+      row.style.background=t.tB+'1a';
+    }
+    list.appendChild(row);
+  });
+
+  // Rebuild action buttons cleanly every time
+  const ra=document.getElementById('res-actions');
+  ra.innerHTML='';
+  const seeWinner=document.createElement('button');
+  seeWinner.className='hb-go-btn';
+  seeWinner.style.maxWidth='340px';
+  seeWinner.style.background=t.tB;
+  seeWinner.style.fontFamily="'Bebas Neue',cursive";
+  seeWinner.style.fontSize='22px';
+  seeWinner.style.letterSpacing='0.08em';
+  seeWinner.style.color='#fff';
+  seeWinner.style.border='none';
+  seeWinner.style.borderRadius='14px';
+  seeWinner.style.padding='18px';
+  seeWinner.style.cursor='pointer';
+  seeWinner.style.width='100%';
+  seeWinner.textContent=isTie?"Tie! 🤝":"See Winner 🏆";
+  seeWinner.onclick=()=>showVictory(winners[0],isTie,winners);
+  ra.appendChild(seeWinner);
+  const backBtn=document.createElement('button');
+  backBtn.className='res-btn';
+  backBtn.textContent='Back to Setup';
+  backBtn.onclick=()=>showScreen('setup');
+  ra.appendChild(backBtn);
+  showScreen('hb-results');
+}
+
+function showVictory(winner){
+  sfxWin();
+  const t=THEMES[activeTheme];
+  document.getElementById('victory-name').textContent=winner.name;
+  document.getElementById('victory-name').style.color=t.tB;
+  document.getElementById('victory-pts').textContent=winner.score;
+  document.getElementById('victory-pts').style.color=t.tB;
+  const lbl=document.getElementById('victory-label');if(lbl)lbl.textContent=isTie?"Tie! 🤝 同点":"Winner 🏅 優勝者";
+  document.querySelector('#hb-victory .hb-go-btn').style.background=t.tB;
+  spawnConfetti(t.tA, t.tB);
+  showScreen('hb-victory');
+}
+
+function spawnConfetti(colA, colB){
+  const container=document.getElementById('victory-confetti');
+  container.innerHTML='';
+  const colors=[colA,colB,'#ffffff','#ffd700'];
+  for(let i=0;i<40;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'%';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(6+Math.random()*8)+'px';
+    el.style.height=(6+Math.random()*8)+'px';
+    el.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    const delay=Math.random()*1.5;
+    const dur=2+Math.random()*2;
+    el.style.animation=`confettiFall ${dur}s ${delay}s linear both`;
+    container.appendChild(el);
+  }
+}
+
+/* ─── GAME ─── */
+function startGame(){
+  if(!deck.length) deck=shuffle(pool);
+  const t=THEMES[activeTheme];
+  const pill=document.getElementById('gh-pill');
+  const backBtn=document.getElementById('back-setup-btn');
+  if(mode==='team'){
+    pill.style.background=t.tA+'22';pill.style.color=t.tA;pill.textContent='Team Mode';
+    backBtn.style.display='none';
+  } else {
+    pill.style.background=t.tB+'22';pill.style.color=t.tB;pill.textContent='Headbands';
+    backBtn.style.display='';
+  }
+  // timer
+  const tw=document.getElementById('timer-wrap');
+  if(mode==='headbands'){tw.style.display='block';startTimer();}
+  else{tw.style.display='none';clearTimer();}
+  // action buttons
+  renderActionRow();
+  showScreen('game');
+  drawCard();
+}
+
+function renderActionRow(){
+  const [na,nb]=getNames();
+  const t=THEMES[activeTheme];
+  const ac=document.getElementById('action-container');
+  if(mode==='team'){
+    ac.innerHTML=`<div class="action-row-team">
+      <button class="score-btn score-btn-a" onclick="scoreTeam(0)">${na}<br>✓</button>
+      <button class="skip-btn" onclick="doSkip()">SKIP</button>
+      <button class="score-btn score-btn-b" onclick="scoreTeam(1)">${nb}<br>✓</button>
+    </div>`;
+  } else {
+    ac.innerHTML=`<div class="action-row-head">
+      <button class="abtn abtn-skip" onclick="doSkip()">Skip</button>
+      <button class="abtn abtn-correct" onclick="headCorrect()">Got it ✓</button>
+    </div>`;
+  }
+}
+
+function startTimer(){
+  clearTimer();
+  timerRemaining=timerSec;
+  updateTimerBar();
+  timerInterval=setInterval(()=>{
+    timerRemaining--;
+    updateTimerBar();
+    const td=document.getElementById('timer-disp');
+    if(td){td.textContent=timerRemaining;td.className='timer-display'+(timerRemaining<=10?' urgent':'');}
+    if(timerRemaining<=0){clearTimer();sfxTimerEnd();showHeadbandResults();}
+  },1000);
+}
+function clearTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null}}
+function updateTimerBar(){
+  const pct=(timerRemaining/timerSec)*100;
+  const bar=document.getElementById('timer-bar');
+  if(!bar)return;
+  bar.style.width=pct+'%';
+  bar.style.background=timerRemaining<=10?'#ff4040':timerRemaining<=20?'#ffaa00':'var(--tB)';
+
+}
+
+/* ─── DRAW CARD ─── */
+function drawCard(){
+  if(!deck.length) deck=shuffle(pool);
+  currentCard=deck.pop();
+  currentTabooWords=getTabooWords(currentCard).slice(0,tabooLimit);
+  renderCard();
+}
+
+function renderCard(){
+  const area=document.getElementById('card-area');
+  area.innerHTML='';
+
+  // Difficulty badge
+  const diffLabels={1:['🟢','Easy','かんたん'],2:['🟡','Medium','ふつう'],3:['🔴','Hard','むずかしい']};
+  const dl=diffLabels[currentCard.diff]||diffLabels[1];
+  const badge=document.createElement('div');
+  badge.className=`diff-badge diff-badge-${currentCard.diff}`;
+  badge.innerHTML=`<div class="diff-badge-dot"></div><span>${dl[1]}</span>`;
+  area.style.position='relative';
+  area.appendChild(badge);
+
+  const wordDiv=document.createElement('div');
+  wordDiv.className='target-word';
+  wordDiv.textContent=currentCard.en;
+  area.appendChild(wordDiv);
+
+  const jp=document.createElement('div');
+  jp.className='target-jp';
+  jp.textContent=currentCard.jp;
+  area.appendChild(jp);
+
+  if(mode==='headbands'){
+    const td=document.createElement('div');
+    td.className='timer-display';
+    td.id='timer-disp';
+    td.textContent=timerRemaining;
+    if(timerRemaining<=10) td.classList.add('urgent');
+    area.appendChild(td);
+    const hint=document.createElement('div');
+    hint.className='head-hint';
+    const lbl=document.createElement('div');
+    lbl.className='head-hint-label';
+    lbl.textContent="Don't say these words";
+    hint.appendChild(lbl);
+    const tw=document.createElement('div');
+    tw.className='head-taboo-words';
+    currentTabooWords.forEach(w=>{
+      const s=document.createElement('span');
+      s.className='head-tw';
+      s.textContent=w;
+      tw.appendChild(s);
+    });
+    hint.appendChild(tw);
+    area.appendChild(hint);
+  } else {
+    if(currentTabooWords.length>0){
+      const box=document.createElement('div');
+      box.className='taboo-box';
+      const wl=document.createElement('div');
+      wl.className='taboo-words-list';
+      currentTabooWords.forEach(tw=>{
+        const d=document.createElement('div');
+        d.className='taboo-word';
+        d.textContent=tw;
+        wl.appendChild(d);
+      });
+      box.appendChild(wl);
+      area.appendChild(box);
+    }
+  }
+}
+
+/* ─── SCORING ─── */
+function scoreTeam(team){
+  scores[team]++;
+  sfxScorePoint();
+  updateScoreboard();
+  doFlash(team===0?'red-a':'blue-b');
+  if(scores[team]>=playTo){clearTimer();sfxWin();showWin(team);return}
+  setTimeout(drawCard,180);
+}
+
+function doSkip(){
+  sfxSkip();
+  const insertAt=Math.floor(Math.random()*Math.max(1,deck.length));
+  deck.splice(insertAt,0,currentCard);
+  doFlash('gray');
+  setTimeout(drawCard,180);
+}
+
+function headCorrect(){
+  scores[0]++;
+  sfxCorrect();
+  doFlash('green');
+  setTimeout(drawCard,180);
+}
+
+function endGame(){
+  clearTimer();
+  if(mode==='headbands') showHeadbandResults();
+  else showEndResults(false);
+}
+
+/* ─── RESULTS ─── */
+function showWin(winner){
+  const[na,nb]=getNames();
+  const wname=winner===0?na:nb;
+  document.getElementById('res-title').textContent=wname+' WINS! 🏆';
+  document.getElementById('res-body').innerHTML=`<div class="res-grid">
+    <div class="res-card rta${winner===0?' winner':''}"><div class="res-name">${na}</div><div class="res-score">${scores[0]}</div>${winner===0?'<div class="winner-badge">WINNER</div>':''}</div>
+    <div class="res-card rtb${winner===1?' winner':''}"><div class="res-name">${nb}</div><div class="res-score">${scores[1]}</div>${winner===1?'<div class="winner-badge">WINNER</div>':''}</div>
+  </div>`;
+  const ra=document.getElementById('res-actions');
+  ra.innerHTML='';
+  btn(ra,'Play Again','res-btn primary',()=>{scores=[0,0];deck=shuffle(pool);updateScoreboard();startGame()});
+  btn(ra,'Back to Setup','res-btn',()=>{document.getElementById('scoreboard').classList.remove('show');showScreen('setup')});
+  showScreen('results');
+}
+
+function showEndResults(deckEmpty){
+  const[na,nb]=getNames();
+  const aW=scores[0]>scores[1],bW=scores[1]>scores[0],tie=scores[0]===scores[1];
+  document.getElementById('res-title').textContent=tie?"It's a Tie!":(aW?na+' Wins! 🏆':nb+' Wins! 🏆');
+  document.getElementById('res-body').innerHTML=`<div class="res-grid">
+    <div class="res-card rta${aW?' winner':''}"><div class="res-name">${na}</div><div class="res-score">${scores[0]}</div>${aW?'<div class="winner-badge">WINNER</div>':''}</div>
+    <div class="res-card rtb${bW?' winner':''}"><div class="res-name">${nb}</div><div class="res-score">${scores[1]}</div>${bW?'<div class="winner-badge">WINNER</div>':''}</div>
+  </div>`;
+  const ra=document.getElementById('res-actions');
+  ra.innerHTML='';
+  btn(ra,'Play Again','res-btn primary',()=>{scores=[0,0];deck=shuffle(pool);updateScoreboard();startGame()});
+  btn(ra,'Back to Setup','res-btn',()=>{document.getElementById('scoreboard').classList.remove('show');showScreen('setup')});
+  showScreen('results');
+}
+
+function showHeadbandResults(){
+  // Save this player's score
+  hbPlayers[hbCurrentIdx].score=scores[0];
+  const p=hbPlayers[hbCurrentIdx];
+  const t=THEMES[activeTheme];
+
+  document.getElementById('hb-rr-turn').textContent=`Round ${hbCurrentIdx+1} of ${hbPlayers.length}`;
+  document.getElementById('hb-rr-name').textContent=p.name;
+  document.getElementById('hb-rr-name').style.color=t.tB;
+  document.getElementById('hb-rr-score').textContent=scores[0];
+
+  // Show last word
+  const lwReveal=document.getElementById('last-word-reveal');
+  const lwEn=document.getElementById('last-word-en');
+  const lwJp=document.getElementById('last-word-jp');
+  if(currentCard){
+    lwReveal.style.display='';
+    lwReveal.style.borderColor=t.tB+'44';
+    lwEn.textContent=currentCard.en;
+    lwEn.style.color=t.tB;
+    lwJp.textContent=currentCard.jp||'';
+  } else {
+    lwReveal.style.display='none';
+  }
+
+  const nextBtn=document.getElementById('hb-next-btn');
+  nextBtn.style.background=t.tB;
+  const isLast=hbCurrentIdx>=hbPlayers.length-1;
+  nextBtn.textContent=isLast?'See Results 🏆':'Next Player →';
+
+  showScreen('hb-round-result');
+}
+
+function btn(parent,text,cls,onclick){
+  const b=document.createElement('button');
+  b.className=cls;b.textContent=text;b.onclick=onclick;parent.appendChild(b);
+}
+
+
+
+
+function backToSetup(){
+  clearTimer();
+  document.getElementById('scoreboard').classList.remove('show');
+  showScreen('setup');
+}
+
+/* ─── SPLASH ─── */
+function dismissSplash(){
+  sfxSwipe();
+  const s=document.getElementById('splash');
+  s.classList.add('hide');
+  s.addEventListener('animationend',()=>{s.style.display='none'},{once:true});
+}
+
+
+/* ─── SFX ─── */
+let _ac = null;
+function getAC(){
+  if(!_ac) _ac = new (window.AudioContext||window.webkitAudioContext)();
+  if(_ac.state==='suspended') _ac.resume();
+  return _ac;
+}
+
+function sfxCorrect(){
+  const ac=getAC(), now=ac.currentTime;
+  // bright two-tone chime
+  [[660,0,0.12],[880,0.08,0.18]].forEach(([freq,delay,dur])=>{
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type='sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,now+delay);
+    g.gain.linearRampToValueAtTime(0.35,now+delay+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001,now+delay+dur);
+    o.start(now+delay); o.stop(now+delay+dur+0.05);
+  });
+}
+
+function sfxSkip(){
+  const ac=getAC(), now=ac.currentTime;
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.connect(g); g.connect(ac.destination);
+  o.type='sine';
+  o.frequency.setValueAtTime(300,now);
+  o.frequency.exponentialRampToValueAtTime(120,now+0.18);
+  g.gain.setValueAtTime(0.22,now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.2);
+  o.start(now); o.stop(now+0.25);
+}
+
+function sfxTick(){
+  const ac=getAC(), now=ac.currentTime;
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.connect(g); g.connect(ac.destination);
+  o.type='sine'; o.frequency.value=1000;
+  g.gain.setValueAtTime(0.12,now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.04);
+  o.start(now); o.stop(now+0.06);
+}
+
+function sfxUrgentTick(){
+  const ac=getAC(), now=ac.currentTime;
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.connect(g); g.connect(ac.destination);
+  o.type='square'; o.frequency.value=880;
+  g.gain.setValueAtTime(0.15,now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.05);
+  o.start(now); o.stop(now+0.07);
+}
+
+function sfxTimerEnd(){
+  const ac=getAC(), now=ac.currentTime;
+  // descending buzzer
+  [[400,0],[300,0.12],[200,0.24]].forEach(([freq,delay])=>{
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type='sawtooth'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.28,now+delay);
+    g.gain.exponentialRampToValueAtTime(0.001,now+delay+0.1);
+    o.start(now+delay); o.stop(now+delay+0.15);
+  });
+}
+
+function sfxWin(){
+  const ac=getAC(), now=ac.currentTime;
+  // ascending fanfare arpeggio
+  [[523,0],[659,0.1],[784,0.2],[1047,0.32]].forEach(([freq,delay])=>{
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type='triangle'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,now+delay);
+    g.gain.linearRampToValueAtTime(0.3,now+delay+0.03);
+    g.gain.exponentialRampToValueAtTime(0.001,now+delay+0.35);
+    o.start(now+delay); o.stop(now+delay+0.4);
+  });
+}
+
+function sfxScorePoint(){
+  const ac=getAC(), now=ac.currentTime;
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.connect(g); g.connect(ac.destination);
+  o.type='sine'; o.frequency.value=440;
+  o.frequency.linearRampToValueAtTime(600,now+0.06);
+  g.gain.setValueAtTime(0.28,now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.12);
+  o.start(now); o.stop(now+0.15);
+}
+
+
+function sfxStartGame(){
+  // punchy upward sweep — "let's go" energy
+  const ac=getAC(), now=ac.currentTime;
+  [[220,0,0.06],[440,0.06,0.08],[880,0.13,0.18]].forEach(([freq,delay,dur])=>{
+    const o=ac.createOscillator(), g=ac.createGain();
+    o.connect(g); g.connect(ac.destination);
+    o.type='triangle'; o.frequency.value=freq;
+    g.gain.setValueAtTime(0,now+delay);
+    g.gain.linearRampToValueAtTime(0.28,now+delay+0.02);
+    g.gain.exponentialRampToValueAtTime(0.001,now+delay+dur);
+    o.start(now+delay); o.stop(now+delay+dur+0.05);
+  });
+}
+
+function sfxModeSelect(){
+  // soft click-pop — clean mode switch confirmation
+  const ac=getAC(), now=ac.currentTime;
+  const o=ac.createOscillator(), g=ac.createGain();
+  o.connect(g); g.connect(ac.destination);
+  o.type='sine'; o.frequency.value=520;
+  o.frequency.linearRampToValueAtTime(620,now+0.05);
+  g.gain.setValueAtTime(0.18,now);
+  g.gain.exponentialRampToValueAtTime(0.001,now+0.1);
+  o.start(now); o.stop(now+0.12);
+}
+function sfxSwipe(){
+  const ac=getAC(), now=ac.currentTime;
+  const buf=ac.createBuffer(1,ac.sampleRate*0.12,ac.sampleRate);
+  const data=buf.getChannelData(0);
+  for(let i=0;i<data.length;i++) data[i]=(Math.random()*2-1)*Math.pow(1-i/data.length,2)*0.18;
+  const src=ac.createBufferSource(), g=ac.createGain();
+  src.buffer=buf; src.connect(g); g.connect(ac.destination);
+  g.gain.value=1;
+  src.start(now);
+}
+
+/* ─── RULES MODAL ─── */
+function openRules(){
+  // Open to whichever tab matches current mode
+  const isHead = mode === 'headbands';
+  document.querySelectorAll('.rules-tab').forEach((t,i)=>t.classList.toggle('active',i===(isHead?1:0)));
+  document.querySelectorAll('.rules-section').forEach((s,i)=>s.classList.toggle('active',i===(isHead?1:0)));
+  document.getElementById('rules-modal-bg').classList.add('open');
+}
+function switchRulesTab(which, btn){
+  document.querySelectorAll('.rules-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('rules-team').classList.toggle('active', which==='team');
+  document.getElementById('rules-head').classList.toggle('active', which==='head');
+}
+function closeRules(e){
+  if(e.target===document.getElementById('rules-modal-bg'))
+    document.getElementById('rules-modal-bg').classList.remove('open');
+}
+
+/* ─── INIT ─── */
+setTheme(0);
+selectMode('team');
+renderPlayerNameInputs();
+</script>
+
+<!-- HB READY -->
+<div class="screen" id="hb-ready">
+  <div class="hb-ready-turn" id="hb-ready-turn">Player 1 of 4</div>
+  <div class="hb-ready-name" id="hb-ready-name">YUKI</div>
+  <div class="hb-ready-sub">Hold the tablet facing away from you.<br>The group will give you hints!<br><span style="color:rgba(255,255,255,0.28);font-size:18px">タブレットを自分から遠ざけて持って。<br>グループがヒントを出してくれるよ！</span></div>
+  <button class="hb-go-btn" id="hb-go-btn" onclick="startHbRound()">Ready — GO! 🔥 <span style="font-size:20px;opacity:0.7">準備OK！</span></button>
+</div>
+
+<!-- HB ROUND RESULT -->
+<div class="screen" id="hb-round-result">
+  <div class="hb-ready-turn" id="hb-rr-turn">Round 1 of 4</div>
+  <div class="hb-rr-name" id="hb-rr-name">YUKI</div>
+  <div class="hb-rr-score" id="hb-rr-score">7</div>
+  <div class="hb-rr-label">points <span style="font-size:18px;color:rgba(255,255,255,0.25)">ポイント</span></div>
+  <div class="last-word-reveal" id="last-word-reveal" style="display:none">
+    <div class="last-word-label">Last word<span class="last-word-label-jp">最後の単語</span></div>
+    <div class="last-word-en" id="last-word-en">—</div>
+    <div class="last-word-jp" id="last-word-jp"></div>
+  </div>
+  <button class="hb-next-btn" id="hb-next-btn" onclick="nextHbPlayer()">Next Player →</button>
+</div>
+
+<!-- HB LEADERBOARD -->
+<div class="screen" id="hb-results">
+  <div class="hb-lb-title">🏆 Results <span style="font-size:18px;font-family:'Syne',sans-serif;opacity:0.45">結果</span></div>
+  <div class="hb-lb-list" id="hb-lb-list"></div>
+  <button class="res-btn" style="max-width:340px;margin-top:4px" onclick="showScreen('setup')">Back to Setup <span style="font-size:16px;opacity:0.6">設定に戻る</span></button>
+</div>
+
+
+<!-- HB VICTORY -->
+<div class="screen" id="hb-victory">
+  <div class="victory-confetti" id="victory-confetti"></div>
+  <div class="victory-trophy">🏆</div>
+  <div class="victory-label" id="victory-label">Winner 🏅 優勝者</div>
+  <div class="victory-name" id="victory-name">YUKI</div>
+  <div class="victory-score-row">
+    <span class="victory-pts" id="victory-pts">12</span>
+    <span class="victory-pts-label">pts ポイント</span>
+  </div>
+  <button class="hb-go-btn" style="max-width:320px" onclick="showScreen('setup')">Play Again <span style="font-size:20px;opacity:0.7">もう一度</span></button>
+</div>
+
+
+<!-- RULES MODAL -->
+<div class="rules-modal-bg" id="rules-modal-bg" onclick="closeRules(event)">
+  <div class="rules-modal">
+    <div class="rules-modal-header">
+      <div class="rules-modal-title" id="rules-title" style="color:var(--tB)">How to Play / 遊び方</div>
+      <button class="rules-close" onclick="document.getElementById('rules-modal-bg').classList.remove('open')">✕</button>
+    </div>
+    <div class="rules-tab-row">
+      <button class="rules-tab active" onclick="switchRulesTab('team',this)">Team Mode<br><span style="font-size:15px;opacity:0.6">チームモード</span></button>
+      <button class="rules-tab" onclick="switchRulesTab('head',this)">Headbands<br><span style="font-size:15px;opacity:0.6">ヘッドバンズ</span></button>
+    </div>
+
+    <!-- TEAM RULES -->
+    <div class="rules-section active" id="rules-team">
+      <div class="rules-step">
+        <div class="rules-step-num">1</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">Two teams. Each team has a hint giver and a guesser. Hint givers sit side-by-side sharing the tablet.</div>
+          <div class="rules-step-jp">2チームに分かれる。各チームにヒントを出す人と答える人がいる。ヒントを出す人は隣同士に座り、タブレットを共有する。</div>
+        </div>
+      </div>
+      <div class="rules-step">
+        <div class="rules-step-num">2</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">A target word appears on screen with 3 forbidden words in red. You CANNOT say those red words.</div>
+          <div class="rules-step-jp">画面に目標の単語と、赤い禁止ワード3つが表示される。赤いワードは絶対に言ってはいけない。</div>
+        </div>
+      </div>
+      <div class="rules-step">
+        <div class="rules-step-num">3</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">Each hint giver gives clues to their own teammate (the guesser sitting across from them). No acting — words only!</div>
+          <div class="rules-step-jp">ヒントを出す人は自分のチームメート（向かい側に座っている答える人）にヒントを出す。ジェスチャー禁止、言葉のみ！</div>
+        </div>
+      </div>
+      <div class="rules-step">
+        <div class="rules-step-num">4</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">When a guesser gets it right, tap their team's button. Skip moves to the next card — no points, card comes back later.</div>
+          <div class="rules-step-jp">答える人が正解したら、そのチームのボタンを押す。スキップは次のカードへ — ポイントなし、カードは後で戻ってくる。</div>
+        </div>
+      </div>
+      <div class="rules-step">
+        <div class="rules-step-num">5</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">First team to reach the point goal wins!</div>
+          <div class="rules-step-jp">先に目標ポイントに達したチームの勝ち！</div>
+        </div>
+      </div>
+      <div class="rules-divider"></div>
+      <div class="rules-step">
+        <div class="rules-step-num" style="color:#ff4444">🚫</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">No gestures, miming, or acting allowed — words only!</div>
+          <div class="rules-step-jp">ジェスチャー・身ぶり・演技は禁止！言葉だけでヒントを出すこと。</div>
+        </div>
+      </div>
+      <div class="rules-tip">
+        <div class="rules-tip-en">💡 Tip: Hint givers take turns — A gives a clue, then B gives a clue for the same card. Either guesser can score!</div>
+        <div class="rules-tip-jp">💡 ヒントを出す人は交互に行う。Aがヒントを出し、次にBが同じカードにヒントを出す。どちらの答える人も正解できる！</div>
+      </div>
+    </div>
+
+    <!-- HEADBANDS RULES -->
+    <div class="rules-section" id="rules-head">
+      <div class="rules-step">
+        <div class="rules-step-num">1</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">Each player takes a solo turn. Hold the tablet facing away so you can't see the screen.</div>
+          <div class="rules-step-jp">各プレイヤーが一人ずつ順番に行う。タブレットを自分から遠ざけて、画面が見えないように持つ。</div>
+        </div>
+      </div>
+      <div class="rules-step">
+        <div class="rules-step-num">2</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">The group can see the word and 3 forbidden words. Give hints without saying any of them!</div>
+          <div class="rules-step-jp">グループは単語と禁止ワード3つが見える。禁止ワードを言わずにヒントを出す！</div>
+        </div>
+      </div>
+      <div class="rules-step">
+        <div class="rules-step-num">3</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">Guess as many words as possible before the timer runs out. Each correct guess = 1 point.</div>
+          <div class="rules-step-jp">タイマーが切れる前にできるだけ多くの単語を当てる。正解1つにつき1ポイント。</div>
+        </div>
+      </div>
+      <div class="rules-step">
+        <div class="rules-step-num">4</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">Every player gets a fresh deck. After everyone plays, the highest score wins!</div>
+          <div class="rules-step-jp">全員が新しいカードを受け取る。全員が終わったら、最高スコアの人の勝ち！</div>
+        </div>
+      </div>
+      <div class="rules-divider"></div>
+      <div class="rules-step">
+        <div class="rules-step-num" style="color:#ff4444">🚫</div>
+        <div class="rules-step-body">
+          <div class="rules-step-en">No gestures, miming, or acting allowed — words only!</div>
+          <div class="rules-step-jp">ジェスチャー・身ぶり・演技は禁止！言葉だけでヒントを出すこと。</div>
+        </div>
+      </div>
+      <div class="rules-tip">
+        <div class="rules-tip-en">💡 Tip: You can skip a word if you're stuck — just say "skip" and the group taps skip. No point, but keep moving!</div>
+        <div class="rules-tip-jp">💡 わからない単語は「スキップ」と言えばOK。グループがスキップを押す。ポイントなしでも次に進める！</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
