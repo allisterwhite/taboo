@@ -1,8 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Taboo / Act It Out</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--tA:#ff5600;--tB:#0a85e0;--bg:#0e0e0e}
 html,body{height:100%;overflow:hidden}
-body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:flex;flex-direction:column;height:100vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:#f0ede8;font-family:'Syne',system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .screen{display:none;flex-direction:column;height:100%;animation:fi 0.22s ease}
 .screen.active{display:flex}
 @keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -11,7 +19,7 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 #setup{padding:18px 20px 20px;gap:13px;overflow-y:auto}
 .logo{font-size:36px;font-weight:800;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px}
 .logo-t{color:var(--tA)}.logo-h{color:var(--tB)}
-.sec-label{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.12em;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:6px}
+.sec-label{font-family:'DM Mono',ui-monospace,monospace;font-size:18px;letter-spacing:0.12em;color:rgba(255,255,255,0.38);text-transform:uppercase;margin-bottom:6px}
 .swatch-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
 .swatch{width:22px;height:22px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:transform .15s,border-color .15s;flex-shrink:0}
 .swatch:active{transform:scale(0.9)}.swatch.active{border-color:rgba(255,255,255,0.85);transform:scale(1.2)}
@@ -22,33 +30,33 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 .mode-card.sel-head{border-color:var(--tB);background:rgba(10,133,224,0.09)}
 .mode-icon{font-size:34px;margin-bottom:5px}.mode-name{font-size:22px;font-weight:700}.mode-desc{font-size:18px;color:rgba(255,255,255,0.42);margin-top:3px;line-height:1.45}
 .range-row{display:flex;align-items:center;gap:8px}
-.rinput{flex:1;padding:10px 10px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;color:#f0ede8;font-family:'DM Mono',monospace;font-size:22px;text-align:center;-webkit-appearance:none;appearance:none;outline:none}
+.rinput{flex:1;padding:10px 10px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;color:#f0ede8;font-family:'DM Mono',ui-monospace,monospace;font-size:22px;text-align:center;-webkit-appearance:none;appearance:none;outline:none}
 .rinput:focus{border-color:rgba(255,255,255,0.3)}
 .rsep{color:rgba(255,255,255,0.28);font-size:19px;flex-shrink:0}
 .team-name-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .name-group{display:flex;flex-direction:column;gap:5px}
-.team-label{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:0.1em}
+.team-label{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:22px;letter-spacing:0.1em}
 .tl-a{color:var(--tA)}.tl-b{color:var(--tB)}
-.name-input{padding:10px 13px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;color:#f0ede8;font-family:'Syne',sans-serif;font-size:22px;font-weight:700;outline:none;transition:border-color .15s;width:100%}
+.name-input{padding:10px 13px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;color:#f0ede8;font-family:'Syne',system-ui,sans-serif;font-size:22px;font-weight:700;outline:none;transition:border-color .15s;width:100%}
 .name-input:focus{border-color:rgba(255,255,255,0.3)}
 .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .setting-box{display:flex;flex-direction:column;gap:5px}
-.start-btn{width:100%;padding:17px;border:none;border-radius:13px;background:var(--tA);color:#fff;font-family:'Bebas Neue',cursive;font-size:31px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s,transform .1s;margin-top:auto;flex-shrink:0}
+.start-btn{width:100%;padding:17px;border:none;border-radius:13px;background:var(--tA);color:#fff;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:31px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s,transform .1s;margin-top:auto;flex-shrink:0}
 .start-btn.head-mode{background:var(--tB)}.start-btn:active{opacity:.85;transform:scale(0.98)}
 
 /* GAME */
 #game{flex-direction:column;height:100%}
 .game-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 15px 9px;border-bottom:1px solid rgba(255,255,255,0.07);flex-shrink:0}
-.gh-pill{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.09em;text-transform:uppercase;padding:5px 11px;border-radius:6px}
+.gh-pill{font-family:'DM Mono',ui-monospace,monospace;font-size:18px;letter-spacing:0.09em;text-transform:uppercase;padding:5px 11px;border-radius:6px}
 
 
-.end-btn{background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:rgba(255,255,255,0.3);font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.06em;text-transform:uppercase;padding:5px 9px;cursor:pointer}
+.end-btn{background:transparent;border:1px solid rgba(255,255,255,0.12);border-radius:6px;color:rgba(255,255,255,0.3);font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.06em;text-transform:uppercase;padding:5px 9px;cursor:pointer}
 .timer-wrap{height:3px;background:rgba(255,255,255,0.06);flex-shrink:0}
 .timer-bar{height:100%;width:100%;transition:width 1s linear,background .5s}
 
 /* CARD AREA */
 .card-area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:10px 18px 6px;overflow:hidden;gap:0;min-height:0}
-.target-word{font-family:'Bebas Neue',cursive;font-size:clamp(38px,11vw,64px);letter-spacing:0.03em;text-align:center;line-height:1;word-break:break-word;flex-shrink:0}
+.target-word{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:clamp(38px,11vw,64px);letter-spacing:0.03em;text-align:center;line-height:1;word-break:break-word;flex-shrink:0}
 .target-jp{font-size:27px;color:rgba(255,255,255,0.5);text-align:center;flex-shrink:0;margin-top:2px}
 
 /* LOADING state */
@@ -57,27 +65,27 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 /* TABOO BOX */
 .taboo-box{width:100%;max-width:420px;background:rgba(200,20,20,0.15);border:2px solid rgba(220,30,30,0.55);border-radius:16px;padding:20px 18px 24px;flex-shrink:0}
 .taboo-words-list{display:flex;flex-direction:column;gap:10px}
-.taboo-word{font-family:'Bebas Neue',cursive;font-size:42px;letter-spacing:0.06em;color:#ff4040;text-align:center;line-height:1.15}
+.taboo-word{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:42px;letter-spacing:0.06em;color:#ff4040;text-align:center;line-height:1.15}
 
 /* HEADBANDS hint */
 .head-hint{width:100%;max-width:420px;background:rgba(10,133,224,0.1);border:1.5px solid rgba(10,133,224,0.3);border-radius:16px;padding:20px 18px 24px;text-align:center;flex-shrink:0}
-.head-hint-label{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.12em;color:rgba(10,133,224,0.65);text-transform:uppercase;margin-bottom:12px}
+.head-hint-label{font-family:'DM Mono',ui-monospace,monospace;font-size:18px;letter-spacing:0.12em;color:rgba(10,133,224,0.65);text-transform:uppercase;margin-bottom:12px}
 .head-taboo-words{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.head-tw{font-family:'Bebas Neue',cursive;font-size:44px;letter-spacing:0.06em;color:var(--tB);background:rgba(10,133,224,0.12);padding:6px 18px;border-radius:10px}
-.timer-display{font-family:'Bebas Neue',cursive;font-size:38px;letter-spacing:0.04em;color:rgba(255,255,255,0.45);text-align:center;flex-shrink:0;transition:color .3s}
+.head-tw{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:44px;letter-spacing:0.06em;color:var(--tB);background:rgba(10,133,224,0.12);padding:6px 18px;border-radius:10px}
+.timer-display{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:38px;letter-spacing:0.04em;color:rgba(255,255,255,0.45);text-align:center;flex-shrink:0;transition:color .3s}
 .timer-display.urgent{color:#ff4040}
 
 /* ACTION ROWS */
 /* Team mode: 3 buttons — [A scored] [Skip] [B scored] */
 .action-row-team{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;width:100%;padding:0 12px 18px;flex-shrink:0;align-items:stretch}
-.score-btn{padding:14px 8px;border:none;border-radius:13px;font-family:'Bebas Neue',cursive;font-size:23px;letter-spacing:0.04em;cursor:pointer;transition:opacity .12s,transform .1s;color:#fff;line-height:1.2;text-align:center;word-break:break-word}
+.score-btn{padding:14px 8px;border:none;border-radius:13px;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:23px;letter-spacing:0.04em;cursor:pointer;transition:opacity .12s,transform .1s;color:#fff;line-height:1.2;text-align:center;word-break:break-word}
 .score-btn:active{opacity:.78;transform:scale(0.96)}
 .score-btn-a{background:var(--tA)}.score-btn-b{background:var(--tB)}
-.skip-btn{padding:12px 14px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:13px;font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.38);cursor:pointer;transition:opacity .12s;align-self:center;white-space:nowrap}
+.skip-btn{padding:12px 14px;background:rgba(255,255,255,0.06);border:1.5px solid rgba(255,255,255,0.1);border-radius:13px;font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.38);cursor:pointer;transition:opacity .12s;align-self:center;white-space:nowrap}
 .skip-btn:active{opacity:.6}
 /* Headbands: 2 buttons */
 .action-row-head{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;padding:0 15px 18px;flex-shrink:0}
-.abtn{padding:16px 8px;border:none;border-radius:13px;font-family:'Bebas Neue',cursive;font-size:27px;letter-spacing:0.05em;cursor:pointer;transition:opacity .12s,transform .1s}
+.abtn{padding:16px 8px;border:none;border-radius:13px;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:27px;letter-spacing:0.05em;cursor:pointer;transition:opacity .12s,transform .1s}
 .abtn:active{opacity:.78;transform:scale(0.96)}
 .abtn-correct{background:var(--tB);color:#fff}.abtn-skip{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.42);border:1.5px solid rgba(255,255,255,0.1)}
 
@@ -89,26 +97,26 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 .score-bar.bar-a{right:50%;justify-content:flex-end;padding-right:13px}
 .score-bar.bar-b{left:50%;justify-content:flex-start;padding-left:13px}
 .score-inner{display:flex;align-items:center;gap:7px;white-space:nowrap}
-.score-name{font-family:'Bebas Neue',cursive;font-size:21px;letter-spacing:0.1em;color:rgba(255,255,255,0.9)}
-.score-num{font-family:'Bebas Neue',cursive;font-size:34px;line-height:1;color:#fff;transition:transform .25s cubic-bezier(0.34,1.56,0.64,1)}
+.score-name{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:21px;letter-spacing:0.1em;color:rgba(255,255,255,0.9)}
+.score-num{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:34px;line-height:1;color:#fff;transition:transform .25s cubic-bezier(0.34,1.56,0.64,1)}
 .score-mid{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;z-index:2}
-.score-mid-label{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:0.14em;color:rgba(255,255,255,0.2);text-transform:uppercase}
-.score-target{font-family:'Bebas Neue',cursive;font-size:24px;color:rgba(255,255,255,0.32)}
+.score-mid-label{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;letter-spacing:0.14em;color:rgba(255,255,255,0.2);text-transform:uppercase}
+.score-target{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:24px;color:rgba(255,255,255,0.32)}
 
 /* RESULTS */
 #results{justify-content:center;align-items:center;gap:16px;padding:26px 22px;text-align:center}
-.res-title{font-family:'Bebas Neue',cursive;font-size:38px;letter-spacing:0.04em}
+.res-title{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:38px;letter-spacing:0.04em}
 .res-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:320px}
 .res-card{background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.08);border-radius:13px;padding:15px 12px}
 .res-card.winner{border-width:2px}
 .res-card.rta.winner{border-color:var(--tA)}.res-card.rtb.winner{border-color:var(--tB)}
-.res-name{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.08em;color:rgba(255,255,255,0.32);text-transform:uppercase}
-.res-score{font-family:'Bebas Neue',cursive;font-size:48px;line-height:1}
+.res-name{font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.08em;color:rgba(255,255,255,0.32);text-transform:uppercase}
+.res-score{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:48px;line-height:1}
 .rta .res-score{color:var(--tA)}.rtb .res-score{color:var(--tB)}
-.winner-badge{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:0.1em;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.38);text-transform:uppercase;margin-top:5px;display:inline-block}
-.solo-big{font-family:'Bebas Neue',cursive;font-size:80px;line-height:1}.solo-lbl{font-size:21px;color:rgba(255,255,255,0.38)}
+.winner-badge{font-family:'DM Mono',ui-monospace,monospace;font-size:15px;letter-spacing:0.1em;padding:3px 8px;border-radius:5px;background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.38);text-transform:uppercase;margin-top:5px;display:inline-block}
+.solo-big{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:80px;line-height:1}.solo-lbl{font-size:21px;color:rgba(255,255,255,0.38)}
 .res-action-row{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px}
-.res-btn{width:100%;padding:14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:12px;color:#f0ede8;font-family:'Bebas Neue',cursive;font-size:24px;letter-spacing:0.06em;cursor:pointer;transition:opacity .15s}
+.res-btn{width:100%;padding:14px;background:rgba(255,255,255,0.07);border:1.5px solid rgba(255,255,255,0.1);border-radius:12px;color:#f0ede8;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:24px;letter-spacing:0.06em;cursor:pointer;transition:opacity .15s}
 .res-btn:active{opacity:.7}.res-btn.primary{background:var(--tA);border:none;color:#fff}.res-btn.primary.head{background:var(--tB)}
 .flash{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .07s;z-index:300}
 .flash.green{background:rgba(52,212,140,0.15)}.flash.red-a{background:rgba(255,86,0,0.15)}.flash.blue-b{background:rgba(10,133,224,0.15)}.flash.gray{background:rgba(80,80,100,0.18)}.flash.show{opacity:1}
@@ -118,41 +126,41 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 
 /* HEADBANDS PLAYER SETUP */
 .player-count-row{display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:10px;padding:8px 14px}
-.pc-label{font-family:'Bebas Neue',cursive;font-size:27px;letter-spacing:0.06em;color:var(--tB)}
+.pc-label{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:27px;letter-spacing:0.06em;color:var(--tB)}
 .pc-controls{display:flex;align-items:center;gap:12px}
-.pc-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);color:#f0ede8;font-size:27px;font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.pc-btn{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.07);color:#f0ede8;font-size:27px;font-family:'Syne',system-ui,sans-serif;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
 .pc-btn:active{background:rgba(255,255,255,0.18)}
-.pc-num{font-family:'Bebas Neue',cursive;font-size:32px;color:var(--tB);min-width:28px;text-align:center;line-height:1}
+.pc-num{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:32px;color:var(--tB);min-width:28px;text-align:center;line-height:1}
 .player-names-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .player-name-wrap{display:flex;flex-direction:column;gap:4px}
-.player-idx-label{font-family:'DM Mono',monospace;font-size:15px;letter-spacing:0.1em;color:rgba(255,255,255,0.28);text-transform:uppercase}
+.player-idx-label{font-family:'DM Mono',ui-monospace,monospace;font-size:15px;letter-spacing:0.1em;color:rgba(255,255,255,0.28);text-transform:uppercase}
 
 /* HEADBANDS READY SCREEN */
 #hb-ready{justify-content:center;align-items:center;gap:22px;padding:32px 24px;text-align:center}
-.hb-ready-turn{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.14em;color:rgba(255,255,255,0.35);text-transform:uppercase}
-.hb-ready-name{font-family:'Bebas Neue',cursive;font-size:56px;letter-spacing:0.04em;line-height:1;color:var(--tB)}
+.hb-ready-turn{font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.14em;color:rgba(255,255,255,0.35);text-transform:uppercase}
+.hb-ready-name{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:56px;letter-spacing:0.04em;line-height:1;color:var(--tB)}
 .hb-ready-sub{font-size:21px;color:rgba(255,255,255,0.38);line-height:1.5;max-width:280px}
-.hb-go-btn{width:100%;max-width:320px;padding:18px;border:none;border-radius:14px;background:var(--tB);color:#fff;font-family:'Bebas Neue',cursive;font-size:29px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s,transform .1s}
+.hb-go-btn{width:100%;max-width:320px;padding:18px;border:none;border-radius:14px;background:var(--tB);color:#fff;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:29px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s,transform .1s}
 .hb-go-btn:active{opacity:.85;transform:scale(0.98)}
 
 /* HEADBANDS ROUND RESULT */
 #hb-round-result{justify-content:center;align-items:center;gap:20px;padding:32px 24px;text-align:center}
-.hb-rr-name{font-family:'Bebas Neue',cursive;font-size:40px;letter-spacing:0.04em;line-height:1;color:var(--tB)}
-.hb-rr-score{font-family:'Bebas Neue',cursive;font-size:90px;line-height:1;color:#fff}
+.hb-rr-name{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:40px;letter-spacing:0.04em;line-height:1;color:var(--tB)}
+.hb-rr-score{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:90px;line-height:1;color:#fff}
 .hb-rr-label{font-size:21px;color:rgba(255,255,255,0.38)}
-.hb-next-btn{width:100%;max-width:320px;padding:16px;border:none;border-radius:13px;background:var(--tB);color:#fff;font-family:'Bebas Neue',cursive;font-size:27px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s}
+.hb-next-btn{width:100%;max-width:320px;padding:16px;border:none;border-radius:13px;background:var(--tB);color:#fff;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:27px;letter-spacing:0.08em;cursor:pointer;transition:opacity .15s}
 .hb-next-btn:active{opacity:.85}
 
 /* HEADBANDS LEADERBOARD */
 #hb-results{justify-content:center;align-items:center;gap:16px;padding:24px 22px;overflow-y:auto;text-align:center}
-.hb-lb-title{font-family:'Bebas Neue',cursive;font-size:36px;letter-spacing:0.04em}
+.hb-lb-title{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:36px;letter-spacing:0.04em}
 .hb-lb-list{display:flex;flex-direction:column;gap:8px;width:100%;max-width:340px}
 .hb-lb-row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.08);border-radius:12px;padding:12px 16px}
 .hb-lb-row.first{border-color:var(--tB);background:rgba(10,133,224,0.1)}
-.hb-lb-rank{font-family:'Bebas Neue',cursive;font-size:30px;color:rgba(255,255,255,0.3);min-width:28px;text-align:center}
+.hb-lb-rank{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:30px;color:rgba(255,255,255,0.3);min-width:28px;text-align:center}
 .hb-lb-row.first .hb-lb-rank{color:var(--tB)}
-.hb-lb-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;flex:1;text-align:left}
-.hb-lb-pts{font-family:'Bebas Neue',cursive;font-size:34px;color:var(--tB)}
+.hb-lb-name{font-family:'Syne',system-ui,sans-serif;font-size:22px;font-weight:700;flex:1;text-align:left}
+.hb-lb-pts{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:34px;color:var(--tB)}
 .hb-lb-row.first .hb-lb-pts{color:#fff}
 .trophy{font-size:27px}
 
@@ -160,20 +168,20 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 #hb-victory{justify-content:center;align-items:center;gap:18px;padding:32px 24px;text-align:center;overflow:hidden;position:relative}
 .victory-trophy{font-size:72px;animation:trophyBounce 0.6s cubic-bezier(0.34,1.56,0.64,1) both}
 @keyframes trophyBounce{from{opacity:0;transform:scale(0.3) rotate(-15deg)}to{opacity:1;transform:scale(1) rotate(0deg)}}
-.victory-label{font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.18em;color:rgba(255,255,255,0.35);text-transform:uppercase;animation:fadeUp 0.4s 0.2s both}
-.victory-name{font-family:'Bebas Neue',cursive;font-size:clamp(40px,12vw,64px);letter-spacing:0.04em;line-height:1;animation:fadeUp 0.4s 0.3s both}
+.victory-label{font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.18em;color:rgba(255,255,255,0.35);text-transform:uppercase;animation:fadeUp 0.4s 0.2s both}
+.victory-name{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:clamp(40px,12vw,64px);letter-spacing:0.04em;line-height:1;animation:fadeUp 0.4s 0.3s both}
 .victory-score-row{display:flex;align-items:baseline;gap:6px;animation:fadeUp 0.4s 0.4s both}
-.victory-pts{font-family:'Bebas Neue',cursive;font-size:80px;line-height:1}
-.victory-pts-label{font-family:'DM Mono',monospace;font-size:18px;letter-spacing:0.1em;color:rgba(255,255,255,0.4);text-transform:uppercase}
+.victory-pts{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:80px;line-height:1}
+.victory-pts-label{font-family:'DM Mono',ui-monospace,monospace;font-size:18px;letter-spacing:0.1em;color:rgba(255,255,255,0.4);text-transform:uppercase}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .victory-confetti{position:absolute;top:0;left:0;right:0;height:100%;pointer-events:none;overflow:hidden}
 .confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;animation:confettiFall linear both}
 @keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
 
 /* BILINGUAL LABELS */
-.sec-label-jp{font-family:'DM Mono',monospace;font-size:14px;letter-spacing:0.06em;color:rgba(255,255,255,0.2);text-transform:none;display:block;margin-top:1px}
-.mode-name-jp{font-size:16px;color:rgba(255,255,255,0.35);margin-top:2px;font-family:'DM Mono',monospace}
-.mode-desc-jp{font-size:16px;color:rgba(255,255,255,0.3);margin-top:2px;line-height:1.4;font-family:'DM Mono',monospace}
+.sec-label-jp{font-family:'DM Mono',ui-monospace,monospace;font-size:14px;letter-spacing:0.06em;color:rgba(255,255,255,0.2);text-transform:none;display:block;margin-top:1px}
+.mode-name-jp{font-size:16px;color:rgba(255,255,255,0.35);margin-top:2px;font-family:'DM Mono',ui-monospace,monospace}
+.mode-desc-jp{font-size:16px;color:rgba(255,255,255,0.3);margin-top:2px;line-height:1.4;font-family:'DM Mono',ui-monospace,monospace}
 
 /* RULES MODAL */
 .rules-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);z-index:500;display:none;align-items:flex-end;justify-content:center}
@@ -181,15 +189,15 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 .rules-modal{width:100%;max-width:500px;background:#13141a;border-radius:20px 20px 0 0;border:1px solid rgba(255,255,255,0.1);border-bottom:none;padding:24px 24px 40px;max-height:92vh;overflow-y:auto;animation:slideUp 0.28s cubic-bezier(0.34,1.1,0.64,1)}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 .rules-modal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.rules-modal-title{font-family:'Bebas Neue',cursive;font-size:31px;letter-spacing:0.06em}
+.rules-modal-title{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:31px;letter-spacing:0.06em}
 .rules-close{background:rgba(255,255,255,0.08);border:none;border-radius:50%;width:32px;height:32px;color:rgba(255,255,255,0.6);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .rules-close:active{background:rgba(255,255,255,0.18)}
 .rules-tab-row{display:flex;gap:8px;margin-bottom:18px}
-.rules-tab{padding:7px 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.4);font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:0.06em;cursor:pointer;transition:all .15s}
+.rules-tab{padding:7px 16px;border-radius:8px;border:1.5px solid rgba(255,255,255,0.1);background:transparent;color:rgba(255,255,255,0.4);font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:22px;letter-spacing:0.06em;cursor:pointer;transition:all .15s}
 .rules-tab.active{border-color:var(--tB);background:rgba(10,133,224,0.12);color:var(--tB)}
 .rules-section{display:none}.rules-section.active{display:block}
 .rules-step{display:flex;gap:14px;margin-bottom:18px;align-items:flex-start}
-.rules-step-num{font-family:'Bebas Neue',cursive;font-size:31px;color:var(--tB);min-width:28px;line-height:1.1}
+.rules-step-num{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:31px;color:var(--tB);min-width:28px;line-height:1.1}
 .rules-step-body{flex:1}
 .rules-step-en{font-size:21px;font-weight:700;line-height:1.55;color:#f0ede8}
 .rules-step-jp{font-size:19px;color:rgba(255,255,255,0.48);line-height:1.65;margin-top:4px}
@@ -198,8 +206,57 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 .rules-tip-en{font-size:20px;color:rgba(255,255,255,0.6);line-height:1.6}
 .rules-tip-jp{font-size:19px;color:rgba(255,255,255,0.35);line-height:1.6;margin-top:5px}
 
+/* ACT IT OUT additions */
+.cat-chip-row{display:flex;flex-wrap:wrap;gap:7px}
+.cat-chip{padding:8px 12px;border-radius:10px;border:1.5px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:rgba(255,255,255,0.4);font-family:'Syne',system-ui,sans-serif;font-size:17px;font-weight:700;cursor:pointer}
+.cat-chip.on{border-color:var(--tB);background:rgba(10,133,224,0.14);color:#f0ede8}
+.cat-chip small{font-family:'DM Mono',ui-monospace,monospace;font-weight:400;opacity:.55;margin-left:4px}
+.act-emoji{font-size:clamp(54px,12vh,96px);line-height:1;flex-shrink:0}
+.act-cat{font-family:'DM Mono',ui-monospace,monospace;font-size:15px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.35);flex-shrink:0}
+.act-tip{max-width:460px;width:100%;background:rgba(255,255,255,0.05);border:1.5px dashed rgba(255,255,255,0.18);border-radius:14px;padding:10px 14px;text-align:center;flex-shrink:0}
+.act-tip-en{font-size:21px;font-weight:700}
+.act-tip-jp{font-size:17px;color:rgba(255,255,255,0.5);margin-top:2px}
+.act-rule{font-family:'DM Mono',ui-monospace,monospace;font-size:14px;letter-spacing:0.08em;color:rgba(255,255,255,0.3);text-align:center;flex-shrink:0}
+.got-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px;max-height:26vh;overflow-y:auto}
+.got-chip{padding:5px 10px;border-radius:8px;background:rgba(52,212,140,0.14);color:#7af0b8;font-weight:700;font-size:16px}
+.got-chip.skip{background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.45);text-decoration:line-through}
+.kbd-hint{font-family:'DM Mono',ui-monospace,monospace;font-size:12px;opacity:.45;letter-spacing:.04em}
+@media (max-width:520px){.diff-row{grid-template-columns:repeat(3,1fr)!important}.mode-desc{font-size:15px}.mode-desc-jp{font-size:13px}}
+@media (max-height:600px){.act-emoji{font-size:44px}.act-tip-en{font-size:17px}.act-tip-jp{font-size:14px}.target-word{font-size:40px!important}}
+
+#act-section{display:flex;flex-direction:column;gap:13px}
+.also-ok{font-size:19px;color:#7af0b8;text-align:center;flex-shrink:0;max-width:520px}
+.also-ok b{font-family:'DM Mono',ui-monospace,monospace;font-size:14px;letter-spacing:.08em;color:rgba(122,240,184,.7);font-weight:500;margin-right:4px}
+.pos-tag{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:20px;font-weight:800;font-size:18px;letter-spacing:.04em;flex-shrink:0;border:1.5px solid}
+.pos-tag small{font-weight:400;font-size:14px;opacity:.8;letter-spacing:0}
+.pos-noun{color:#ffcc55;border-color:#ffcc5588;background:#ffcc5518}
+.pos-verb{color:#66e08a;border-color:#66e08a88;background:#66e08a18}
+.pos-adj{color:#ff88cc;border-color:#ff88cc88;background:#ff88cc18}
+.pos-phrase{color:#9fc8ff;border-color:#9fc8ff88;background:#9fc8ff18}
+@media (max-width:520px){
+  .hint-banner{margin-top:30px;font-size:22px}
+  .diff-badge{top:6px!important;font-size:13px!important}
+  .pos-tag small{display:none}
+  .act-emoji{font-size:58px}
+  .act-cat{font-size:12px}
+  .act-tip-en{font-size:17px}.act-tip-jp{font-size:14px}
+  .act-rule{font-size:11px}
+  .also-ok{font-size:16px}
+  #card-area .timer-display{font-size:30px}
+  #card-area .target-word{font-size:clamp(34px,10vw,56px)}
+}
+@media (max-height:600px){.also-ok{font-size:15px}.pos-tag{font-size:14px;padding:3px 10px}}
+.style-desc{font-size:16px;color:rgba(255,255,255,0.5);margin-top:6px;line-height:1.45}
+.mode-card.sel-turns{border-color:var(--tB);background:rgba(10,133,224,0.09)}
+.hint-banner{margin:0 auto;max-width:520px;width:100%;border-radius:12px;padding:7px 12px;text-align:center;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:28px;letter-spacing:0.06em;line-height:1.05;flex-shrink:0}
+.hint-banner small{display:block;font-family:'Syne',system-ui,sans-serif;font-size:15px;letter-spacing:0;font-weight:700;opacity:.85}
+.hint-talk{background:rgba(255,86,0,0.16);border:2px solid var(--tA);color:var(--tA)}
+.hint-act{background:rgba(10,133,224,0.16);border:2px solid var(--tB);color:var(--tB)}
+@media (max-width:520px){.mode-grid{grid-template-columns:1fr!important}.mode-card{display:grid;grid-template-columns:auto 1fr;column-gap:10px;text-align:left;align-items:center}.mode-card .mode-icon{grid-row:span 4;font-size:30px}}
+@media (max-height:600px){.hint-banner{font-size:20px;padding:4px 10px}.hint-banner small{font-size:12px}}
+
 /* RULES BUTTON in setup */
-.rules-open-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 14px;color:rgba(255,255,255,0.5);font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.08em;cursor:pointer;transition:background .15s;width:100%}
+.rules-open-btn{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,0.05);border:1.5px solid rgba(255,255,255,0.1);border-radius:9px;padding:8px 14px;color:rgba(255,255,255,0.5);font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.08em;cursor:pointer;transition:background .15s;width:100%}
 .rules-open-btn:active{background:rgba(255,255,255,0.1)}
 .rules-open-btn span{flex:1;text-align:left}
 
@@ -214,7 +271,7 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 @keyframes splashOut{to{opacity:0;transform:scale(1.06)}}
 
 /* floating bg letters */
-.sp-bg{position:absolute;font-family:'Bebas Neue',cursive;pointer-events:none;opacity:0.035;line-height:1;user-select:none}
+.sp-bg{position:absolute;font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;pointer-events:none;opacity:0.035;line-height:1;user-select:none}
 .sp-bg:nth-child(1){font-size:clamp(100px,28vw,220px);top:2%;left:-4%;color:#ff5600;animation:spDrift 11s ease-in-out infinite alternate}
 .sp-bg:nth-child(2){font-size:clamp(80px,22vw,180px);top:5%;right:-2%;color:#0a85e0;animation:spDrift 9s ease-in-out -3s infinite alternate}
 .sp-bg:nth-child(3){font-size:clamp(70px,18vw,150px);bottom:3%;left:2%;color:#0a85e0;animation:spDrift 13s ease-in-out -6s infinite alternate}
@@ -245,22 +302,22 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 
 .sp-title-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:4px}
 .sp-title-t{
-  font-family:'Bebas Neue',cursive;
+  font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;
   font-size:clamp(32px,10vw,64px);
   letter-spacing:0.06em;color:var(--tA);
   text-shadow:0 0 40px rgba(255,86,0,0.7),0 0 80px rgba(255,86,0,0.3);
   animation:spIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.1s both;
 }
-.sp-title-div{font-family:'Syne',sans-serif;font-size:clamp(20px,6vw,40px);color:rgba(255,255,255,0.18);font-weight:300}
+.sp-title-div{font-family:'Syne',system-ui,sans-serif;font-size:clamp(20px,6vw,40px);color:rgba(255,255,255,0.18);font-weight:300}
 .sp-title-h{
-  font-family:'Bebas Neue',cursive;
+  font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;
   font-size:clamp(32px,10vw,64px);
   letter-spacing:0.06em;color:var(--tB);
   text-shadow:0 0 40px rgba(10,133,224,0.7),0 0 80px rgba(10,133,224,0.3);
   animation:spIn 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.18s both;
 }
 .sp-sub{
-  font-family:'DM Mono',monospace;font-size:clamp(14px,3.8vw,18px);
+  font-family:'DM Mono',ui-monospace,monospace;font-size:clamp(14px,3.8vw,18px);
   letter-spacing:0.22em;color:rgba(255,255,255,0.28);
   text-transform:uppercase;margin-bottom:28px;
   animation:spFadeUp 0.6s ease 0.4s both;
@@ -294,7 +351,7 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 
 /* tap prompt */
 .sp-tap{
-  font-family:'DM Mono',monospace;font-size:clamp(15px,3.8vw,20px);
+  font-family:'DM Mono',ui-monospace,monospace;font-size:clamp(15px,3.8vw,20px);
   letter-spacing:0.18em;color:rgba(255,255,255,0.3);text-transform:uppercase;
   animation:spBlink 1.8s ease-in-out 1s infinite both;
 }
@@ -313,15 +370,15 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 .diff-btn:active{transform:scale(0.95)}
 .diff-btn.active{border-color:var(--tB);background:rgba(10,133,224,0.12)}
 .diff-icon{font-size:24px;line-height:1}
-.diff-name{font-family:'Bebas Neue',cursive;font-size:21px;letter-spacing:0.06em;line-height:1;margin-top:1px}
-.diff-name-jp{font-family:'DM Mono',monospace;font-size:15px;color:rgba(255,255,255,0.35);line-height:1}
-.diff-count{font-family:'DM Mono',monospace;font-size:14px;color:rgba(255,255,255,0.22);margin-top:2px;letter-spacing:0.04em}
+.diff-name{font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:21px;letter-spacing:0.06em;line-height:1;margin-top:1px}
+.diff-name-jp{font-family:'DM Mono',ui-monospace,monospace;font-size:15px;color:rgba(255,255,255,0.35);line-height:1}
+.diff-count{font-family:'DM Mono',ui-monospace,monospace;font-size:14px;color:rgba(255,255,255,0.22);margin-top:2px;letter-spacing:0.04em}
 
 /* DIFFICULTY BADGE on card */
 .diff-badge{
   position:absolute;top:12px;right:14px;
   display:flex;align-items:center;gap:4px;
-  font-family:'DM Mono',monospace;font-size:16px;letter-spacing:0.08em;
+  font-family:'DM Mono',ui-monospace,monospace;font-size:16px;letter-spacing:0.08em;
   text-transform:uppercase;opacity:0.55;
   pointer-events:none;
 }
@@ -344,13 +401,13 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
   gap:1px;padding:9px 4px;
   background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.1);
   border-radius:11px;cursor:pointer;transition:all .15s;color:#f0ede8;
-  font-family:'Bebas Neue',cursive;letter-spacing:0.05em;
+  font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;letter-spacing:0.05em;
 }
 .opt-btn:active{transform:scale(0.95)}
 .opt-btn.active{border-color:var(--tB);background:rgba(10,133,224,0.12)}
 .opt-btn.active-a{border-color:var(--tA);background:rgba(255,86,0,0.12)}
 .opt-btn-main{font-size:24px;line-height:1}
-.opt-btn-sub{font-family:'DM Mono',monospace;font-size:14px;color:rgba(255,255,255,0.28);letter-spacing:0.06em}
+.opt-btn-sub{font-family:'DM Mono',ui-monospace,monospace;font-size:14px;color:rgba(255,255,255,0.28);letter-spacing:0.06em}
 
 /* LAST WORD REVEAL on round result */
 .last-word-reveal{
@@ -360,14 +417,14 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
   border-radius:14px;padding:14px 18px;text-align:center;
 }
 .last-word-label{
-  font-family:'DM Mono',monospace;font-size:15px;letter-spacing:0.08em;
+  font-family:'DM Mono',ui-monospace,monospace;font-size:15px;letter-spacing:0.08em;
   color:rgba(255,255,255,0.3);text-transform:uppercase;margin-bottom:8px;
 }
 .last-word-label-jp{
   font-size:12px;color:rgba(255,255,255,0.18);display:block;margin-top:2px;
 }
 .last-word-en{
-  font-family:'Bebas Neue',cursive;font-size:42px;letter-spacing:0.04em;
+  font-family:'Bebas Neue',Impact,'Arial Narrow',sans-serif;font-size:42px;letter-spacing:0.04em;
   line-height:1;color:#f0ede8;
 }
 .last-word-jp{
@@ -379,20 +436,20 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 
 <div id="splash" onclick="dismissSplash()">
   <div class="sp-bg">T</div>
-  <div class="sp-bg">H</div>
+  <div class="sp-bg">A</div>
   <div class="sp-bg">T</div>
-  <div class="sp-bg">H</div>
+  <div class="sp-bg">A</div>
   <div class="sp-glow"></div>
   <div class="sp-content">
-    <span class="sp-emoji">🃏</span>
+    <span class="sp-emoji">🗣️🙌</span>
     <div class="sp-title-row">
       <span class="sp-title-t">TABOO</span>
       <span class="sp-title-div">/</span>
-      <span class="sp-title-h">HEADBANDS</span>
+      <span class="sp-title-h">ACT IT OUT</span>
     </div>
     <div class="sp-sub">
-      English Vocabulary Game
-      <span class="sp-sub-jp">英語ボキャブラリーゲーム</span>
+      Talk it · Act it · Guess it!
+      <span class="sp-sub-jp">言葉で・ジェスチャーで伝えよう！</span>
     </div>
     <div class="sp-line"></div>
     <div class="sp-dots">
@@ -434,8 +491,8 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 
 <!-- SETUP -->
 <div class="screen active" id="setup">
-  <div class="logo"><span class="logo-t">TABOO</span><span style="color:rgba(255,255,255,0.18);font-weight:400">/</span><span class="logo-h">HEADBANDS</span></div>
-  <div style="font-family:'DM Mono',monospace;font-size:15px;color:rgba(255,255,255,0.22);letter-spacing:0.06em;margin-top:-6px">ボキャブラリーゲーム</div>
+  <div class="logo"><span class="logo-t">TABOO</span><span style="color:rgba(255,255,255,0.18);font-weight:400">/</span><span class="logo-h">ACT IT OUT</span></div>
+  <div style="font-family:'DM Mono',ui-monospace,monospace;font-size:15px;color:rgba(255,255,255,0.22);letter-spacing:0.06em;margin-top:-6px">ボキャブラリーゲーム · Talk it · Act it · Guess it</div>
 
   <div>
     <div class="sec-label">Theme <span class="sec-label-jp">テーマ</span></div>
@@ -453,22 +510,45 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 
   <div>
     <div class="sec-label">Game Mode <span class="sec-label-jp">ゲームモード</span></div>
-    <div class="mode-grid">
-      <div class="mode-card sel-team" id="mc-team" onclick="sfxModeSelect();selectMode('team')">
-        <div class="mode-icon">🃏</div>
+    <div class="mode-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="mode-card" id="mc-team" onclick="sfxModeSelect();selectMode('team')">
+        <div class="mode-icon">⚔️</div>
         <div class="mode-name">Team Mode</div>
         <div class="mode-name-jp">チームモード</div>
-        <div class="mode-desc">Hint givers sit together — either team can claim the point</div>
-        <div class="mode-desc-jp">ヒントを出す人が隣に座り、どちらのチームも正解できる</div>
+        <div class="mode-desc">One hint giver for everyone — first team to guess gets the point</div>
+        <div class="mode-desc-jp">ヒントを出す人は一人。先に当てたチームがポイント</div>
       </div>
       <div class="mode-card" id="mc-head" onclick="sfxModeSelect();selectMode('headbands')">
         <div class="mode-icon">🤔</div>
         <div class="mode-name">Headbands</div>
         <div class="mode-name-jp">ヘッドバンズ</div>
-        <div class="mode-desc">One student holds tablet — group gives hints</div>
-        <div class="mode-desc-jp">一人がタブレットを持ち、グループがヒントを出す</div>
+        <div class="mode-desc">Hold the tablet facing AWAY — the group gives you hints</div>
+        <div class="mode-desc-jp">画面を見ないで持つ。グループがヒントを出す</div>
+      </div>
+      <div class="mode-card" id="mc-turns" onclick="sfxModeSelect();selectMode('turns')">
+        <div class="mode-icon">🎭</div>
+        <div class="mode-name">Take Turns</div>
+        <div class="mode-name-jp">順番モード</div>
+        <div class="mode-desc">Hold the tablet facing YOU — you give the hints, the group guesses</div>
+        <div class="mode-desc-jp">画面を自分で見る。自分がヒントを出し、みんなが答える</div>
       </div>
     </div>
+  </div>
+
+  <div>
+    <div class="sec-label">How do you give hints? <span class="sec-label-jp">ヒントの出し方</span></div>
+    <div class="option-row" style="grid-template-columns:repeat(3,1fr)" id="style-row">
+      <button class="opt-btn" data-val="talk" onclick="setStyle('talk')">
+        <span class="opt-btn-main">🗣️ Talk</span><span class="opt-btn-sub">言葉だけ（Taboo）</span>
+      </button>
+      <button class="opt-btn" data-val="act" onclick="setStyle('act')">
+        <span class="opt-btn-main">🙌 Act</span><span class="opt-btn-sub">ジェスチャーだけ</span>
+      </button>
+      <button class="opt-btn" data-val="mix" onclick="setStyle('mix')">
+        <span class="opt-btn-main">🎲 Mix</span><span class="opt-btn-sub">カードごとに変わる</span>
+      </button>
+    </div>
+    <div class="style-desc" id="style-desc"></div>
   </div>
 
   <div>
@@ -478,31 +558,31 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
         <span class="diff-icon">🟢</span>
         <span class="diff-name">Easy</span>
         <span class="diff-name-jp">かんたん</span>
-        <span class="diff-count">219語</span>
+        <span class="diff-count" data-cnt="1"></span>
       </button>
       <button class="diff-btn" data-diff="2" onclick="setDiff(this,2)">
         <span class="diff-icon">🟡</span>
         <span class="diff-name">Medium</span>
         <span class="diff-name-jp">ふつう</span>
-        <span class="diff-count">329語</span>
+        <span class="diff-count" data-cnt="2"></span>
       </button>
       <button class="diff-btn" data-diff="4" onclick="setDiff(this,4)">
         <span class="diff-icon">🟢🟡</span>
         <span class="diff-name">E+M</span>
         <span class="diff-name-jp">かんたん+ふつう</span>
-        <span class="diff-count">548語</span>
+        <span class="diff-count" data-cnt="4"></span>
       </button>
       <button class="diff-btn" data-diff="3" onclick="setDiff(this,3)">
         <span class="diff-icon">🔴</span>
         <span class="diff-name">Hard</span>
         <span class="diff-name-jp">むずかしい</span>
-        <span class="diff-count">134語</span>
+        <span class="diff-count" data-cnt="3"></span>
       </button>
       <button class="diff-btn" data-diff="0" onclick="setDiff(this,0)">
         <span class="diff-icon">🌈</span>
         <span class="diff-name">All</span>
         <span class="diff-name-jp">全部</span>
-        <span class="diff-count">682語</span>
+        <span class="diff-count" data-cnt="0"></span>
       </button>
     </div>
     <input type="hidden" id="diff-select" value="1">
@@ -522,8 +602,8 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
     </div>
   </div>
 
-  <div>
-    <div class="sec-label">Taboo Words <span class="sec-label-jp">禁止ワード数</span></div>
+  <div id="talk-section">
+    <div class="sec-label">Taboo Words <span class="sec-label-jp">禁止ワード数（🗣️ Talk）</span></div>
     <div class="option-row option-row-4">
       <button class="opt-btn" onclick="setOpt(this,'taboo-count','0')" data-val="0">
         <span class="opt-btn-main">0</span><span class="opt-btn-sub">禁止なし</span>
@@ -539,6 +619,40 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
       </button>
     </div>
     <input type="hidden" id="taboo-count" value="3">
+  </div>
+
+  <div id="act-section">
+  <div>
+    <div class="sec-label">Categories <span class="sec-label-jp">カテゴリー（🙌 Act · タップでON/OFF）</span></div>
+    <div class="cat-chip-row" id="cat-chips"></div>
+  </div>
+
+  <div>
+    <div class="sec-label">Acting tips <span class="sec-label-jp">演技のヒント（ジェスチャーカード）</span></div>
+    <div class="option-row" style="grid-template-columns:1fr 1fr">
+      <button class="opt-btn active" onclick="setOpt(this,'show-tips','1')" data-val="1">
+        <span class="opt-btn-main">💡 Show</span><span class="opt-btn-sub">ヒントあり</span>
+      </button>
+      <button class="opt-btn" onclick="setOpt(this,'show-tips','0')" data-val="0">
+        <span class="opt-btn-main">Hide</span><span class="opt-btn-sub">ヒントなし</span>
+      </button>
+    </div>
+    <input type="hidden" id="show-tips" value="1">
+  </div>
+
+  <div>
+    <div class="sec-label">Word type sign <span class="sec-label-jp">品詞サイン（演じる前に品詞をジェスチャーで）</span></div>
+    <div class="option-row" style="grid-template-columns:1fr 1fr" id="pos-row">
+      <button class="opt-btn active" onclick="setOpt(this,'pos-sign','0');saveSettings()" data-val="0">
+        <span class="opt-btn-main">Off</span><span class="opt-btn-sub">なし</span>
+      </button>
+      <button class="opt-btn" onclick="setOpt(this,'pos-sign','1');saveSettings()" data-val="1">
+        <span class="opt-btn-main">📦🏃😊💬 On</span><span class="opt-btn-sub">あり</span>
+      </button>
+    </div>
+    <input type="hidden" id="pos-sign" value="0">
+    <div class="style-desc">Before acting, show the word type: 📦 <b>noun</b> = draw a box · 🏃 <b>verb</b> = run in place · 😊 <b>adjective</b> = point at your face · 💬 <b>phrase</b> = open and close your hand like a mouth<br>演じる前に品詞を見せる：📦名詞＝空中に四角 · 🏃動詞＝その場で走る · 😊形容詞＝顔を指す · 💬フレーズ＝手で口をパクパク</div>
+  </div>
   </div>
 
   <div>
@@ -591,7 +705,7 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
       <div id="hb-player-section" style="display:none">
         <div class="sec-label">Number of Players <span class="sec-label-jp">プレイヤー人数</span></div>
         <div class="player-count-row">
-          <span class="pc-label">Players <span style="font-size:18px;font-family:'DM Mono',monospace;color:rgba(255,255,255,0.35)">人</span></span>
+          <span class="pc-label">Players <span style="font-size:18px;font-family:'DM Mono',ui-monospace,monospace;color:rgba(255,255,255,0.35)">人</span></span>
           <div class="pc-controls">
             <button class="pc-btn" onclick="changePlayerCount(-1)">−</button>
             <span class="pc-num" id="pc-num">4</span>
@@ -605,7 +719,7 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
       </div>
 
   <button class="rules-open-btn" onclick="openRules()"><span>📖 How to Play</span><span style="font-size:15px;opacity:0.5">遊び方を見る</span></button>
-  <button class="start-btn" id="start-btn" onclick="sfxStartGame();startFlow()">Start Game → <span style="font-size:21px;font-family:'DM Mono',monospace;opacity:0.7">ゲームスタート</span></button>
+  <button class="start-btn" id="start-btn" onclick="sfxStartGame();startFlow()">Start Game → <span style="font-size:21px;font-family:'DM Mono',ui-monospace,monospace;opacity:0.7">ゲームスタート</span></button>
 </div>
 
 <!-- GAME -->
@@ -633,7 +747,9 @@ body{background:var(--bg);color:#f0ede8;font-family:'Syne',sans-serif;display:fl
 
 <script>
 /* ─── VOCAB ─── */
-const vocab = [
+const CATS = [{"id": "gestures", "label": "🙌 Gestures (from class)", "jp": "ジェスチャー"}, {"id": "actions", "label": "🏃 Actions", "jp": "動作"}, {"id": "feelings", "label": "😊 Feelings", "jp": "気持ち・状態"}, {"id": "animals", "label": "🐾 Animals", "jp": "動物"}, {"id": "sports", "label": "⚽ Sports", "jp": "スポーツ"}, {"id": "jobs", "label": "👩‍⚕️ Jobs", "jp": "職業"}, {"id": "things", "label": "📱 Things", "jp": "もの"}];
+/* Taboo deck (original Taboo + Headbands list): {n,en,taboo[],diff,jp} */
+const TALK_WORDS = [
   {n:1,en:"age",taboo:["years", "old", "birthday"],diff:1,jp:"\u5e74\u9f62\u30fb\u5e74"},
   {n:2,en:"airport",taboo:["plane", "fly", "travel"],diff:1,jp:"\u7a7a\u6e2f"},
   {n:3,en:"animal",taboo:["pet", "nature", "zoo"],diff:1,jp:"\u52d5\u7269"},
@@ -1317,8 +1433,12 @@ const vocab = [
   {n:681,en:"complain",taboo:["unhappy", "say", "problem"],diff:3,jp:"\u4e0d\u6e80\u3092\u8a00\u3046"},
   {n:682,en:"beg",taboo:["please", "ask", "desperate"],diff:3,jp:"\u61c7\u9858\u3059\u308b"},
 ];
+TALK_WORDS.forEach(w=>w.style='talk');
+/* Act deck: {en,jp,e,diff,cat,tip?,tipjp?} */
+const ACT_WORDS = [{"en": "Hello!", "jp": "こんにちは", "e": "👋", "diff": 1, "cat": "gestures", "tip": "Wave your hand", "tipjp": "手を振る", "pos": "phrase", "also": ["hi", "hey"]}, {"en": "Good!", "jp": "いいね！", "e": "👍", "diff": 1, "cat": "gestures", "tip": "Thumbs up", "tipjp": "親指を立てる", "pos": "phrase", "also": ["great", "nice", "cool"]}, {"en": "Yes!", "jp": "はい", "e": "🙂", "diff": 1, "cat": "gestures", "tip": "Nod your head", "tipjp": "うなずく", "pos": "phrase", "also": ["yeah"]}, {"en": "No!", "jp": "いいえ", "e": "🙅", "diff": 1, "cat": "gestures", "tip": "Shake your head", "tipjp": "首を横に振る", "pos": "phrase", "also": ["nope"]}, {"en": "I hope…", "jp": "〜だといいな", "e": "🤞", "diff": 3, "cat": "gestures", "tip": "Cross your fingers", "tipjp": "指をクロスする", "pos": "phrase", "also": ["I hope so", "hope"]}, {"en": "Sarcasm", "jp": "皮肉", "e": "🙄", "diff": 3, "cat": "gestures", "tip": "Air quotes with two fingers", "tipjp": "両手の指で「“ ”」", "pos": "noun", "also": ["sarcastic"]}, {"en": "I don't know!", "jp": "わからない！", "e": "🤷", "diff": 1, "cat": "gestures", "tip": "Shrug your shoulders", "tipjp": "肩をすくめる", "pos": "phrase", "also": ["no idea", "dunno"]}, {"en": "Call me!", "jp": "電話してね！", "e": "🤙", "diff": 2, "cat": "gestures", "tip": "Thumb and pinky by your ear", "tipjp": "親指と小指を耳に", "pos": "phrase", "also": ["call", "phone me"]}, {"en": "Okay!", "jp": "オッケー！", "e": "👌", "diff": 1, "cat": "gestures", "tip": "OK sign (in Japan it can mean money!)", "tipjp": "OKサイン（日本ではお金の意味も）", "pos": "phrase", "also": ["OK", "all right"]}, {"en": "Annoying", "jp": "うざい・面倒", "e": "🙄", "diff": 3, "cat": "gestures", "tip": "Roll your eyes", "tipjp": "目をぐるっと回す", "pos": "adj", "also": ["annoyed"]}, {"en": "Goodbye!", "jp": "さようなら", "e": "👋", "diff": 1, "cat": "gestures", "tip": "Wave goodbye", "tipjp": "バイバイと手を振る", "pos": "phrase", "also": ["bye", "see you"]}, {"en": "Come here!", "jp": "こっちに来て", "e": "🤚", "diff": 2, "cat": "gestures", "tip": "Palm UP, curl your fingers (American style)", "tipjp": "手のひらを上にして指で招く（アメリカ式）", "pos": "phrase", "also": ["come"]}, {"en": "Stop!", "jp": "止まれ！", "e": "✋", "diff": 1, "cat": "gestures", "tip": "Hold your palm out", "tipjp": "手のひらを前に出す", "pos": "phrase"}, {"en": "Be quiet!", "jp": "静かに！", "e": "🤫", "diff": 1, "cat": "gestures", "tip": "Finger on your lips", "tipjp": "口に人差し指", "pos": "phrase", "also": ["quiet", "shh"]}, {"en": "Me?", "jp": "私？", "e": "🙋", "diff": 2, "cat": "gestures", "tip": "Point at your chest (in Japan: your nose!)", "tipjp": "自分の胸を指す（日本では鼻）", "pos": "phrase", "also": ["me", "who me?"]}, {"en": "You!", "jp": "あなた！", "e": "👉", "diff": 1, "cat": "gestures", "tip": "Point at someone", "tipjp": "人を指さす", "pos": "phrase"}, {"en": "Peace!", "jp": "ピース！", "e": "✌️", "diff": 1, "cat": "gestures", "tip": "Peace sign", "tipjp": "ピースサイン", "pos": "phrase", "also": ["peace sign"]}, {"en": "Good luck!", "jp": "がんばって！", "e": "🤞", "diff": 2, "cat": "gestures", "tip": "Cross your fingers and smile", "tipjp": "指をクロスして笑顔", "pos": "phrase"}, {"en": "Thank you!", "jp": "ありがとう", "e": "🙏", "diff": 1, "cat": "gestures", "tip": "Bow or hand on heart", "tipjp": "おじぎ・胸に手", "pos": "phrase", "also": ["thanks"]}, {"en": "Sorry!", "jp": "ごめんなさい", "e": "🙇", "diff": 1, "cat": "gestures", "tip": "Bow / hands together", "tipjp": "おじぎ・手を合わせる", "pos": "phrase", "also": ["I'm sorry", "excuse me"]}, {"en": "I can't hear you!", "jp": "聞こえない！", "e": "👂", "diff": 2, "cat": "gestures", "tip": "Hand behind your ear", "tipjp": "耳に手を当てる", "pos": "phrase", "also": ["what?", "pardon?", "louder"]}, {"en": "Look!", "jp": "見て！", "e": "👀", "diff": 1, "cat": "gestures", "tip": "Point to your eyes, then point", "tipjp": "目を指してから指さす", "pos": "phrase", "also": ["look at that"]}, {"en": "Wait!", "jp": "待って！", "e": "✋", "diff": 2, "cat": "gestures", "tip": "One finger up / palm out", "tipjp": "人差し指を立てる", "pos": "phrase", "also": ["just a moment"]}, {"en": "Hurry up!", "jp": "急いで！", "e": "⌚", "diff": 2, "cat": "gestures", "tip": "Tap your wrist (watch)", "tipjp": "手首をトントン", "pos": "phrase", "also": ["hurry", "quick"]}, {"en": "Delicious!", "jp": "おいしい！", "e": "😋", "diff": 1, "cat": "gestures", "tip": "Rub your tummy", "tipjp": "お腹をさする", "pos": "phrase", "also": ["yummy", "tasty"]}, {"en": "I'm full!", "jp": "お腹いっぱい", "e": "🍽️", "diff": 2, "cat": "gestures", "tip": "Pat your big tummy", "tipjp": "お腹をポンポン", "pos": "phrase", "also": ["full"]}, {"en": "Smart!", "jp": "頭がいい！", "e": "🧠", "diff": 2, "cat": "gestures", "tip": "Tap your head", "tipjp": "頭をトントン", "pos": "adj", "also": ["clever", "genius"]}, {"en": "Crazy!", "jp": "クレイジー！", "e": "🤪", "diff": 3, "cat": "gestures", "tip": "Circle your finger by your head", "tipjp": "頭の横で指をくるくる", "pos": "adj"}, {"en": "Money", "jp": "お金", "e": "💰", "diff": 2, "cat": "gestures", "tip": "Rub your thumb and fingers", "tipjp": "親指と指をこする", "pos": "noun", "also": ["cash"]}, {"en": "High five!", "jp": "ハイタッチ！", "e": "🙌", "diff": 1, "cat": "gestures", "tip": "Hold your hand up high", "tipjp": "手を高く上げる", "pos": "phrase"}, {"en": "Fist bump!", "jp": "グータッチ！", "e": "👊", "diff": 2, "cat": "gestures", "tip": "Hold out your fist", "tipjp": "こぶしを出す", "pos": "phrase", "also": ["bump"]}, {"en": "Promise!", "jp": "約束！", "e": "🤙", "diff": 2, "cat": "gestures", "tip": "Pinky promise", "tipjp": "指切り", "pos": "phrase", "also": ["pinky promise"]}, {"en": "Calm down!", "jp": "落ち着いて！", "e": "😌", "diff": 3, "cat": "gestures", "tip": "Palms down, move slowly", "tipjp": "手のひらを下にゆっくり", "pos": "phrase", "also": ["relax"]}, {"en": "I'm thinking…", "jp": "考え中…", "e": "🤔", "diff": 2, "cat": "gestures", "tip": "Hand on chin", "tipjp": "あごに手", "pos": "phrase", "also": ["thinking", "hmm"]}, {"en": "So-so", "jp": "まあまあ", "e": "🤏", "diff": 3, "cat": "gestures", "tip": "Wobble your flat hand", "tipjp": "手をひらひら", "pos": "adj", "also": ["not bad", "kind of"]}, {"en": "Good job!", "jp": "よくやった！", "e": "👏", "diff": 1, "cat": "gestures", "tip": "Clap your hands", "tipjp": "拍手", "pos": "phrase", "also": ["well done", "great job"]}, {"en": "sleep", "jp": "寝る", "e": "😴", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "eat", "jp": "食べる", "e": "🍚", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "drink", "jp": "飲む", "e": "🥤", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "run", "jp": "走る", "e": "🏃", "diff": 1, "cat": "actions", "pos": "verb", "also": ["jog"]}, {"en": "walk", "jp": "歩く", "e": "🚶", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "jump", "jp": "跳ぶ", "e": "🦘", "diff": 1, "cat": "actions", "pos": "verb", "also": ["hop"]}, {"en": "swim", "jp": "泳ぐ", "e": "🏊", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "dance", "jp": "踊る", "e": "💃", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "sing", "jp": "歌う", "e": "🎤", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "cry", "jp": "泣く", "e": "😭", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "laugh", "jp": "笑う", "e": "😂", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "read", "jp": "読む", "e": "📖", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "write", "jp": "書く", "e": "✍️", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "cook", "jp": "料理する", "e": "🍳", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "clean", "jp": "掃除する", "e": "🧹", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "wash your hands", "jp": "手を洗う", "e": "🧼", "diff": 1, "cat": "actions", "pos": "verb", "also": ["wash"]}, {"en": "brush your teeth", "jp": "歯をみがく", "e": "🦷", "diff": 1, "cat": "actions", "pos": "verb", "also": ["brush teeth"]}, {"en": "take a shower", "jp": "シャワーを浴びる", "e": "🚿", "diff": 2, "cat": "actions", "pos": "verb", "also": ["shower"]}, {"en": "wake up", "jp": "起きる", "e": "⏰", "diff": 2, "cat": "actions", "pos": "verb", "also": ["get up"]}, {"en": "get dressed", "jp": "服を着る", "e": "👕", "diff": 2, "cat": "actions", "pos": "verb", "also": ["put on clothes", "dress"]}, {"en": "sit down", "jp": "座る", "e": "🪑", "diff": 1, "cat": "actions", "pos": "verb", "also": ["sit"]}, {"en": "stand up", "jp": "立つ", "e": "🧍", "diff": 1, "cat": "actions", "pos": "verb", "also": ["stand"]}, {"en": "open the door", "jp": "ドアを開ける", "e": "🚪", "diff": 2, "cat": "actions", "pos": "verb", "also": ["open"]}, {"en": "close the window", "jp": "窓を閉める", "e": "🏠", "diff": 2, "cat": "actions", "pos": "verb", "also": ["close", "shut"]}, {"en": "throw", "jp": "投げる", "e": "🤾", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "catch", "jp": "捕る", "e": "🧤", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "kick", "jp": "蹴る", "e": "🦵", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "push", "jp": "押す", "e": "👐", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "pull", "jp": "引く", "e": "💪", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "climb", "jp": "登る", "e": "🧗", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "fly", "jp": "飛ぶ", "e": "🕊️", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "fall down", "jp": "転ぶ", "e": "🤕", "diff": 2, "cat": "actions", "pos": "verb", "also": ["fall", "trip"]}, {"en": "sneeze", "jp": "くしゃみをする", "e": "🤧", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "yawn", "jp": "あくびをする", "e": "🥱", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "whisper", "jp": "ささやく", "e": "🤫", "diff": 3, "cat": "actions", "pos": "verb"}, {"en": "shout", "jp": "叫ぶ", "e": "📢", "diff": 2, "cat": "actions", "pos": "verb", "also": ["yell", "scream"]}, {"en": "think", "jp": "考える", "e": "🤔", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "listen", "jp": "聞く", "e": "👂", "diff": 1, "cat": "actions", "pos": "verb", "also": ["hear"]}, {"en": "watch TV", "jp": "テレビを見る", "e": "📺", "diff": 1, "cat": "actions", "pos": "verb", "also": ["TV", "television"]}, {"en": "play video games", "jp": "ゲームをする", "e": "🎮", "diff": 1, "cat": "actions", "pos": "verb", "also": ["play games", "video games"]}, {"en": "take a photo", "jp": "写真を撮る", "e": "📸", "diff": 1, "cat": "actions", "pos": "verb", "also": ["take a picture", "photo", "picture"]}, {"en": "make a phone call", "jp": "電話する", "e": "📱", "diff": 2, "cat": "actions", "pos": "verb", "also": ["call", "phone"]}, {"en": "text", "jp": "メッセージを送る", "e": "💬", "diff": 2, "cat": "actions", "pos": "verb", "also": ["send a message"]}, {"en": "drive", "jp": "運転する", "e": "🚗", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "ride a bike", "jp": "自転車に乗る", "e": "🚲", "diff": 1, "cat": "actions", "pos": "verb", "also": ["cycling", "bicycle"]}, {"en": "paint", "jp": "絵の具で描く", "e": "🎨", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "draw", "jp": "描く", "e": "✏️", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "cut", "jp": "切る", "e": "✂️", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "wait", "jp": "待つ", "e": "⏳", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "hide", "jp": "隠れる", "e": "🙈", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "look for", "jp": "探す", "e": "🔍", "diff": 3, "cat": "actions", "pos": "verb", "also": ["search", "find"]}, {"en": "carry", "jp": "運ぶ", "e": "📦", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "fish", "jp": "釣りをする", "e": "🎣", "diff": 2, "cat": "actions", "pos": "verb", "also": ["go fishing", "fishing"]}, {"en": "hug", "jp": "抱きしめる", "e": "🤗", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "study", "jp": "勉強する", "e": "📚", "diff": 1, "cat": "actions", "pos": "verb"}, {"en": "type", "jp": "タイプする", "e": "⌨️", "diff": 3, "cat": "actions", "pos": "verb"}, {"en": "knock", "jp": "ノックする", "e": "🚪", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "blow out candles", "jp": "ろうそくを吹き消す", "e": "🎂", "diff": 3, "cat": "actions", "pos": "verb", "also": ["birthday"]}, {"en": "put on makeup", "jp": "化粧をする", "e": "💄", "diff": 3, "cat": "actions", "pos": "verb", "also": ["makeup"]}, {"en": "tie your shoes", "jp": "靴ひもを結ぶ", "e": "👟", "diff": 3, "cat": "actions", "pos": "verb", "also": ["tie"]}, {"en": "shake hands", "jp": "握手する", "e": "🤝", "diff": 2, "cat": "actions", "pos": "verb", "also": ["handshake"]}, {"en": "wink", "jp": "ウインクする", "e": "😉", "diff": 2, "cat": "actions", "pos": "verb"}, {"en": "smell", "jp": "においをかぐ", "e": "👃", "diff": 2, "cat": "actions", "pos": "verb", "also": ["sniff"]}, {"en": "taste", "jp": "味見する", "e": "👅", "diff": 3, "cat": "actions", "pos": "verb"}, {"en": "happy", "jp": "うれしい", "e": "😊", "diff": 1, "cat": "feelings", "pos": "adj", "also": ["glad"]}, {"en": "sad", "jp": "悲しい", "e": "😢", "diff": 1, "cat": "feelings", "pos": "adj", "also": ["unhappy"]}, {"en": "angry", "jp": "怒っている", "e": "😠", "diff": 1, "cat": "feelings", "pos": "adj", "also": ["mad"]}, {"en": "tired", "jp": "疲れた", "e": "😩", "diff": 1, "cat": "feelings", "pos": "adj"}, {"en": "sleepy", "jp": "眠い", "e": "😪", "diff": 1, "cat": "feelings", "pos": "adj"}, {"en": "hungry", "jp": "お腹がすいた", "e": "🤤", "diff": 1, "cat": "feelings", "pos": "adj"}, {"en": "thirsty", "jp": "のどがかわいた", "e": "🥵", "diff": 2, "cat": "feelings", "pos": "adj"}, {"en": "scared", "jp": "怖い", "e": "😱", "diff": 1, "cat": "feelings", "pos": "adj", "also": ["afraid", "frightened"]}, {"en": "surprised", "jp": "驚いた", "e": "😲", "diff": 1, "cat": "feelings", "pos": "adj", "also": ["shocked"]}, {"en": "excited", "jp": "ワクワクした", "e": "🤩", "diff": 2, "cat": "feelings", "pos": "adj"}, {"en": "bored", "jp": "退屈な", "e": "😑", "diff": 2, "cat": "feelings", "pos": "adj"}, {"en": "nervous", "jp": "緊張した", "e": "😬", "diff": 2, "cat": "feelings", "pos": "adj"}, {"en": "shy", "jp": "恥ずかしがりの", "e": "🙈", "diff": 2, "cat": "feelings", "pos": "adj"}, {"en": "confused", "jp": "混乱した", "e": "😵", "diff": 3, "cat": "feelings", "pos": "adj"}, {"en": "proud", "jp": "誇らしい", "e": "😤", "diff": 3, "cat": "feelings", "pos": "adj"}, {"en": "embarrassed", "jp": "恥ずかしい", "e": "😳", "diff": 3, "cat": "feelings", "pos": "adj"}, {"en": "lonely", "jp": "さびしい", "e": "🥺", "diff": 3, "cat": "feelings", "pos": "adj"}, {"en": "jealous", "jp": "うらやましい", "e": "😒", "diff": 3, "cat": "feelings", "pos": "adj"}, {"en": "cold", "jp": "寒い", "e": "🥶", "diff": 1, "cat": "feelings", "pos": "adj", "also": ["freezing"]}, {"en": "hot", "jp": "暑い", "e": "🥵", "diff": 1, "cat": "feelings", "pos": "adj"}, {"en": "sick", "jp": "具合が悪い", "e": "🤒", "diff": 2, "cat": "feelings", "pos": "adj", "also": ["ill"]}, {"en": "full", "jp": "お腹いっぱい", "e": "😮", "diff": 2, "cat": "feelings", "pos": "adj"}, {"en": "in love", "jp": "恋している", "e": "😍", "diff": 2, "cat": "feelings", "pos": "adj", "also": ["love"]}, {"en": "disgusted", "jp": "うんざり・気持ち悪い", "e": "🤢", "diff": 3, "cat": "feelings", "pos": "adj", "also": ["gross"]}, {"en": "relaxed", "jp": "リラックスした", "e": "😌", "diff": 2, "cat": "feelings", "pos": "adj"}, {"en": "strong", "jp": "強い", "e": "💪", "diff": 1, "cat": "feelings", "pos": "adj"}, {"en": "headache", "jp": "頭痛", "e": "🤕", "diff": 2, "cat": "feelings", "pos": "noun"}, {"en": "stomachache", "jp": "腹痛", "e": "🤢", "diff": 2, "cat": "feelings", "pos": "noun"}, {"en": "sore throat", "jp": "のどが痛い", "e": "😷", "diff": 3, "cat": "feelings", "pos": "noun"}, {"en": "dog", "jp": "犬", "e": "🐶", "diff": 1, "cat": "animals", "pos": "noun", "also": ["puppy"]}, {"en": "cat", "jp": "猫", "e": "🐱", "diff": 1, "cat": "animals", "pos": "noun", "also": ["kitten"]}, {"en": "monkey", "jp": "猿", "e": "🐒", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "gorilla", "jp": "ゴリラ", "e": "🦍", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "elephant", "jp": "ゾウ", "e": "🐘", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "rabbit", "jp": "ウサギ", "e": "🐰", "diff": 1, "cat": "animals", "pos": "noun", "also": ["bunny"]}, {"en": "snake", "jp": "ヘビ", "e": "🐍", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "bird", "jp": "鳥", "e": "🐦", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "fish", "jp": "魚", "e": "🐟", "diff": 1, "cat": "animals", "pos": "noun", "also": ["go fishing", "fishing"]}, {"en": "chicken", "jp": "ニワトリ", "e": "🐔", "diff": 1, "cat": "animals", "pos": "noun", "also": ["hen", "rooster"]}, {"en": "penguin", "jp": "ペンギン", "e": "🐧", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "frog", "jp": "カエル", "e": "🐸", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "kangaroo", "jp": "カンガルー", "e": "🦘", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "lion", "jp": "ライオン", "e": "🦁", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "bear", "jp": "クマ", "e": "🐻", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "pig", "jp": "ブタ", "e": "🐷", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "cow", "jp": "ウシ", "e": "🐮", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "horse", "jp": "ウマ", "e": "🐴", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "duck", "jp": "アヒル", "e": "🦆", "diff": 1, "cat": "animals", "pos": "noun"}, {"en": "crab", "jp": "カニ", "e": "🦀", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "octopus", "jp": "タコ", "e": "🐙", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "shark", "jp": "サメ", "e": "🦈", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "butterfly", "jp": "チョウ", "e": "🦋", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "spider", "jp": "クモ", "e": "🕷️", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "dinosaur", "jp": "恐竜", "e": "🦖", "diff": 1, "cat": "animals", "pos": "noun", "also": ["T-rex"]}, {"en": "giraffe", "jp": "キリン", "e": "🦒", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "owl", "jp": "フクロウ", "e": "🦉", "diff": 3, "cat": "animals", "pos": "noun"}, {"en": "crocodile", "jp": "ワニ", "e": "🐊", "diff": 2, "cat": "animals", "pos": "noun", "also": ["alligator"]}, {"en": "mosquito", "jp": "蚊", "e": "🦟", "diff": 3, "cat": "animals", "pos": "noun"}, {"en": "sheep", "jp": "ヒツジ", "e": "🐑", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "turtle", "jp": "カメ", "e": "🐢", "diff": 2, "cat": "animals", "pos": "noun", "also": ["tortoise"]}, {"en": "bee", "jp": "ハチ", "e": "🐝", "diff": 2, "cat": "animals", "pos": "noun"}, {"en": "soccer", "jp": "サッカー", "e": "⚽", "diff": 1, "cat": "sports", "pos": "noun", "also": ["football"]}, {"en": "baseball", "jp": "野球", "e": "⚾", "diff": 1, "cat": "sports", "pos": "noun"}, {"en": "basketball", "jp": "バスケットボール", "e": "🏀", "diff": 1, "cat": "sports", "pos": "noun"}, {"en": "tennis", "jp": "テニス", "e": "🎾", "diff": 1, "cat": "sports", "pos": "noun"}, {"en": "volleyball", "jp": "バレーボール", "e": "🏐", "diff": 1, "cat": "sports", "pos": "noun"}, {"en": "table tennis", "jp": "卓球", "e": "🏓", "diff": 2, "cat": "sports", "pos": "noun", "also": ["ping-pong"]}, {"en": "badminton", "jp": "バドミントン", "e": "🏸", "diff": 2, "cat": "sports", "pos": "noun"}, {"en": "golf", "jp": "ゴルフ", "e": "⛳", "diff": 1, "cat": "sports", "pos": "noun"}, {"en": "boxing", "jp": "ボクシング", "e": "🥊", "diff": 1, "cat": "sports", "pos": "noun", "also": ["box"]}, {"en": "bowling", "jp": "ボウリング", "e": "🎳", "diff": 2, "cat": "sports", "pos": "noun"}, {"en": "skiing", "jp": "スキー", "e": "⛷️", "diff": 2, "cat": "sports", "pos": "noun", "also": ["ski"]}, {"en": "surfing", "jp": "サーフィン", "e": "🏄", "diff": 2, "cat": "sports", "pos": "noun", "also": ["surf"]}, {"en": "skateboarding", "jp": "スケートボード", "e": "🛹", "diff": 2, "cat": "sports", "pos": "noun", "also": ["skateboard"]}, {"en": "sumo", "jp": "相撲", "e": "🤼", "diff": 1, "cat": "sports", "pos": "noun"}, {"en": "karate", "jp": "空手", "e": "🥋", "diff": 1, "cat": "sports", "pos": "noun"}, {"en": "archery", "jp": "アーチェリー・弓道", "e": "🏹", "diff": 3, "cat": "sports", "pos": "noun", "also": ["bow and arrow"]}, {"en": "weightlifting", "jp": "重量挙げ", "e": "🏋️", "diff": 3, "cat": "sports", "pos": "noun", "also": ["lifting weights"]}, {"en": "yoga", "jp": "ヨガ", "e": "🧘", "diff": 2, "cat": "sports", "pos": "noun"}, {"en": "ice skating", "jp": "アイススケート", "e": "⛸️", "diff": 2, "cat": "sports", "pos": "noun", "also": ["skating", "skate"]}, {"en": "fishing", "jp": "釣り", "e": "🎣", "diff": 2, "cat": "sports", "pos": "noun", "also": ["fish"]}, {"en": "doctor", "jp": "医者", "e": "🩺", "diff": 1, "cat": "jobs", "pos": "noun"}, {"en": "teacher", "jp": "先生", "e": "👩‍🏫", "diff": 1, "cat": "jobs", "pos": "noun", "also": ["sensei"]}, {"en": "chef", "jp": "シェフ", "e": "👨‍🍳", "diff": 1, "cat": "jobs", "pos": "noun", "also": ["cook"]}, {"en": "police officer", "jp": "警察官", "e": "👮", "diff": 1, "cat": "jobs", "pos": "noun", "also": ["police", "policeman", "cop"]}, {"en": "firefighter", "jp": "消防士", "e": "👨‍🚒", "diff": 2, "cat": "jobs", "pos": "noun", "also": ["fireman"]}, {"en": "pilot", "jp": "パイロット", "e": "✈️", "diff": 2, "cat": "jobs", "pos": "noun"}, {"en": "photographer", "jp": "写真家", "e": "📸", "diff": 2, "cat": "jobs", "pos": "noun", "also": ["cameraman"]}, {"en": "singer", "jp": "歌手", "e": "🎤", "diff": 1, "cat": "jobs", "pos": "noun"}, {"en": "magician", "jp": "マジシャン", "e": "🎩", "diff": 2, "cat": "jobs", "pos": "noun", "also": ["magic"]}, {"en": "dentist", "jp": "歯医者", "e": "🦷", "diff": 2, "cat": "jobs", "pos": "noun"}, {"en": "hairdresser", "jp": "美容師", "e": "💇", "diff": 3, "cat": "jobs", "pos": "noun", "also": ["barber", "hairstylist"]}, {"en": "farmer", "jp": "農家", "e": "👨‍🌾", "diff": 2, "cat": "jobs", "pos": "noun"}, {"en": "soldier", "jp": "兵士", "e": "🎖️", "diff": 3, "cat": "jobs", "pos": "noun"}, {"en": "astronaut", "jp": "宇宙飛行士", "e": "👩‍🚀", "diff": 2, "cat": "jobs", "pos": "noun"}, {"en": "waiter", "jp": "ウェイター", "e": "🍽️", "diff": 2, "cat": "jobs", "pos": "noun", "also": ["waitress"]}, {"en": "taxi driver", "jp": "タクシー運転手", "e": "🚕", "diff": 2, "cat": "jobs", "pos": "noun", "also": ["driver"]}, {"en": "baseball player", "jp": "野球選手", "e": "⚾", "diff": 1, "cat": "jobs", "pos": "noun", "also": ["baseball"]}, {"en": "artist", "jp": "画家", "e": "🎨", "diff": 2, "cat": "jobs", "pos": "noun", "also": ["painter"]}, {"en": "ninja", "jp": "忍者", "e": "🗡️", "diff": 1, "cat": "jobs", "pos": "noun"}, {"en": "guitarist", "jp": "ギタリスト", "e": "🎸", "diff": 2, "cat": "jobs", "pos": "noun", "also": ["guitar player"]}, {"en": "conductor", "jp": "指揮者", "e": "🎼", "diff": 3, "cat": "jobs", "pos": "noun"}, {"en": "nurse", "jp": "看護師", "e": "💉", "diff": 2, "cat": "jobs", "pos": "noun"}, {"en": "phone", "jp": "電話・スマホ", "e": "📱", "diff": 1, "cat": "things", "pos": "noun", "also": ["smartphone", "cell phone"]}, {"en": "camera", "jp": "カメラ", "e": "📷", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "umbrella", "jp": "傘", "e": "☂️", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "guitar", "jp": "ギター", "e": "🎸", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "piano", "jp": "ピアノ", "e": "🎹", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "drum", "jp": "ドラム", "e": "🥁", "diff": 1, "cat": "things", "pos": "noun", "also": ["drums"]}, {"en": "toothbrush", "jp": "歯ブラシ", "e": "🦷", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "scissors", "jp": "はさみ", "e": "✂️", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "glasses", "jp": "メガネ", "e": "👓", "diff": 1, "cat": "things", "pos": "noun", "also": ["sunglasses"]}, {"en": "book", "jp": "本", "e": "📕", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "computer", "jp": "パソコン", "e": "💻", "diff": 1, "cat": "things", "pos": "noun", "also": ["laptop", "PC"]}, {"en": "car", "jp": "車", "e": "🚗", "diff": 1, "cat": "things", "pos": "noun", "also": ["drive"]}, {"en": "airplane", "jp": "飛行機", "e": "✈️", "diff": 1, "cat": "things", "pos": "noun", "also": ["plane"]}, {"en": "train", "jp": "電車", "e": "🚃", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "bicycle", "jp": "自転車", "e": "🚲", "diff": 1, "cat": "things", "pos": "noun", "also": ["bike"]}, {"en": "ice cream", "jp": "アイスクリーム", "e": "🍦", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "ramen", "jp": "ラーメン", "e": "🍜", "diff": 1, "cat": "things", "pos": "noun", "also": ["noodles"]}, {"en": "banana", "jp": "バナナ", "e": "🍌", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "hamburger", "jp": "ハンバーガー", "e": "🍔", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "chopsticks", "jp": "箸", "e": "🥢", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "balloon", "jp": "風船", "e": "🎈", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "hat", "jp": "帽子", "e": "🎩", "diff": 1, "cat": "things", "pos": "noun", "also": ["cap"]}, {"en": "key", "jp": "鍵", "e": "🔑", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "watch", "jp": "腕時計", "e": "⌚", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "mirror", "jp": "鏡", "e": "🤳", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "door", "jp": "ドア", "e": "🚪", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "bed", "jp": "ベッド", "e": "🛏️", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "fan", "jp": "扇風機・うちわ", "e": "🌀", "diff": 3, "cat": "things", "pos": "noun"}, {"en": "hair dryer", "jp": "ドライヤー", "e": "💨", "diff": 2, "cat": "things", "pos": "noun", "also": ["dryer"]}, {"en": "vacuum cleaner", "jp": "掃除機", "e": "🧹", "diff": 3, "cat": "things", "pos": "noun", "also": ["vacuum"]}, {"en": "microphone", "jp": "マイク", "e": "🎤", "diff": 2, "cat": "things", "pos": "noun", "also": ["mic"]}, {"en": "headphones", "jp": "ヘッドホン", "e": "🎧", "diff": 2, "cat": "things", "pos": "noun", "also": ["earphones"]}, {"en": "backpack", "jp": "リュック", "e": "🎒", "diff": 2, "cat": "things", "pos": "noun", "also": ["bag"]}, {"en": "ball", "jp": "ボール", "e": "⚽", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "present", "jp": "プレゼント", "e": "🎁", "diff": 2, "cat": "things", "pos": "noun", "also": ["gift"]}, {"en": "snowman", "jp": "雪だるま", "e": "⛄", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "robot", "jp": "ロボット", "e": "🤖", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "ghost", "jp": "おばけ", "e": "👻", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "zombie", "jp": "ゾンビ", "e": "🧟", "diff": 1, "cat": "things", "pos": "noun"}, {"en": "Santa Claus", "jp": "サンタクロース", "e": "🎅", "diff": 1, "cat": "things", "pos": "noun", "also": ["Santa"]}, {"en": "rain", "jp": "雨", "e": "🌧️", "diff": 2, "cat": "things", "pos": "noun"}, {"en": "wind", "jp": "風", "e": "🌬️", "diff": 3, "cat": "things", "pos": "noun"}];
+ACT_WORDS.forEach(w=>w.style='act');
 
-function getTabooWords(card){ return card.taboo || []; }
+
 /* ─── THEMES ─── */
 const THEMES=[
   {bg:'#0e0e0e',gA:'rgba(255,86,0,0.12)',gB:'rgba(10,133,224,0.12)',tA:'#ff5600',tB:'#0a85e0',dark:false},
@@ -1351,13 +1471,19 @@ function setTheme(i){
 
 /* ─── STATE ─── */
 let mode='team';
-let pool=[],deck=[];
+let pools={talk:[],act:[]},decks={talk:[],act:[]};
+let hintStyle='talk';   // 'talk' | 'act' | 'mix'
 let scores=[0,0];
 let currentTeam=0;
 let playTo=10,timerSec=60;
 let timerRemaining=0,timerInterval=null;
 let currentCard=null,currentTabooWords=[];
 let tabooLimit=3;
+let posSign=false;
+const POS_INFO={noun:['📦','NOUN','名詞','draw a box','空中に四角'],verb:['🏃','VERB','動詞','run in place','その場で走る'],adj:['😊','ADJECTIVE','形容詞','point at your face','顔を指す'],phrase:['💬','PHRASE','フレーズ','hand like a mouth','手で口パク']};
+let enabledCats=null;   // null = all
+let showTips=true;
+let turnLog=[];          // [{w, got}] for the current turn
 
 
 
@@ -1378,6 +1504,42 @@ function setDiff(btn, val){
   document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   document.getElementById('diff-select').value=val;
+  saveSettings();
+}
+function resetDecks(){decks.talk=shuffle(pools.talk);decks.act=shuffle(pools.act);}
+function diffOk(v,diff){return diff===0||(diff===4?v.diff<=2:v.diff===diff);}
+/* ─── CATEGORIES ─── */
+function catOn(id){return !enabledCats||enabledCats.includes(id);}
+function filteredPool(diff){
+  return ACT_WORDS.filter(v=>catOn(v.cat)&&diffOk(v,diff));
+}
+function renderCatChips(){
+  const box=document.getElementById('cat-chips');
+  box.innerHTML=CATS.map(c=>{
+    const n=ACT_WORDS.filter(v=>v.cat===c.id).length;
+    return `<button class="cat-chip${catOn(c.id)?' on':''}" onclick="toggleCat('${c.id}')">${c.label}<small>${n}</small><br><span style="font-size:13px;font-weight:400;opacity:.6">${c.jp}</span></button>`;
+  }).join('');
+  // live word counts on the difficulty buttons
+  document.querySelectorAll('[data-cnt]').forEach(el=>{const d=parseInt(el.dataset.cnt);el.textContent=((hintStyle==='act'?0:TALK_WORDS.filter(v=>diffOk(v,d)).length)+(hintStyle==='talk'?0:filteredPool(d).length))+'語';});
+}
+function toggleCat(id){
+  let on=CATS.map(c=>c.id).filter(catOn);
+  on=on.includes(id)?on.filter(x=>x!==id):on.concat(id);
+  enabledCats=on.length===CATS.length?null:on;
+  sfxModeSelect();renderCatChips();saveSettings();
+}
+function saveSettings(){
+  try{localStorage.setItem('th_settings',JSON.stringify({cats:enabledCats,diff:document.getElementById('diff-select').value,pos:document.getElementById('pos-sign').value}));}catch(e){}
+}
+function loadSettings(){
+  try{
+    const s=JSON.parse(localStorage.getItem('th_settings')||'null');
+    if(s){enabledCats=s.cats||null;
+      if(s.pos==='1'){document.getElementById('pos-sign').value='1';document.querySelectorAll('#pos-row .opt-btn').forEach(b=>b.classList.toggle('active',b.dataset.val==='1'));}
+      const b=document.querySelector(`.diff-btn[data-diff="${s.diff}"]`);
+      if(b){document.querySelectorAll('.diff-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('diff-select').value=s.diff;}
+    }
+  }catch(e){}
 }
 
 /* ─── HELPERS ─── */
@@ -1397,7 +1559,9 @@ function shuffle(arr){
   for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   return a;
 }
+let lastScreenChange=0;
 function showScreen(id){
+  lastScreenChange=performance.now();
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
@@ -1412,25 +1576,55 @@ function doFlash(cls){
 
 
 /* ─── MODE SELECT ─── */
+/* modes: 'team' | 'headbands' (holder guesses, group hints) | 'turns' (holder hints, group guesses) */
+function isSolo(){return mode!=='team';}
 function selectMode(m){
+  if(!['team','headbands','turns'].includes(m))m='team';
   mode=m;
   document.getElementById('mc-team').className='mode-card'+(m==='team'?' sel-team':'');
   document.getElementById('mc-head').className='mode-card'+(m==='headbands'?' sel-head':'');
-  document.getElementById('team-section').style.display=m==='team'?'':'none';
-  document.getElementById('timer-setting').style.display=m==='headbands'?'':'none';
-  document.getElementById('playto-setting').style.display=m==='team'?'':'none';
-  document.getElementById('hb-player-section').style.display=m==='headbands'?'':'none';
-  const btn=document.getElementById('start-btn');
-  btn.className='start-btn'+(m==='headbands'?' head-mode':'');
+  document.getElementById('mc-turns').className='mode-card'+(m==='turns'?' sel-turns':'');
+  try{localStorage.setItem('th_mode',m);}catch(e){}
+  const solo=m!=='team';
+  document.getElementById('team-section').style.display=solo?'none':'';
+  document.getElementById('timer-setting').style.display=solo?'':'none';
+  document.getElementById('playto-setting').style.display=solo?'none':'';
+  document.getElementById('hb-player-section').style.display=solo?'':'none';
+  document.getElementById('start-btn').className='start-btn'+(solo?' head-mode':'');
+  updateStyleDesc();
+}
+/* ─── HINT STYLE ─── */
+function setStyle(s){
+  if(!['talk','act','mix'].includes(s))s='talk';
+  hintStyle=s;
+  document.querySelectorAll('#style-row .opt-btn').forEach(b=>b.classList.toggle('active',b.dataset.val===s));
+  document.getElementById('talk-section').style.display=s==='act'?'none':'';
+  document.getElementById('act-section').style.display=s==='talk'?'none':'';
+  try{localStorage.setItem('th_style',s);}catch(e){}
+  updateStyleDesc();renderCatChips();
+}
+function updateStyleDesc(){
+  const el=document.getElementById('style-desc');if(!el)return;
+  const who=mode==='headbands'?'The group':mode==='turns'?'The player with the tablet':'The hint giver';
+  const whoJp=mode==='headbands'?'グループが':mode==='turns'?'タブレットを持つ人が':'ヒントを出す人が';
+  el.innerHTML={
+    talk:`🗣️ ${who} describes the word in English — <b>no gestures</b>, don't say the red taboo words.<br>${whoJp}英語で説明。ジェスチャー禁止・赤い禁止ワードも言わない。`,
+    act:`🙌 ${who} acts out the word — <b>no talking</b>, gestures only.<br>${whoJp}ジェスチャーだけで表現。しゃべるのは禁止。`,
+    mix:`🎲 Every card says <b>TALK</b> or <b>ACT</b> — follow the card!<br>カードごとに「TALK（言葉）」か「ACT（ジェスチャー）」が出る！`
+  }[hintStyle];
 }
 
 /* ─── PLAYER COUNT ─── */
 let playerCount=4;
+let savedNames=[];
+try{const s=JSON.parse(localStorage.getItem('th_names')||'null');if(s){savedNames=s.names||[];playerCount=s.count||4;}}catch(e){}
+function saveNames(){try{localStorage.setItem('th_names',JSON.stringify({names:savedNames,count:playerCount}));}catch(e){}}
 
 function changePlayerCount(delta){
   playerCount=Math.max(2,Math.min(10,playerCount+delta));
   document.getElementById('pc-num').textContent=playerCount;
   renderPlayerNameInputs();
+  saveNames();
 }
 
 function renderPlayerNameInputs(){
@@ -1442,7 +1636,7 @@ function renderPlayerNameInputs(){
     const wrap=document.createElement('div');
     wrap.className='player-name-wrap';
     wrap.innerHTML=`<div class="player-idx-label">Player ${i+1}</div>
-      <input class="name-input" id="pname-${i}" placeholder="Player ${i+1}" maxlength="12" value="${val}">`;
+      <input class="name-input" id="pname-${i}" placeholder="Player ${i+1}" maxlength="12" value="${(val||savedNames[i]||'').replace(/"/g,'&quot;')}" oninput="savedNames[${i}]=this.value;saveNames()">`;
     grid.appendChild(wrap);
   }
 }
@@ -1474,15 +1668,19 @@ let hbCurrentIdx=0;
 
 function startFlow(){
   const diff=parseInt(document.getElementById('diff-select').value)||0;
+  showTips=document.getElementById('show-tips').value==='1';
   tabooLimit=parseInt(document.getElementById('taboo-count').value);
-  pool=vocab.filter(v=> diff===0 || (diff===4 ? v.diff<=2 : v.diff===diff));
-  if(!pool.length){alert('No words in that range!');return}
+  posSign=document.getElementById('pos-sign').value==='1';
+  pools.talk=hintStyle==='act'?[]:TALK_WORDS.filter(v=>diffOk(v,diff));
+  pools.act=hintStyle==='talk'?[]:filteredPool(diff);
+  if(!pools.talk.length&&!pools.act.length){alert('No words — turn on a category or change the difficulty!\nカテゴリーか難易度を変えてね');return}
+  saveSettings();
   playTo=parseInt(document.getElementById('play-to').value)||10;
   timerSec=parseInt(document.getElementById('timer-sec').value)||60;
   scores=[0,0];
   const sb=document.getElementById('scoreboard');
 
-  if(mode==='headbands'){
+  if(isSolo()){
     // Build player list
     hbPlayers=[];
     for(let i=0;i<playerCount;i++){
@@ -1495,7 +1693,7 @@ function startFlow(){
     document.getElementById('sb-spacer').style.display='none';
     showHbReady();
   } else {
-    deck=shuffle(pool);
+    resetDecks();
     sb.classList.add('show');
     document.getElementById('sb-spacer').style.display='';
     updateScoreboard();
@@ -1506,6 +1704,13 @@ function startFlow(){
 
 function showHbReady(){
   const p=hbPlayers[hbCurrentIdx];
+  const how={talk:'Give hints with words — no gestures!',act:'Act it out — no talking!',mix:'Each card says TALK or ACT!'}[hintStyle];
+  const howJp={talk:'言葉でヒント（ジェスチャー禁止）',act:'ジェスチャーで表現（しゃべらない）',mix:'カードの「TALK / ACT」に従おう！'}[hintStyle];
+  document.getElementById('hb-ready-sub').innerHTML=mode==='headbands'
+    ?`Hold the tablet facing <b>away</b> from you.<br>The group gives you hints — ${how}<br><span style="color:rgba(255,255,255,0.28);font-size:18px">画面を見ないで持って。グループがヒントを出す：${howJp}</span>`
+    :`You give the hints! Keep the screen to yourself.<br>${how}<br><span style="color:rgba(255,255,255,0.28);font-size:18px">あなたがヒントを出す番！画面はみんなに見せないで。<br>${howJp}</span>`;
+  if(hintStyle!=='talk'&&document.getElementById('pos-sign').value==='1')
+    document.getElementById('hb-ready-sub').innerHTML+=`<br><span style="font-size:17px">Word type first: 📦 noun = box · 🏃 verb = run · 😊 adjective = face · 💬 phrase = mouth hand</span>`;
   document.getElementById('hb-ready-turn').textContent=`Player ${hbCurrentIdx+1} of ${hbPlayers.length}`;
   document.getElementById('hb-ready-name').textContent=p.name;
   document.getElementById('hb-ready-name').style.color=THEMES[activeTheme].tB;
@@ -1515,7 +1720,8 @@ function showHbReady(){
 
 function startHbRound(){
   scores=[0,0];
-  deck=shuffle(pool);
+  turnLog=[];
+  resetDecks();
   startGame();
 }
 
@@ -1558,14 +1764,15 @@ function showHbLeaderboard(){
     list.appendChild(row);
   });
 
-  // Rebuild action buttons cleanly every time
-  const ra=document.getElementById('res-actions');
+  // Rebuild action buttons cleanly every time (own container on this screen — the Taboo
+  // version wrote them into the hidden #results screen, so "See Winner" never appeared)
+  const ra=document.getElementById('hb-lb-actions');
   ra.innerHTML='';
   const seeWinner=document.createElement('button');
   seeWinner.className='hb-go-btn';
   seeWinner.style.maxWidth='340px';
   seeWinner.style.background=t.tB;
-  seeWinner.style.fontFamily="'Bebas Neue',cursive";
+  seeWinner.style.fontFamily="'Bebas Neue',Impact,'Arial Narrow',sans-serif";
   seeWinner.style.fontSize='22px';
   seeWinner.style.letterSpacing='0.08em';
   seeWinner.style.color='#fff';
@@ -1585,10 +1792,10 @@ function showHbLeaderboard(){
   showScreen('hb-results');
 }
 
-function showVictory(winner){
+function showVictory(winner,isTie,winners){
   sfxWin();
   const t=THEMES[activeTheme];
-  document.getElementById('victory-name').textContent=winner.name;
+  document.getElementById('victory-name').textContent=isTie&&winners?winners.map(w=>w.name).join(' & '):winner.name;
   document.getElementById('victory-name').style.color=t.tB;
   document.getElementById('victory-pts').textContent=winner.score;
   document.getElementById('victory-pts').style.color=t.tB;
@@ -1619,7 +1826,6 @@ function spawnConfetti(colA, colB){
 
 /* ─── GAME ─── */
 function startGame(){
-  if(!deck.length) deck=shuffle(pool);
   const t=THEMES[activeTheme];
   const pill=document.getElementById('gh-pill');
   const backBtn=document.getElementById('back-setup-btn');
@@ -1627,12 +1833,12 @@ function startGame(){
     pill.style.background=t.tA+'22';pill.style.color=t.tA;pill.textContent='Team Mode';
     backBtn.style.display='none';
   } else {
-    pill.style.background=t.tB+'22';pill.style.color=t.tB;pill.textContent='Headbands';
+    pill.style.background=t.tB+'22';pill.style.color=t.tB;pill.textContent=(mode==='headbands'?'🤔 ':'🎭 ')+hbPlayers[hbCurrentIdx].name;
     backBtn.style.display='';
   }
   // timer
   const tw=document.getElementById('timer-wrap');
-  if(mode==='headbands'){tw.style.display='block';startTimer();}
+  if(isSolo()){tw.style.display='block';startTimer();}
   else{tw.style.display='none';clearTimer();}
   // action buttons
   renderActionRow();
@@ -1646,14 +1852,14 @@ function renderActionRow(){
   const ac=document.getElementById('action-container');
   if(mode==='team'){
     ac.innerHTML=`<div class="action-row-team">
-      <button class="score-btn score-btn-a" onclick="scoreTeam(0)">${na}<br>✓</button>
-      <button class="skip-btn" onclick="doSkip()">SKIP</button>
-      <button class="score-btn score-btn-b" onclick="scoreTeam(1)">${nb}<br>✓</button>
+      <button class="score-btn score-btn-a" onclick="scoreTeam(0)">${na}<br>✓ <span class="kbd-hint">[1]</span></button>
+      <button class="skip-btn" onclick="doSkip()">SKIP<br><span class="kbd-hint">[S]</span></button>
+      <button class="score-btn score-btn-b" onclick="scoreTeam(1)">${nb}<br>✓ <span class="kbd-hint">[2]</span></button>
     </div>`;
   } else {
     ac.innerHTML=`<div class="action-row-head">
-      <button class="abtn abtn-skip" onclick="doSkip()">Skip</button>
-      <button class="abtn abtn-correct" onclick="headCorrect()">Got it ✓</button>
+      <button class="abtn abtn-skip" onclick="doSkip()">Skip <span class="kbd-hint">[S]</span></button>
+      <button class="abtn abtn-correct" onclick="headCorrect()">Got it ✓ <span class="kbd-hint">[Enter]</span></button>
     </div>`;
   }
 }
@@ -1682,74 +1888,71 @@ function updateTimerBar(){
 
 /* ─── DRAW CARD ─── */
 function drawCard(){
-  if(!deck.length) deck=shuffle(pool);
-  currentCard=deck.pop();
-  currentTabooWords=getTabooWords(currentCard).slice(0,tabooLimit);
+  let st=hintStyle==='mix'?(Math.random()<0.5?'talk':'act'):hintStyle;
+  if(!pools[st].length)st=st==='talk'?'act':'talk';
+  if(!decks[st].length)decks[st]=shuffle(pools[st]);
+  currentCard=decks[st].pop();
+  currentTabooWords=st==='talk'?(currentCard.taboo||[]).slice(0,tabooLimit):[];
   renderCard();
 }
 
 function renderCard(){
   const area=document.getElementById('card-area');
   area.innerHTML='';
+  area.style.position='relative';
+  const c=currentCard, talk=c.style==='talk';
 
   // Difficulty badge
   const diffLabels={1:['🟢','Easy','かんたん'],2:['🟡','Medium','ふつう'],3:['🔴','Hard','むずかしい']};
-  const dl=diffLabels[currentCard.diff]||diffLabels[1];
-  const badge=document.createElement('div');
-  badge.className=`diff-badge diff-badge-${currentCard.diff}`;
-  badge.innerHTML=`<div class="diff-badge-dot"></div><span>${dl[1]}</span>`;
-  area.style.position='relative';
-  area.appendChild(badge);
+  const dl=diffLabels[c.diff]||diffLabels[1];
+  area.insertAdjacentHTML('beforeend',`<div class="diff-badge diff-badge-${c.diff}"><div class="diff-badge-dot"></div><span>${dl[1]}</span></div>`);
 
+  // TALK / ACT banner — tells whoever gives the hints how to do it
+  area.insertAdjacentHTML('beforeend',talk
+    ?`<div class="hint-banner hint-talk">🗣️ TALK — no gestures!<small>言葉で説明（ジェスチャー禁止）</small></div>`
+    :`<div class="hint-banner hint-act">🙌 ACT — no talking!<small>ジェスチャーだけ（しゃべらない）</small></div>`);
+
+  if(!talk){
+    const cat=CATS.find(x=>x.id===c.cat)||{label:'',jp:''};
+    area.insertAdjacentHTML('beforeend',`<div class="act-cat">${cat.label} · ${cat.jp}</div>`);
+    area.insertAdjacentHTML('beforeend',`<div class="act-emoji">${c.e||'🎭'}</div>`);
+  }
+  if(!talk&&posSign&&c.pos){
+    const p=POS_INFO[c.pos];
+    area.insertAdjacentHTML('beforeend',`<div class="pos-tag pos-${c.pos}">${p[0]} ${p[1]} · ${p[2]} <small>— ${p[3]} first! 先に${p[4]}</small></div>`);
+  }
   const wordDiv=document.createElement('div');
   wordDiv.className='target-word';
-  wordDiv.textContent=currentCard.en;
+  wordDiv.textContent=c.en;
   area.appendChild(wordDiv);
-
   const jp=document.createElement('div');
   jp.className='target-jp';
-  jp.textContent=currentCard.jp;
+  jp.textContent=c.jp;
   area.appendChild(jp);
+  if(!talk&&c.also&&c.also.length){
+    area.insertAdjacentHTML('beforeend',`<div class="also-ok"><b>✓ ALSO OK</b>${c.also.join(' · ')}</div>`);
+  }
 
-  if(mode==='headbands'){
+  if(!talk&&showTips&&c.tip){
+    area.insertAdjacentHTML('beforeend',`<div class="act-tip"><div class="act-tip-en">💡 ${c.tip}</div><div class="act-tip-jp">${c.tipjp||''}</div></div>`);
+  }
+  if(isSolo()){
     const td=document.createElement('div');
     td.className='timer-display';
     td.id='timer-disp';
     td.textContent=timerRemaining;
     if(timerRemaining<=10) td.classList.add('urgent');
     area.appendChild(td);
-    const hint=document.createElement('div');
-    hint.className='head-hint';
-    const lbl=document.createElement('div');
-    lbl.className='head-hint-label';
-    lbl.textContent="Don't say these words";
-    hint.appendChild(lbl);
-    const tw=document.createElement('div');
-    tw.className='head-taboo-words';
-    currentTabooWords.forEach(w=>{
-      const s=document.createElement('span');
-      s.className='head-tw';
-      s.textContent=w;
-      tw.appendChild(s);
-    });
-    hint.appendChild(tw);
-    area.appendChild(hint);
-  } else {
-    if(currentTabooWords.length>0){
-      const box=document.createElement('div');
-      box.className='taboo-box';
-      const wl=document.createElement('div');
-      wl.className='taboo-words-list';
-      currentTabooWords.forEach(tw=>{
-        const d=document.createElement('div');
-        d.className='taboo-word';
-        d.textContent=tw;
-        wl.appendChild(d);
-      });
-      box.appendChild(wl);
-      area.appendChild(box);
+  }
+  if(talk&&currentTabooWords.length){
+    if(mode==='headbands'){
+      // original Headbands look: the group reads these
+      area.insertAdjacentHTML('beforeend',`<div class="head-hint"><div class="head-hint-label">Don't say these words</div><div class="head-taboo-words">${currentTabooWords.map(w=>`<span class="head-tw">${w}</span>`).join('')}</div></div>`);
+    }else{
+      area.insertAdjacentHTML('beforeend',`<div class="taboo-box"><div class="taboo-words-list">${currentTabooWords.map(w=>`<div class="taboo-word">${w}</div>`).join('')}</div></div>`);
     }
   }
+  if(!talk) area.insertAdjacentHTML('beforeend',`<div class="act-rule">🤐 No talking · No writing · No pointing at things!<br>しゃべらない・書かない・物を指さない！</div>`);
 }
 
 /* ─── SCORING ─── */
@@ -1764,14 +1967,16 @@ function scoreTeam(team){
 
 function doSkip(){
   sfxSkip();
-  const insertAt=Math.floor(Math.random()*Math.max(1,deck.length));
-  deck.splice(insertAt,0,currentCard);
+  if(currentCard)turnLog.push({w:currentCard,got:false});
+  const d=decks[currentCard.style];
+  d.splice(Math.floor(Math.random()*Math.max(1,d.length)),0,currentCard);
   doFlash('gray');
   setTimeout(drawCard,180);
 }
 
 function headCorrect(){
   scores[0]++;
+  if(currentCard)turnLog.push({w:currentCard,got:true});
   sfxCorrect();
   doFlash('green');
   setTimeout(drawCard,180);
@@ -1779,7 +1984,7 @@ function headCorrect(){
 
 function endGame(){
   clearTimer();
-  if(mode==='headbands') showHeadbandResults();
+  if(isSolo()) showHeadbandResults();
   else showEndResults(false);
 }
 
@@ -1794,7 +1999,7 @@ function showWin(winner){
   </div>`;
   const ra=document.getElementById('res-actions');
   ra.innerHTML='';
-  btn(ra,'Play Again','res-btn primary',()=>{scores=[0,0];deck=shuffle(pool);updateScoreboard();startGame()});
+  btn(ra,'Play Again','res-btn primary',()=>{scores=[0,0];resetDecks();updateScoreboard();startGame()});
   btn(ra,'Back to Setup','res-btn',()=>{document.getElementById('scoreboard').classList.remove('show');showScreen('setup')});
   showScreen('results');
 }
@@ -1809,7 +2014,7 @@ function showEndResults(deckEmpty){
   </div>`;
   const ra=document.getElementById('res-actions');
   ra.innerHTML='';
-  btn(ra,'Play Again','res-btn primary',()=>{scores=[0,0];deck=shuffle(pool);updateScoreboard();startGame()});
+  btn(ra,'Play Again','res-btn primary',()=>{scores=[0,0];resetDecks();updateScoreboard();startGame()});
   btn(ra,'Back to Setup','res-btn',()=>{document.getElementById('scoreboard').classList.remove('show');showScreen('setup')});
   showScreen('results');
 }
@@ -1825,7 +2030,9 @@ function showHeadbandResults(){
   document.getElementById('hb-rr-name').style.color=t.tB;
   document.getElementById('hb-rr-score').textContent=scores[0];
 
-  // Show last word
+  // words they acted this turn (✓ got it, struck-through = skipped)
+  document.getElementById('got-list').innerHTML=turnLog.map(x=>`<span class="got-chip${x.got?'':' skip'}">${x.w.e||''} ${x.w.en}</span>`).join('');
+  // Show last word (the one on screen when time ran out)
   const lwReveal=document.getElementById('last-word-reveal');
   const lwEn=document.getElementById('last-word-en');
   const lwJp=document.getElementById('last-word-jp');
@@ -2002,9 +2209,9 @@ function sfxSwipe(){
 /* ─── RULES MODAL ─── */
 function openRules(){
   // Open to whichever tab matches current mode
-  const isHead = mode === 'headbands';
-  document.querySelectorAll('.rules-tab').forEach((t,i)=>t.classList.toggle('active',i===(isHead?1:0)));
-  document.querySelectorAll('.rules-section').forEach((s,i)=>s.classList.toggle('active',i===(isHead?1:0)));
+  const idx = mode==='headbands'?1:mode==='turns'?2:0;
+  document.querySelectorAll('.rules-tab').forEach((t,i)=>t.classList.toggle('active',i===idx));
+  document.querySelectorAll('.rules-section').forEach((s,i)=>s.classList.toggle('active',i===idx));
   document.getElementById('rules-modal-bg').classList.add('open');
 }
 function switchRulesTab(which, btn){
@@ -2012,24 +2219,94 @@ function switchRulesTab(which, btn){
   btn.classList.add('active');
   document.getElementById('rules-team').classList.toggle('active', which==='team');
   document.getElementById('rules-head').classList.toggle('active', which==='head');
+  document.getElementById('rules-turns').classList.toggle('active', which==='turns');
 }
 function closeRules(e){
   if(e.target===document.getElementById('rules-modal-bg'))
     document.getElementById('rules-modal-bg').classList.remove('open');
 }
 
+/* ---------- TAP FIX ----------
+   Some school tablets / touch laptops don't turn a finger tap into a "click".
+   So we watch the touch itself and press the button ourselves, then ignore the
+   browser's own click (if it does arrive) so nothing fires twice. */
+(function(){
+  const CLICKABLE='button,[onclick],.swatch,.chip,a';
+  let start=null,suppressUntil=0,handledGesture=false;
+  function down(x,y,target){start={x,y,t:performance.now(),target};handledGesture=false;}
+  function up(x,y,e){
+    if(!start||handledGesture)return;
+    const s=start;start=null;
+    if(Math.hypot(x-s.x,y-s.y)>14||performance.now()-s.t>1200)return;      // it was a scroll / long press
+    const el=s.target.closest&&s.target.closest(CLICKABLE);
+    if(!el||el.closest('#kb')||el.disabled)return;                           // tap keyboard handles itself
+    handledGesture=true;
+    suppressUntil=performance.now()+700;
+    if(e&&e.cancelable)e.preventDefault();
+    // fire the click on exactly what was touched, so it bubbles like a real tap
+    s.target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}));
+  }
+  document.addEventListener('touchstart',e=>{const p=e.changedTouches[0];down(p.clientX,p.clientY,e.target);},{passive:true,capture:true});
+  document.addEventListener('touchend',e=>{const p=e.changedTouches[0];up(p.clientX,p.clientY,e);},{passive:false,capture:true});
+  document.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&!start)down(e.clientX,e.clientY,e.target);},true);
+  document.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')up(e.clientX,e.clientY,e);},true);
+  // swallow the browser's own (duplicate) click right after we've handled a tap
+  document.addEventListener('click',e=>{if(e.isTrusted&&performance.now()<suppressUntil){e.stopPropagation();e.preventDefault();}},true);
+})();
+
+/* ─── KEYBOARD SHORTCUTS ───
+   Enter = move forward on every screen (Got it ✓ while acting)
+   S or → = Skip · 1 / 2 = point for team 1 / team 2 (Team Battle) */
+function activeScreen(){const s=document.querySelector('.screen.active');return s?s.id:'';}
+document.addEventListener('keydown',e=>{
+  if(e.repeat){if(e.key==='Enter')e.preventDefault();return;}
+  if(e.target.tagName==='INPUT'){if(e.key==='Enter'){e.preventDefault();e.target.blur();}return;}
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const sp=document.getElementById('splash');
+  const rules=document.getElementById('rules-modal-bg');
+  const scr=activeScreen();
+  if(e.key==='Escape'&&rules.classList.contains('open')){rules.classList.remove('open');return;}
+  if(e.key==='Enter'){
+    e.preventDefault();
+    if(performance.now()-lastScreenChange<300)return;     // one press can't skip two screens
+    if(sp&&sp.style.display!=='none'&&!sp.classList.contains('hide')){dismissSplash();return;}
+    if(rules.classList.contains('open')){rules.classList.remove('open');return;}
+    if(scr==='setup'){sfxStartGame();startFlow();}
+    else if(scr==='hb-ready')startHbRound();
+    else if(scr==='game'){if(isSolo())headCorrect();}
+    else if(scr==='hb-round-result')nextHbPlayer();
+    else if(scr==='hb-results'){const b=document.querySelector('#hb-lb-actions button');if(b)b.click();}
+    else if(scr==='hb-victory')showScreen('setup');
+    else if(scr==='results'){const b=document.querySelector('#res-actions button');if(b)b.click();}
+    return;
+  }
+  if(scr!=='game')return;
+  const k=e.key.toLowerCase();
+  if(k==='s'||e.key==='ArrowRight'){doSkip();}
+  else if(mode==='team'&&(k==='1'||k==='a'))scoreTeam(0);
+  else if(mode==='team'&&(k==='2'||k==='b'))scoreTeam(1);
+});
+
 /* ─── INIT ─── */
 setTheme(0);
-selectMode('team');
+loadSettings();
+// Direct links: ?style=act&mode=turns opens straight into the gesture game (for the gesture lesson)
+const _q=new URLSearchParams(location.search);
+let _m='team',_s='talk';
+try{_m=localStorage.getItem('th_mode')||'team';_s=localStorage.getItem('th_style')||'talk';}catch(e){}
+selectMode(_q.get('mode')||_m);
+setStyle(_q.get('style')||_s);
 renderPlayerNameInputs();
+renderCatChips();
+document.getElementById('pc-num').textContent=playerCount;
 </script>
 
 <!-- HB READY -->
 <div class="screen" id="hb-ready">
   <div class="hb-ready-turn" id="hb-ready-turn">Player 1 of 4</div>
   <div class="hb-ready-name" id="hb-ready-name">YUKI</div>
-  <div class="hb-ready-sub">Hold the tablet facing away from you.<br>The group will give you hints!<br><span style="color:rgba(255,255,255,0.28);font-size:18px">タブレットを自分から遠ざけて持って。<br>グループがヒントを出してくれるよ！</span></div>
-  <button class="hb-go-btn" id="hb-go-btn" onclick="startHbRound()">Ready — GO! 🔥 <span style="font-size:20px;opacity:0.7">準備OK！</span></button>
+  <div class="hb-ready-sub" id="hb-ready-sub">You're the actor! 🎭 Keep the screen to yourself.<br>Act out each word — no talking!<br><span style="color:rgba(255,255,255,0.28);font-size:18px">あなたが演じる番！画面はみんなに見せないで。<br>しゃべらずにジェスチャーで伝えよう！</span></div>
+  <button class="hb-go-btn" id="hb-go-btn" onclick="startHbRound()">Ready — GO! 🔥 <span style="font-size:20px;opacity:0.7">準備OK！</span> <span class="kbd-hint">[Enter]</span></button>
 </div>
 
 <!-- HB ROUND RESULT -->
@@ -2038,8 +2315,9 @@ renderPlayerNameInputs();
   <div class="hb-rr-name" id="hb-rr-name">YUKI</div>
   <div class="hb-rr-score" id="hb-rr-score">7</div>
   <div class="hb-rr-label">points <span style="font-size:18px;color:rgba(255,255,255,0.25)">ポイント</span></div>
+  <div class="got-list" id="got-list"></div>
   <div class="last-word-reveal" id="last-word-reveal" style="display:none">
-    <div class="last-word-label">Last word<span class="last-word-label-jp">最後の単語</span></div>
+    <div class="last-word-label">Time ran out on<span class="last-word-label-jp">時間切れの単語</span></div>
     <div class="last-word-en" id="last-word-en">—</div>
     <div class="last-word-jp" id="last-word-jp"></div>
   </div>
@@ -2048,9 +2326,9 @@ renderPlayerNameInputs();
 
 <!-- HB LEADERBOARD -->
 <div class="screen" id="hb-results">
-  <div class="hb-lb-title">🏆 Results <span style="font-size:18px;font-family:'Syne',sans-serif;opacity:0.45">結果</span></div>
+  <div class="hb-lb-title">🏆 Results <span style="font-size:18px;font-family:'Syne',system-ui,sans-serif;opacity:0.45">結果</span></div>
   <div class="hb-lb-list" id="hb-lb-list"></div>
-  <button class="res-btn" style="max-width:340px;margin-top:4px" onclick="showScreen('setup')">Back to Setup <span style="font-size:16px;opacity:0.6">設定に戻る</span></button>
+  <div class="res-action-row" id="hb-lb-actions" style="max-width:340px"></div>
 </div>
 
 
@@ -2075,106 +2353,60 @@ renderPlayerNameInputs();
       <div class="rules-modal-title" id="rules-title" style="color:var(--tB)">How to Play / 遊び方</div>
       <button class="rules-close" onclick="document.getElementById('rules-modal-bg').classList.remove('open')">✕</button>
     </div>
+    <div class="rules-tip" style="margin-bottom:16px">
+      <div class="rules-tip-en">🗣️ <b>Talk</b>: describe the word in English. No gestures, and don't say the red taboo words.<br>🙌 <b>Act</b>: gestures only. No talking, no writing, no pointing at things.<br>🎲 <b>Mix</b>: every card says TALK or ACT — follow the card!<br>✓ <b>Also OK</b>: Act cards list close answers that count too (chef → <i>cook</i>). Other forms of the word are fine (sleep → <i>sleeping</i>).<br>📦🏃😊💬 <b>Word type sign</b> (optional): show noun / verb / adjective / phrase with a gesture before you act.</div>
+      <div class="rules-tip-jp">🗣️ Talk：英語で説明。ジェスチャー禁止、赤い禁止ワードも言わない。<br>🙌 Act：ジェスチャーだけ。しゃべらない・書かない・物を指さない。<br>🎲 Mix：カードに出る「TALK / ACT」に従う！<br>✓ Also OK：近い答えもOK（chef → cook）。形が違ってもOK（sleep → sleeping）。<br>📦🏃😊💬 品詞サイン（設定で選択）：演じる前に名詞・動詞・形容詞・フレーズをジェスチャーで見せる。</div>
+    </div>
     <div class="rules-tab-row">
-      <button class="rules-tab active" onclick="switchRulesTab('team',this)">Team Mode<br><span style="font-size:15px;opacity:0.6">チームモード</span></button>
+      <button class="rules-tab active" onclick="switchRulesTab('team',this)">Team<br><span style="font-size:15px;opacity:0.6">チーム</span></button>
       <button class="rules-tab" onclick="switchRulesTab('head',this)">Headbands<br><span style="font-size:15px;opacity:0.6">ヘッドバンズ</span></button>
+      <button class="rules-tab" onclick="switchRulesTab('turns',this)">Take Turns<br><span style="font-size:15px;opacity:0.6">順番</span></button>
     </div>
 
-    <!-- TEAM RULES -->
     <div class="rules-section active" id="rules-team">
-      <div class="rules-step">
-        <div class="rules-step-num">1</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">Two teams. Each team has a hint giver and a guesser. Hint givers sit side-by-side sharing the tablet.</div>
-          <div class="rules-step-jp">2チームに分かれる。各チームにヒントを出す人と答える人がいる。ヒントを出す人は隣同士に座り、タブレットを共有する。</div>
-        </div>
-      </div>
-      <div class="rules-step">
-        <div class="rules-step-num">2</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">A target word appears on screen with 3 forbidden words in red. You CANNOT say those red words.</div>
-          <div class="rules-step-jp">画面に目標の単語と、赤い禁止ワード3つが表示される。赤いワードは絶対に言ってはいけない。</div>
-        </div>
-      </div>
-      <div class="rules-step">
-        <div class="rules-step-num">3</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">Each hint giver gives clues to their own teammate (the guesser sitting across from them). No acting — words only!</div>
-          <div class="rules-step-jp">ヒントを出す人は自分のチームメート（向かい側に座っている答える人）にヒントを出す。ジェスチャー禁止、言葉のみ！</div>
-        </div>
-      </div>
-      <div class="rules-step">
-        <div class="rules-step-num">4</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">When a guesser gets it right, tap their team's button. Skip moves to the next card — no points, card comes back later.</div>
-          <div class="rules-step-jp">答える人が正解したら、そのチームのボタンを押す。スキップは次のカードへ — ポイントなし、カードは後で戻ってくる。</div>
-        </div>
-      </div>
-      <div class="rules-step">
-        <div class="rules-step-num">5</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">First team to reach the point goal wins!</div>
-          <div class="rules-step-jp">先に目標ポイントに達したチームの勝ち！</div>
-        </div>
-      </div>
-      <div class="rules-divider"></div>
-      <div class="rules-step">
-        <div class="rules-step-num" style="color:#ff4444">🚫</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">No gestures, miming, or acting allowed — words only!</div>
-          <div class="rules-step-jp">ジェスチャー・身ぶり・演技は禁止！言葉だけでヒントを出すこと。</div>
-        </div>
-      </div>
+      <div class="rules-step"><div class="rules-step-num">1</div><div class="rules-step-body">
+        <div class="rules-step-en">Make two teams. One hint giver holds the tablet so only they can see it.</div>
+        <div class="rules-step-jp">2チームに分かれる。ヒントを出す人がタブレットを持つ（画面は自分だけ）。</div></div></div>
+      <div class="rules-step"><div class="rules-step-num">2</div><div class="rules-step-body">
+        <div class="rules-step-en">Give hints the way the card says (Talk or Act).</div>
+        <div class="rules-step-jp">カードの指示（Talk / Act）どおりにヒントを出す。</div></div></div>
+      <div class="rules-step"><div class="rules-step-num">3</div><div class="rules-step-body">
+        <div class="rules-step-en">The first team to say the word in English gets the point — tap their button. Skip = no point, the card comes back later.</div>
+        <div class="rules-step-jp">先に英語で正解したチームのボタンを押す。スキップはポイントなし、カードは後で戻ってくる。</div></div></div>
+      <div class="rules-step"><div class="rules-step-num">4</div><div class="rules-step-body">
+        <div class="rules-step-en">Change hint givers often. First team to the goal wins!</div>
+        <div class="rules-step-jp">ヒントを出す人はどんどん交代。先に目標ポイントに達したチームの勝ち！</div></div></div>
+    </div>
+
+    <div class="rules-section" id="rules-head">
+      <div class="rules-step"><div class="rules-step-num">1</div><div class="rules-step-body">
+        <div class="rules-step-en">Each player takes a solo turn. Hold the tablet facing AWAY so you can't see the screen.</div>
+        <div class="rules-step-jp">一人ずつ順番に。タブレットを自分から遠ざけて、画面が見えないように持つ。</div></div></div>
+      <div class="rules-step"><div class="rules-step-num">2</div><div class="rules-step-body">
+        <div class="rules-step-en">The group reads the card and gives you hints — with words (Talk) or gestures (Act).</div>
+        <div class="rules-step-jp">グループがカードを見て、言葉（Talk）かジェスチャー（Act）でヒントを出す。</div></div></div>
+      <div class="rules-step"><div class="rules-step-num">3</div><div class="rules-step-body">
+        <div class="rules-step-en">Guess as many as you can before time runs out. The group taps ✓ for each one. Highest score wins!</div>
+        <div class="rules-step-jp">時間内にできるだけ多く当てよう。正解したらグループが✓を押す。最高得点の人の勝ち！</div></div></div>
+    </div>
+
+    <div class="rules-section" id="rules-turns">
+      <div class="rules-step"><div class="rules-step-num">1</div><div class="rules-step-body">
+        <div class="rules-step-en">Pass the tablet. The player with it sees the word in English and Japanese.</div>
+        <div class="rules-step-jp">タブレットを回す。持っている人には英語と日本語で単語が見える。</div></div></div>
+      <div class="rules-step"><div class="rules-step-num">2</div><div class="rules-step-body">
+        <div class="rules-step-en">Give hints the way the card says — e.g. ACT <i>sleep</i> by pretending to sleep.</div>
+        <div class="rules-step-jp">カードの指示どおりにヒントを出す（例：ACTで<i>sleep</i>なら寝るまね）。</div></div></div>
+      <div class="rules-step"><div class="rules-step-num">3</div><div class="rules-step-body">
+        <div class="rules-step-en">Someone says it in English → tap ✓ and get a new word. After everyone's turn, the highest score wins!</div>
+        <div class="rules-step-jp">誰かが英語で正解したら✓を押して次へ。全員が終わったら最高得点の人の勝ち！</div></div></div>
       <div class="rules-tip">
-        <div class="rules-tip-en">💡 Tip: Hint givers take turns — A gives a clue, then B gives a clue for the same card. Either guesser can score!</div>
-        <div class="rules-tip-jp">💡 ヒントを出す人は交互に行う。Aがヒントを出し、次にBが同じカードにヒントを出す。どちらの答える人も正解できる！</div>
+        <div class="rules-tip-en">💡 🙌 Gesture cards come from our "Communication Without Words" lesson — some gestures mean different things in Japan and America!</div>
+        <div class="rules-tip-jp">💡 🙌のジェスチャーカードは授業から。日本とアメリカで意味が違うものもあるよ！</div>
       </div>
     </div>
 
-    <!-- HEADBANDS RULES -->
-    <div class="rules-section" id="rules-head">
-      <div class="rules-step">
-        <div class="rules-step-num">1</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">Each player takes a solo turn. Hold the tablet facing away so you can't see the screen.</div>
-          <div class="rules-step-jp">各プレイヤーが一人ずつ順番に行う。タブレットを自分から遠ざけて、画面が見えないように持つ。</div>
-        </div>
-      </div>
-      <div class="rules-step">
-        <div class="rules-step-num">2</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">The group can see the word and 3 forbidden words. Give hints without saying any of them!</div>
-          <div class="rules-step-jp">グループは単語と禁止ワード3つが見える。禁止ワードを言わずにヒントを出す！</div>
-        </div>
-      </div>
-      <div class="rules-step">
-        <div class="rules-step-num">3</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">Guess as many words as possible before the timer runs out. Each correct guess = 1 point.</div>
-          <div class="rules-step-jp">タイマーが切れる前にできるだけ多くの単語を当てる。正解1つにつき1ポイント。</div>
-        </div>
-      </div>
-      <div class="rules-step">
-        <div class="rules-step-num">4</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">Every player gets a fresh deck. After everyone plays, the highest score wins!</div>
-          <div class="rules-step-jp">全員が新しいカードを受け取る。全員が終わったら、最高スコアの人の勝ち！</div>
-        </div>
-      </div>
-      <div class="rules-divider"></div>
-      <div class="rules-step">
-        <div class="rules-step-num" style="color:#ff4444">🚫</div>
-        <div class="rules-step-body">
-          <div class="rules-step-en">No gestures, miming, or acting allowed — words only!</div>
-          <div class="rules-step-jp">ジェスチャー・身ぶり・演技は禁止！言葉だけでヒントを出すこと。</div>
-        </div>
-      </div>
-      <div class="rules-tip">
-        <div class="rules-tip-en">💡 Tip: You can skip a word if you're stuck — just say "skip" and the group taps skip. No point, but keep moving!</div>
-        <div class="rules-tip-jp">💡 わからない単語は「スキップ」と言えばOK。グループがスキップを押す。ポイントなしでも次に進める！</div>
-      </div>
-    </div>
-  </div>
+</div>
 </div>
 
 </body>
